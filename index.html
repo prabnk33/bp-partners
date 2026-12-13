@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fefbf3">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Send your company details and documents to BreezePoint LLC from your phone.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>BreezePoint Partners</title>
+<style>
+:root{
+  --bg:#fefbf3; --card:#fffefa; --ink:#2b2929; --muted:#6e685b; --line:#e7e0ce;
+  --accent:#373535; --green:#7e9b25; --green-dk:#5f761a; --soft:#eef2dc;
+  --danger:#c62828; --warn:#9a5b00; --warn-bg:#fff4e0;
+  --r:16px; --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+  font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:var(--green-dk)}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;padding-top:var(--safe-t)}
+.screen.on{display:flex}
+.top{display:flex;align-items:center;gap:8px;padding:10px 12px 6px 16px;min-height:58px}
+.brand{flex:1;display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.2px;min-width:0}
+.brand img{height:34px;width:auto}
+.iconbtn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:26px;flex:none}
+.iconbtn:active{background:var(--line)}
+.langbtn{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px;flex:none}
+.langbtn svg{width:18px;height:18px}
+.prog{height:6px;background:var(--line);border-radius:999px;margin:0 16px 4px;overflow:hidden}
+.prog div{height:100%;width:0;background:var(--green);border-radius:999px;transition:width .25s}
+.body{flex:1;overflow:auto;padding:8px 18px 20px;-webkit-overflow-scrolling:touch}
+.bottom{padding:10px 16px calc(12px + var(--safe-b));display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.btn{min-height:56px;border-radius:var(--r);font-weight:650;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 18px;width:100%;text-align:center}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:active{filter:brightness(.88)}
+.btn.secondary{background:var(--card);border:1.5px solid var(--line)}
+.btn.secondary:active{background:var(--line)}
+.btn.big{min-height:72px;font-size:19px}
+.btn.danger{color:var(--danger)}
+.btn svg{width:26px;height:26px;flex:none}
+.link{color:var(--green-dk);font-weight:650;padding:12px;font-size:16px;text-align:center;width:100%}
+.hidden{display:none!important}
+h1.hero{font-size:27px;line-height:1.2;margin:18px 0 12px;letter-spacing:-.3px}
+h2.q{font-size:24px;line-height:1.25;margin:14px 0 6px;letter-spacing:-.2px}
+p.sub{margin:0 0 14px;color:var(--muted);font-size:16px}
+.lead{font-size:18px;margin:0 0 14px}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;color:#3d4a12;margin:6px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+/* choices */
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.opt{width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;min-height:60px;display:flex;align-items:center;gap:14px}
+.opt:active{background:#f6f2e6}
+.opt.on{border-color:var(--green);background:var(--soft)}
+.opt .ic{font-size:28px;flex:none;width:36px;text-align:center}
+.opt .tx{flex:1;min-width:0}
+.opt .l{font-weight:650;font-size:17px;display:block}
+.opt .s{font-size:14px;color:var(--muted);display:block;margin-top:1px}
+.opt .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+.opt.on .ck{background:var(--green);border-color:var(--green)}
+.opt.big{min-height:84px}
+.field{font:inherit;font-size:18px;padding:13px 14px;border-radius:13px;border:1.5px solid var(--line);background:#fff;width:100%;color:var(--ink);-webkit-appearance:none;appearance:none}
+.field:focus{outline:none;border-color:var(--green)}
+textarea.field{min-height:96px;resize:vertical;line-height:1.4}
+.fld{display:flex;flex-direction:column;gap:5px;margin-top:14px}
+.fld label{font-size:14px;font-weight:650;color:var(--muted);margin-left:2px}
+.fld label i{font-style:normal;font-weight:500}
+.fld .hint{font-size:13px;color:var(--muted);margin:0 2px}
+.fld.bad .field{border-color:var(--danger)}
+.err{color:var(--danger);font-size:14px;font-weight:600;margin:6px 2px 0;min-height:0}
+.search{margin:4px 0 2px}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;opacity:0}
+/* documents */
+.holder{background:#fff;border:1.5px dashed var(--green);border-radius:14px;padding:12px 14px;font-weight:650;font-size:16px;line-height:1.35;margin:4px 0 6px}
+.doccard{display:flex;gap:12px;align-items:flex-start;margin-top:6px}
+.dthumb{width:64px;height:84px;border-radius:8px;border:1px solid var(--line);background:#fff;flex:none;display:grid;place-items:center;overflow:hidden;font-size:12px;font-weight:800;color:var(--danger)}
+.dthumb img{width:100%;height:100%;object-fit:cover}
+.dinfo{flex:1;min-width:0}
+.dname{font-weight:650;font-size:16px;word-break:break-word}
+.dmeta{font-size:13px;color:var(--muted)}
+.lines{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.ln{display:flex;gap:8px;font-size:15px;align-items:flex-start;line-height:1.35}
+.ln .b{flex:none;width:20px;text-align:center;font-weight:800}
+.ln.ok{color:var(--green-dk)} .ln.warn{color:var(--warn)} .ln.bad{color:var(--danger)} .ln.busy{color:var(--muted)}
+.ln.warn{background:var(--warn-bg);border-radius:10px;padding:8px 10px}
+.mini{min-height:40px;padding:0 14px;border-radius:11px;font-weight:650;font-size:15px;color:var(--green-dk);background:var(--soft)}
+.minirow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid var(--soft);border-top-color:var(--green);animation:sp .9s linear infinite;display:inline-block;flex:none}
+.spin.lg{width:40px;height:40px;border-width:4px}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* review */
+.rv{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.rvh{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;margin:18px 2px 6px}
+.rvr{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.rvr .k{font-size:13px;color:var(--muted);display:block}
+.rvr .v{font-size:16px;font-weight:600;display:block;word-break:break-word;white-space:pre-line}
+.rvr .tx{flex:1;min-width:0}
+.rvr .ed{color:var(--green-dk);font-weight:650;font-size:14px;flex:none}
+.rvr .v.later{color:var(--warn)}
+/* status page */
+.sl{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.si{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.si .ic{font-size:22px;width:28px;text-align:center;flex:none}
+.si .tx{flex:1;min-width:0}
+.si .l{font-weight:650;font-size:16px;display:block}
+.si .s{font-size:13px;color:var(--muted);display:block}
+.si.need{border-color:#ecc98c;background:#fffaf0}
+.big-ok{font-size:64px;text-align:center;margin:20px 0 4px}
+/* crop + pages */
+#crop{background:#111;color:#fff}
+#crop .top{color:#fff}
+#crop h3{flex:1;text-align:center;margin:0;font-size:16px;font-weight:500}
+#crop .iconbtn{color:#fff}
+#crop .bottom{background:#111}
+#crop .btn.secondary{background:#2a2d33;border-color:#3a3e46;color:#fff}
+.row2{display:flex;gap:10px}.row2>*{flex:1}
+#stage{flex:1;position:relative;touch-action:none;overflow:hidden}
+#stage canvas{position:absolute;left:0;top:0}
+#overlay{position:absolute;inset:0;width:100%;height:100%}
+#overlay polygon{fill:rgba(126,155,37,.2);stroke:#a3c63c;stroke-width:2.5}
+#overlay .h{fill:#fff;stroke:#a3c63c;stroke-width:3}
+#overlay .hit{fill:transparent}
+#loupe{position:absolute;width:120px;height:120px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.5);overflow:hidden;display:none;pointer-events:none}
+#loupe canvas{position:static}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:6px 0 14px}
+.seg button{flex:1;padding:10px 4px;border-radius:10px;font-weight:650;font-size:15px;color:var(--muted)}
+.seg button.on{background:var(--soft);color:var(--green-dk)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.thumb{position:relative;background:var(--card);border-radius:12px;border:1px solid var(--line);aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden}
+.thumb img{position:absolute;left:6px;top:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}
+.thumb .n{position:absolute;left:8px;top:8px;background:rgba(43,41,41,.78);color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px}
+.ptop h3{flex:1;text-align:center;margin:0;font-size:17px}
+/* overlays */
+#busy{position:fixed;inset:0;background:rgba(43,41,41,.55);display:none;align-items:center;justify-content:center;z-index:50}
+#busy.on{display:flex}
+#busy .box{background:var(--card);border-radius:18px;padding:22px 26px;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:80%;text-align:center}
+#sheetWrap{position:fixed;inset:0;background:rgba(43,41,41,.45);display:none;align-items:flex-end;z-index:40}
+#sheetWrap.on{display:flex}
+#sheet{background:var(--bg);width:100%;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + var(--safe-b));display:flex;flex-direction:column;gap:10px;max-height:90vh;overflow:auto}
+#sheet h3{margin:4px 0 4px;text-align:center;font-size:18px}
+#sheet p{margin:0 0 6px;text-align:center;color:var(--muted);font-size:15px}
+#toast{position:fixed;left:50%;top:calc(12px + var(--safe-t));transform:translateX(-50%);background:#2b2929;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:60;display:none;max-width:90%;text-align:center}
+#toast.on{display:block}
+input[type=file]{display:none}
+@media (min-width:640px){.screen:not(#crop){max-width:560px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<input id="cam" type="file" accept="image/*" capture="environment">
+<input id="pick" type="file" accept="application/pdf,image/*">
+
+<!-- WELCOME -->
+<section id="welcome" class="screen">
+  <div class="top"><div class="brand"><img src="icons/logo.png" alt=""><span>BreezePoint</span></div><button class="langbtn" data-lang></button></div>
+  <div class="body">
+    <h1 class="hero" data-t="wTitle"></h1>
+    <p class="lead" data-t="wText"></p>
+    <div class="note" data-t="wDocs"></div>
+  </div>
+  <div class="bottom">
+    <button class="btn primary big" id="btnStart"></button>
+    <button class="link hidden" id="btnStartOver" data-t="startOver"></button>
+  </div>
+</section>
+
+<!-- ONE QUESTION -->
+<section id="step" class="screen">
+  <div class="top"><button class="iconbtn" id="btnBack" aria-label="back">‹</button><div class="brand"></div><button class="langbtn" data-lang></button></div>
+  <div class="prog"><div id="prog"></div></div>
+  <div class="body" id="stepBody"></div>
+  <div class="bottom">
+    <button class="btn primary" id="btnNext"></button>
+    <button class="link hidden" id="btnSkip"></button>
+  </div>
+</section>
+
+<!-- CROP -->
+<section id="crop" class="screen">
+  <div class="top"><button class="iconbtn" id="cropClose" aria-label="close">✕</button><h3 data-t="cropTitle"></h3><span style="width:44px"></span></div>
+  <div id="stage">
+    <canvas id="cropCanvas"></canvas>
+    <svg id="overlay"></svg>
+    <div id="loupe"><canvas id="loupeCanvas" width="240" height="240" style="width:120px;height:120px"></canvas></div>
+  </div>
+  <div class="bottom">
+    <div class="row2"><button id="cropRetake" class="btn secondary" data-t="retake"></button><button id="cropFull" class="btn secondary" data-t="wholePhoto"></button></div>
+    <button id="cropNext" class="btn primary" data-t="next"></button>
+  </div>
+</section>
+
+<!-- PAGES OF A SCAN -->
+<section id="pages" class="screen">
+  <div class="top ptop"><button class="iconbtn" id="pagesClose" aria-label="close">✕</button><h3 id="pagesTitle"></h3><span style="width:44px"></span></div>
+  <div class="body">
+    <div class="seg" id="filterSeg"><button data-f="bw" data-t="bw"></button><button data-f="color" data-t="color"></button></div>
+    <div class="grid" id="grid"></div>
+    <p class="small muted" style="text-align:center" data-t="pageTip"></p>
+  </div>
+  <div class="bottom">
+    <button id="btnAddPage" class="btn secondary">＋ <span data-t="addPage"></span></button>
+    <button id="btnPagesDone" class="btn primary" data-t="next"></button>
+  </div>
+</section>
+
+<!-- SENT -->
+<section id="done" class="screen">
+  <div class="top"><div class="brand"><img src="icons/logo.png" alt=""><span>BreezePoint</span></div><button class="langbtn" data-lang></button></div>
+  <div class="body" id="doneBody"></div>
+  <div class="bottom" id="doneBottom"></div>
+</section>
+
+<!-- PERSONAL PAGE (returning partner) -->
+<section id="status" class="screen">
+  <div class="top"><div class="brand"><img src="icons/logo.png" alt=""><span>BreezePoint</span></div><button class="langbtn" data-lang></button></div>
+  <div class="body" id="statusBody"></div>
+</section>
+
+<div id="busy"><div class="box"><div class="spin lg"></div><div id="busyText"></div></div></div>
+<div id="sheetWrap"><div id="sheet"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+'use strict';
+/* =========================================================
+   SETTINGS
+   ========================================================= */
+// Same web app link as the BP Money app (BP Sheet script → Deploy → Manage deployments)
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwDtKAcMgS8cnfoxIh0Lg1ernixxZJvID6vpswU-tpVlPIht-3noQYb4qjIwOu0xZrDsA/exec';
+const VERSION = '1.1';
+const MAX_MB = 10;                 // per document (the script refuses bigger)
+const MAX_SRC = 2800, MAX_OUT = 2200, FILTER = {bw:[170,212], color:[115,236], ink:1};
+const LANGS = ['en','es','uk','pl'];
+const LANG_NAME = {en:'English', es:'Español', uk:'Українська', pl:'Polski'};
+const LANG_SHORT = {en:'EN', es:'ES', uk:'УКР', pl:'PL'};
+const LOCALE = {en:'en-US', es:'es-US', uk:'uk-UA', pl:'pl-PL'};
+const YEARS = ['0-2','2-5','5-10','10+'];
+const TAX_CLASSES = ['Individual / sole proprietor or single-member LLC','C corporation','S corporation','Partnership','Trust / estate',
+  'LLC taxed as C corporation','LLC taxed as S corporation','LLC taxed as partnership','Other'];
+const HOLDER = 'BreezePoint LLC\n11625 Hidden Valley Cove\nOrland Park, IL 60467';
+const W9_URL = 'https://www.irs.gov/pub/irs-pdf/fw9.pdf';
+// Used until the live list arrives from the BP sheet ("1" sheet, Specialties)
+const FALLBACK = {
+  contractor:['Architect','Cleaning','Countertops & Stone','Decks & Patios','Drywall','Dumpster & Waste Hauling','Electrical','Elevators','Engineering',
+    'Excavation & Grading','Fencing','Fireplaces','Flooring','Foundation & Concrete','Framing & Carpentry','Garage Doors','HVAC','Insulation','Insurance',
+    'Landscaping & Irrigation','Low Voltage & Smart Home','Masonry & Brickwork','Painting','Plumbing','Railings','Roofing','Septic','Shower Glass & Mirrors',
+    'Siding, Soffit & Gutters','Silt Fence','Soil Testing','Stairs','Steel & Ironwork','Surveying','Tile','Tree Removal','Trim Carpentry',
+    'Underground Utilities','Utilities','Waterproofing & Dampproofing','Well','Windows & Doors Installation'],
+  supplier:['Appliances Supply','Brick & Stone Supply','Cabinetry Supply','Flooring Supply','Lighting Supply','Lumber Supply','Porta-Potty Supply',
+    'Radiant Heat Supply','SIP Panels Supply','Steel Supply','Topsoil Supply','Trim Supply','Windows & Doors Supply']
+};
+
+/* =========================================================
+   ALL TEXT (one place per language)
+   ========================================================= */
+const plUk = (n, one, few, many) => { const a = n % 10, b = n % 100; return n === 1 ? one : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? few : many; };
+const STR = {
+en:{
+  next:'Next', send:'Send', cancel:'Cancel', change:'Change', remove:'Remove', replace:'Replace', retry:'Try again', optional:'optional', langTitle:'Language', loading:'Loading…',
+  wTitle:'Join BreezePoint as a trade partner', wText:'Tell us about your company. It takes about 5 minutes on your phone. No account or password needed.',
+  wDocs:'If you can, have your insurance certificate (COI) and W-9 ready. You can also skip them and send them later.',
+  start:'Start', continueDraft:'Continue where you left off', startOver:'Start over', startOverQ:'Start over? Your answers on this phone will be cleared.',
+  qType:'What do you do?', tContractor:'Contractor', tContractorSub:'My crew does the work: build, install, repair', tSupplier:'Material supplier', tSupplierSub:'I sell or deliver materials',
+  qTrade:'What is your main trade?', qSupply:'What do you supply?', search:'Search', other:'Other / not listed', otherTrade:'Your trade', otherSupply:'What kind of materials',
+  qMaterials:'Tell us more about what you supply', subMaterials:'Products, brands, anything that helps. Optional.', phMaterials:'For example: LED fixtures, recessed lights',
+  qWho:'Your company', lCompany:'Company name', hCompany:'If you work for yourself, type your own name.', lContact:'Your name',
+  qReach:'How can we reach you?', lPhone:'Phone', lEmail:'Email', hEmail:'We send a confirmation and your personal link here.',
+  qWhere:'Where is your business?', lAddress:'Business address', lWebsite:'Website',
+  qYears:'How many years in business?', years:{'0-2':'0–2 years','2-5':'2–5 years','5-10':'5–10 years','10+':'10+ years'},
+  qTaxRes:'Where does your company pay taxes?', resUS:'In the United States', resOut:'Outside the United States',
+  qEin:'Your EIN (tax ID)', subEin:'9 digits, like 12-3456789. It is on your W-9. You can leave it blank and send it later.', lEin:'EIN',
+  q1099:'Do you need a 1099 form from us at year-end?', yes:'Yes', no:'No', notSure:'Not sure',
+  qCoi:'Insurance certificate (COI)', subCoi:'Your insurance agent can send it. It must list:', coiRoles:'as Additional Insured and Loss Payee.',
+  sendAgent:'Send this to my agent', copied:'Copied. Paste it in a message to your agent.',
+  qLicense:'Contractor license', subLicense:'Only if your trade needs one, like plumbing or electrical.',
+  qW9:'W-9 form', subW9:'The IRS form with your tax ID. We need it to pay you.', getW9:'Get a blank W-9 (irs.gov)',
+  takePhoto:'Take a photo', chooseFile:'Choose a file (PDF or photo)', skipLater:'Skip, I’ll send it later', skip:'Skip',
+  qTaxClass:'Which box is checked on line 3 of your W-9?',
+  taxClasses:['Individual / sole proprietor or single-member LLC','C corporation','S corporation','Partnership','Trust / estate','LLC taxed as C corporation','LLC taxed as S corporation','LLC taxed as partnership','Other'],
+  qRefsAsk:'Would you like to add references?', subRefsAsk:'Builders or clients you have worked for. Optional.', refsYes:'Yes, add references', refsNo:'No, skip',
+  qRefs:'References', lRef:n=>'Reference '+n, phRef:'Name, company, phone or email',
+  qReview:'Check and send', rAbout:'You', rWork:'Your work', rDocs:'Documents', rType:'Type', rTrade:'Trade', rSupply:'Supplies', rDetails:'Details',
+  rYears:'Years in business', rTaxRes:'Taxes', r1099:'1099 form', rTaxClass:'W-9 line 3', rRefs:'References', refsN:n=>n+' added', later:'later', none:'—',
+  laterNote:'You can send these later with the personal link we email you:',
+  sending:'Sending…', uploading:'Uploading…', checking:'Uploading and checking…', uploaded:'Uploaded', waitSignal:'No signal. It will upload when you have signal.',
+  pagesN:n=>n===1?'1 page':n+' pages',
+  coiExp:d=>'Expires '+d, coiExpired:d=>'This certificate expired on '+d+'. Send the current one if you have it.',
+  coiNotCoi:'This doesn’t look like an insurance certificate. Check that you picked the right file.',
+  coiRolesMissing:r=>'BreezePoint LLC isn’t listed as '+r+' on it. You can still send it and ask your agent for an updated one.', and:' and ',
+  eChoice:'Pick one.', eTrade:'Pick your trade, or type it under “Other”.', eCompany:'Type your company name.', eContact:'Type your name.',
+  ePhone:'Type your phone number.', eEmail:'Check the email address.', eAddress:'Type your business address.',
+  noNet:'No signal. Your answers are saved on this phone. Tap Send again when you have signal.', serverErr:'Something went wrong on our side. Please try again in a few minutes.',
+  busyErr:'Too many requests right now. Please try again in an hour.', tooBig:'This file is too big (max 10 MB). Take photos of the pages instead.',
+  badType:'Please use a PDF or a photo.', badLink:'This link is no longer active. Please contact BreezePoint.',
+  cropTitle:'Drag the corners to the page edges', retake:'Retake', wholePhoto:'Whole photo', loadingScanner:'Getting the scanner ready…',
+  scannerSimple:'The scanner could not start, so the photo is used as is.', finding:'Finding the page…', preparing:'Preparing the PDF…', noPhoto:'Couldn’t open that picture. Try again.',
+  addPage:'Add page', bw:'Black & white', color:'Color', pageTip:'Tap a page to turn, adjust, retake or delete it.', pageN:n=>'Page '+n,
+  rotate:'Turn', adjust:'Adjust corners', retakePage:'Retake photo', deletePage:'Delete page', discardScan:'Delete this scan?', del:'Delete',
+  doneTitle:n=>n?'Thank you, '+n+'!':'Thank you!', doneText:e=>'We received your information. A confirmation with your personal link is on its way to '+e+'.',
+  doneSupplier:'We received your information. We’ll contact you when a project needs what you supply.', doneNoLink:'We received your information.',
+  stillNeeded:'Still needed:', addNow:'Add them now', laterHint:'Or later: open the link in our email anytime, from any phone.',
+  docNames:{coi:'Insurance certificate (COI)', coi_expired:'Current insurance certificate (COI)', w9:'W-9 form', license:'Contractor license'},
+  hi:n=>n?'Hi, '+n+'!':'Hi!', stAllSet:'You’re all set. Thank you!', stNeeded:'Still needed', stOnFile:'On file', stUntil:d=>'good until '+d,
+  stAdd:'Add', stNew:'Send new', stOptional:'Optional', stEin:'EIN (tax ID)', stNotYou:c=>'Not '+c+'? Start a new application', notYouQ:'Start a new application on this phone?',
+  sentOk:'Sent. Thank you!', offlineStatus:'No signal. This is what we knew last time.', expiredOn:d=>'expired on '+d
+},
+es:{
+  next:'Siguiente', send:'Enviar', cancel:'Cancelar', change:'Cambiar', remove:'Quitar', replace:'Reemplazar', retry:'Reintentar', optional:'opcional', langTitle:'Idioma', loading:'Cargando…',
+  wTitle:'Únase a BreezePoint como socio', wText:'Cuéntenos sobre su empresa. Toma unos 5 minutos desde su teléfono. No necesita cuenta ni contraseña.',
+  wDocs:'Si puede, tenga a mano su certificado de seguro (COI) y su W-9. También puede saltarlos y enviarlos después.',
+  start:'Empezar', continueDraft:'Continuar donde lo dejó', startOver:'Empezar de nuevo', startOverQ:'¿Empezar de nuevo? Se borrarán sus respuestas en este teléfono.',
+  qType:'¿A qué se dedica?', tContractor:'Contratista', tContractorSub:'Mi equipo hace el trabajo: construir, instalar, reparar', tSupplier:'Proveedor de materiales', tSupplierSub:'Vendo o entrego materiales',
+  qTrade:'¿Cuál es su oficio principal?', qSupply:'¿Qué suministra?', search:'Buscar', other:'Otro / no está en la lista', otherTrade:'Su oficio', otherSupply:'Qué tipo de materiales',
+  qMaterials:'Cuéntenos más sobre lo que suministra', subMaterials:'Productos, marcas, lo que ayude. Opcional.', phMaterials:'Por ejemplo: lámparas LED, luces empotradas',
+  qWho:'Su empresa', lCompany:'Nombre de la empresa', hCompany:'Si trabaja por su cuenta, escriba su nombre.', lContact:'Su nombre',
+  qReach:'¿Cómo le contactamos?', lPhone:'Teléfono', lEmail:'Correo electrónico', hEmail:'Aquí le enviamos la confirmación y su enlace personal.',
+  qWhere:'¿Dónde está su negocio?', lAddress:'Dirección del negocio', lWebsite:'Sitio web',
+  qYears:'¿Cuántos años lleva en el negocio?', years:{'0-2':'0–2 años','2-5':'2–5 años','5-10':'5–10 años','10+':'Más de 10 años'},
+  qTaxRes:'¿Dónde paga impuestos su empresa?', resUS:'En Estados Unidos', resOut:'Fuera de Estados Unidos',
+  qEin:'Su EIN (número fiscal)', subEin:'9 dígitos, como 12-3456789. Está en su W-9. Puede dejarlo en blanco y enviarlo después.', lEin:'EIN',
+  q1099:'¿Necesita un formulario 1099 de nosotros al final del año?', yes:'Sí', no:'No', notSure:'No estoy seguro',
+  qCoi:'Certificado de seguro (COI)', subCoi:'Su agente de seguros se lo puede enviar. Debe incluir a:', coiRoles:'como Additional Insured (asegurado adicional) y Loss Payee (beneficiario).',
+  sendAgent:'Enviar esto a mi agente', copied:'Copiado. Péguelo en un mensaje a su agente.',
+  qLicense:'Licencia de contratista', subLicense:'Solo si su oficio la requiere, como plomería o electricidad.',
+  qW9:'Formulario W-9', subW9:'El formulario del IRS con su número fiscal. Lo necesitamos para pagarle.', getW9:'Descargar un W-9 en blanco (irs.gov)',
+  takePhoto:'Tomar una foto', chooseFile:'Elegir un archivo (PDF o foto)', skipLater:'Saltar, lo envío después', skip:'Saltar',
+  qTaxClass:'¿Qué casilla está marcada en la línea 3 de su W-9?',
+  taxClasses:['Persona física / propietario único o LLC de un solo miembro','Corporación C','Corporación S','Sociedad colectiva (partnership)','Fideicomiso / sucesión','LLC que tributa como corporación C','LLC que tributa como corporación S','LLC que tributa como sociedad (partnership)','Otro'],
+  qRefsAsk:'¿Quiere agregar referencias?', subRefsAsk:'Constructores o clientes para los que ha trabajado. Opcional.', refsYes:'Sí, agregar referencias', refsNo:'No, saltar',
+  qRefs:'Referencias', lRef:n=>'Referencia '+n, phRef:'Nombre, empresa, teléfono o correo',
+  qReview:'Revise y envíe', rAbout:'Usted', rWork:'Su trabajo', rDocs:'Documentos', rType:'Tipo', rTrade:'Oficio', rSupply:'Suministra', rDetails:'Detalles',
+  rYears:'Años en el negocio', rTaxRes:'Impuestos', r1099:'Formulario 1099', rTaxClass:'W-9, línea 3', rRefs:'Referencias', refsN:n=>n===1?'1 agregada':n+' agregadas', later:'después', none:'—',
+  laterNote:'Puede enviarlos después con el enlace personal que le mandamos por correo:',
+  sending:'Enviando…', uploading:'Subiendo…', checking:'Subiendo y revisando…', uploaded:'Subido', waitSignal:'Sin señal. Se subirá cuando tenga señal.',
+  pagesN:n=>n===1?'1 página':n+' páginas',
+  coiExp:d=>'Vence el '+d, coiExpired:d=>'Este certificado venció el '+d+'. Envíe el vigente si lo tiene.',
+  coiNotCoi:'No parece un certificado de seguro. Revise que eligió el archivo correcto.',
+  coiRolesMissing:r=>'BreezePoint LLC no figura como '+r+'. Puede enviarlo igual y pedir a su agente uno actualizado.', and:' ni ',
+  eChoice:'Elija una opción.', eTrade:'Elija su oficio o escríbalo en «Otro».', eCompany:'Escriba el nombre de su empresa.', eContact:'Escriba su nombre.',
+  ePhone:'Escriba su teléfono.', eEmail:'Revise el correo electrónico.', eAddress:'Escriba la dirección del negocio.',
+  noNet:'Sin señal. Sus respuestas están guardadas en este teléfono. Toque Enviar otra vez cuando tenga señal.', serverErr:'Algo falló de nuestro lado. Inténtelo de nuevo en unos minutos.',
+  busyErr:'Demasiadas solicitudes ahora mismo. Inténtelo en una hora.', tooBig:'El archivo es demasiado grande (máx. 10 MB). Mejor tome fotos de las páginas.',
+  badType:'Use un PDF o una foto.', badLink:'Este enlace ya no está activo. Comuníquese con BreezePoint.',
+  cropTitle:'Arrastre las esquinas a los bordes de la página', retake:'Repetir', wholePhoto:'Foto completa', loadingScanner:'Preparando el escáner…',
+  scannerSimple:'El escáner no pudo iniciar; se usa la foto tal cual.', finding:'Buscando la página…', preparing:'Preparando el PDF…', noPhoto:'No se pudo abrir la foto. Inténtelo de nuevo.',
+  addPage:'Agregar página', bw:'Blanco y negro', color:'Color', pageTip:'Toque una página para girarla, ajustarla, repetirla o borrarla.', pageN:n=>'Página '+n,
+  rotate:'Girar', adjust:'Ajustar esquinas', retakePage:'Repetir foto', deletePage:'Borrar página', discardScan:'¿Borrar este escaneo?', del:'Borrar',
+  doneTitle:n=>n?'¡Gracias, '+n+'!':'¡Gracias!', doneText:e=>'Recibimos su información. Le enviamos una confirmación con su enlace personal a '+e+'.',
+  doneSupplier:'Recibimos su información. Le contactaremos cuando un proyecto necesite lo que usted suministra.', doneNoLink:'Recibimos su información.',
+  stillNeeded:'Todavía falta:', addNow:'Agregarlos ahora', laterHint:'O después: abra el enlace de nuestro correo cuando quiera, desde cualquier teléfono.',
+  docNames:{coi:'Certificado de seguro (COI)', coi_expired:'Certificado de seguro vigente (COI)', w9:'Formulario W-9', license:'Licencia de contratista'},
+  hi:n=>n?'¡Hola, '+n+'!':'¡Hola!', stAllSet:'Todo está en orden. ¡Gracias!', stNeeded:'Falta', stOnFile:'Ya lo tenemos', stUntil:d=>'vigente hasta el '+d,
+  stAdd:'Agregar', stNew:'Enviar nuevo', stOptional:'Opcional', stEin:'EIN (número fiscal)', stNotYou:c=>'¿No es '+c+'? Empezar una nueva solicitud', notYouQ:'¿Empezar una nueva solicitud en este teléfono?',
+  sentOk:'Enviado. ¡Gracias!', offlineStatus:'Sin señal. Esto es lo último que sabíamos.', expiredOn:d=>'venció el '+d
+},
+uk:{
+  next:'Далі', send:'Надіслати', cancel:'Скасувати', change:'Змінити', remove:'Прибрати', replace:'Замінити', retry:'Спробувати ще раз', optional:'необов’язково', langTitle:'Мова', loading:'Завантаження…',
+  wTitle:'Станьте партнером BreezePoint', wText:'Розкажіть про свою компанію. Це займе близько 5 хвилин з телефона. Обліковий запис чи пароль не потрібні.',
+  wDocs:'Якщо можете, підготуйте сертифікат страхування (COI) і форму W-9. Їх можна пропустити й надіслати пізніше.',
+  start:'Почати', continueDraft:'Продовжити з того ж місця', startOver:'Почати спочатку', startOverQ:'Почати спочатку? Ваші відповіді на цьому телефоні буде видалено.',
+  qType:'Чим ви займаєтеся?', tContractor:'Підрядник', tContractorSub:'Моя бригада виконує роботи: будівництво, монтаж, ремонт', tSupplier:'Постачальник матеріалів', tSupplierSub:'Я продаю або постачаю матеріали',
+  qTrade:'Яка ваша основна спеціальність?', qSupply:'Що ви постачаєте?', search:'Пошук', other:'Інше / немає в списку', otherTrade:'Ваша спеціальність', otherSupply:'Які матеріали',
+  qMaterials:'Розкажіть більше про те, що ви постачаєте', subMaterials:'Товари, бренди — усе, що допоможе. Необов’язково.', phMaterials:'Наприклад: LED-світильники, вбудовані світильники',
+  qWho:'Ваша компанія', lCompany:'Назва компанії', hCompany:'Якщо працюєте самі на себе, напишіть своє ім’я.', lContact:'Ваше ім’я',
+  qReach:'Як з вами зв’язатися?', lPhone:'Телефон', lEmail:'Ел. пошта', hEmail:'Сюди ми надішлемо підтвердження та ваше особисте посилання.',
+  qWhere:'Де знаходиться ваша компанія?', lAddress:'Адреса компанії', lWebsite:'Вебсайт',
+  qYears:'Скільки років працює ваша компанія?', years:{'0-2':'0–2 роки','2-5':'2–5 років','5-10':'5–10 років','10+':'Понад 10 років'},
+  qTaxRes:'Де ваша компанія сплачує податки?', resUS:'У США', resOut:'За межами США',
+  qEin:'Ваш EIN (податковий номер)', subEin:'9 цифр, наприклад 12-3456789. Він є у формі W-9. Можна залишити порожнім і надіслати пізніше.', lEin:'EIN',
+  q1099:'Чи потрібна вам від нас форма 1099 наприкінці року?', yes:'Так', no:'Ні', notSure:'Не знаю',
+  qCoi:'Сертифікат страхування (COI)', subCoi:'Його може надіслати ваш страховий агент. У ньому має бути вказано:', coiRoles:'як Additional Insured (додатково застрахована особа) і Loss Payee (отримувач відшкодування).',
+  sendAgent:'Надіслати це моєму агенту', copied:'Скопійовано. Вставте це в повідомлення агенту.',
+  qLicense:'Ліцензія підрядника', subLicense:'Лише якщо вона потрібна для вашої спеціальності, наприклад сантехніка чи електрика.',
+  qW9:'Форма W-9', subW9:'Форма IRS з вашим податковим номером. Вона потрібна, щоб ми могли вам платити.', getW9:'Завантажити порожню форму W-9 (irs.gov)',
+  takePhoto:'Сфотографувати', chooseFile:'Вибрати файл (PDF або фото)', skipLater:'Пропустити, надішлю пізніше', skip:'Пропустити',
+  qTaxClass:'Яке поле позначено в рядку 3 вашої форми W-9?',
+  taxClasses:['Фізична особа / одноосібний власник або LLC з одним учасником','Корпорація C','Корпорація S','Партнерство (partnership)','Траст / спадкове майно','LLC, що оподатковується як корпорація C','LLC, що оподатковується як корпорація S','LLC, що оподатковується як партнерство','Інше'],
+  qRefsAsk:'Бажаєте додати рекомендації?', subRefsAsk:'Забудовники чи клієнти, для яких ви працювали. Необов’язково.', refsYes:'Так, додати рекомендації', refsNo:'Ні, пропустити',
+  qRefs:'Рекомендації', lRef:n=>'Рекомендація '+n, phRef:'Ім’я, компанія, телефон або ел. пошта',
+  qReview:'Перевірте та надішліть', rAbout:'Ви', rWork:'Ваша робота', rDocs:'Документи', rType:'Тип', rTrade:'Спеціальність', rSupply:'Постачає', rDetails:'Деталі',
+  rYears:'Років на ринку', rTaxRes:'Податки', r1099:'Форма 1099', rTaxClass:'W-9, рядок 3', rRefs:'Рекомендації', refsN:n=>'додано: '+n, later:'пізніше', none:'—',
+  laterNote:'Їх можна надіслати пізніше за особистим посиланням, яке ми надішлемо вам на пошту:',
+  sending:'Надсилаємо…', uploading:'Завантажуємо…', checking:'Завантажуємо й перевіряємо…', uploaded:'Завантажено', waitSignal:'Немає зв’язку. Завантажиться, коли з’явиться зв’язок.',
+  pagesN:n=>n+' '+plUk(n,'сторінка','сторінки','сторінок'),
+  coiExp:d=>'Діє до '+d, coiExpired:d=>'Термін дії цього сертифіката закінчився '+d+'. Надішліть чинний, якщо він у вас є.',
+  coiNotCoi:'Це не схоже на сертифікат страхування. Перевірте, чи вибрали правильний файл.',
+  coiRolesMissing:r=>'BreezePoint LLC не вказано як '+r+'. Ви все одно можете його надіслати й попросити агента про оновлений.', and:' і ',
+  eChoice:'Виберіть варіант.', eTrade:'Виберіть спеціальність або впишіть її в «Інше».', eCompany:'Напишіть назву компанії.', eContact:'Напишіть своє ім’я.',
+  ePhone:'Напишіть номер телефону.', eEmail:'Перевірте адресу ел. пошти.', eAddress:'Напишіть адресу компанії.',
+  noNet:'Немає зв’язку. Відповіді збережено на цьому телефоні. Натисніть «Надіслати» ще раз, коли з’явиться зв’язок.', serverErr:'Щось пішло не так з нашого боку. Спробуйте ще раз за кілька хвилин.',
+  busyErr:'Забагато запитів. Спробуйте за годину.', tooBig:'Файл завеликий (макс. 10 МБ). Краще сфотографуйте сторінки.',
+  badType:'Використайте PDF або фото.', badLink:'Це посилання більше не діє. Зверніться до BreezePoint.',
+  cropTitle:'Перетягніть кути до країв сторінки', retake:'Перезняти', wholePhoto:'Усе фото', loadingScanner:'Готуємо сканер…',
+  scannerSimple:'Сканер не запустився, тож фото використано як є.', finding:'Шукаємо сторінку…', preparing:'Готуємо PDF…', noPhoto:'Не вдалося відкрити фото. Спробуйте ще раз.',
+  addPage:'Додати сторінку', bw:'Чорно-біле', color:'Кольорове', pageTip:'Торкніться сторінки, щоб повернути, підрівняти, перезняти чи видалити її.', pageN:n=>'Сторінка '+n,
+  rotate:'Повернути', adjust:'Підрівняти кути', retakePage:'Перезняти фото', deletePage:'Видалити сторінку', discardScan:'Видалити цей скан?', del:'Видалити',
+  doneTitle:n=>n?'Дякуємо, '+n+'!':'Дякуємо!', doneText:e=>'Ми отримали ваші дані. Підтвердження з особистим посиланням надіслано на '+e+'.',
+  doneSupplier:'Ми отримали ваші дані. Зв’яжемося з вами, коли для проєкту знадобиться те, що ви постачаєте.', doneNoLink:'Ми отримали ваші дані.',
+  stillNeeded:'Ще потрібно:', addNow:'Додати зараз', laterHint:'Або пізніше: відкрийте посилання з нашого листа будь-коли, з будь-якого телефона.',
+  docNames:{coi:'Сертифікат страхування (COI)', coi_expired:'Чинний сертифікат страхування (COI)', w9:'Форма W-9', license:'Ліцензія підрядника'},
+  hi:n=>n?'Вітаємо, '+n+'!':'Вітаємо!', stAllSet:'Усе гаразд. Дякуємо!', stNeeded:'Ще потрібно', stOnFile:'Уже є', stUntil:d=>'дійсний до '+d,
+  stAdd:'Додати', stNew:'Оновити', stOptional:'Необов’язково', stEin:'EIN (податковий номер)', stNotYou:c=>'Не '+c+'? Почати нову заявку', notYouQ:'Почати нову заявку на цьому телефоні?',
+  sentOk:'Надіслано. Дякуємо!', offlineStatus:'Немає зв’язку. Ось що ми знали минулого разу.', expiredOn:d=>'закінчився '+d
+},
+pl:{
+  next:'Dalej', send:'Wyślij', cancel:'Anuluj', change:'Zmień', remove:'Usuń', replace:'Zamień', retry:'Spróbuj ponownie', optional:'opcjonalnie', langTitle:'Język', loading:'Ładowanie…',
+  wTitle:'Zostań partnerem BreezePoint', wText:'Opowiedz nam o swojej firmie. Zajmie to około 5 minut na telefonie. Bez zakładania konta i hasła.',
+  wDocs:'Jeśli możesz, przygotuj certyfikat ubezpieczenia (COI) i formularz W-9. Możesz je też pominąć i wysłać później.',
+  start:'Rozpocznij', continueDraft:'Kontynuuj wypełnianie', startOver:'Zacznij od nowa', startOverQ:'Zacząć od nowa? Twoje odpowiedzi na tym telefonie zostaną usunięte.',
+  qType:'Czym się zajmujesz?', tContractor:'Wykonawca', tContractorSub:'Moja ekipa wykonuje prace: budowa, montaż, naprawy', tSupplier:'Dostawca materiałów', tSupplierSub:'Sprzedaję lub dostarczam materiały',
+  qTrade:'Jaka jest Twoja główna specjalizacja?', qSupply:'Co dostarczasz?', search:'Szukaj', other:'Inne / brak na liście', otherTrade:'Twoja specjalizacja', otherSupply:'Jakie materiały',
+  qMaterials:'Napisz więcej o tym, co dostarczasz', subMaterials:'Produkty, marki – wszystko, co pomoże. Opcjonalnie.', phMaterials:'Na przykład: oprawy LED, oświetlenie wpuszczane',
+  qWho:'Twoja firma', lCompany:'Nazwa firmy', hCompany:'Jeśli pracujesz na własny rachunek, wpisz swoje imię i nazwisko.', lContact:'Imię i nazwisko',
+  qReach:'Jak możemy się z Tobą skontaktować?', lPhone:'Telefon', lEmail:'E-mail', hEmail:'Na ten adres wyślemy potwierdzenie i Twój osobisty link.',
+  qWhere:'Gdzie jest Twoja firma?', lAddress:'Adres firmy', lWebsite:'Strona internetowa',
+  qYears:'Ile lat działa Twoja firma?', years:{'0-2':'0–2 lata','2-5':'2–5 lat','5-10':'5–10 lat','10+':'Ponad 10 lat'},
+  qTaxRes:'Gdzie Twoja firma płaci podatki?', resUS:'W Stanach Zjednoczonych', resOut:'Poza Stanami Zjednoczonymi',
+  qEin:'Twój EIN (numer podatkowy)', subEin:'9 cyfr, np. 12-3456789. Znajdziesz go na formularzu W-9. Możesz zostawić puste i wysłać później.', lEin:'EIN',
+  q1099:'Czy potrzebujesz od nas formularza 1099 na koniec roku?', yes:'Tak', no:'Nie', notSure:'Nie wiem',
+  qCoi:'Certyfikat ubezpieczenia (COI)', subCoi:'Może go wysłać Twój agent ubezpieczeniowy. Musi zawierać:', coiRoles:'jako Additional Insured (dodatkowy ubezpieczony) i Loss Payee (odbiorca odszkodowania).',
+  sendAgent:'Wyślij to mojemu agentowi', copied:'Skopiowano. Wklej to w wiadomości do agenta.',
+  qLicense:'Licencja wykonawcy', subLicense:'Tylko jeśli wymaga jej Twoja branża, np. hydraulika lub elektryka.',
+  qW9:'Formularz W-9', subW9:'Formularz IRS z Twoim numerem podatkowym. Potrzebujemy go, żeby Ci płacić.', getW9:'Pobierz pusty formularz W-9 (irs.gov)',
+  takePhoto:'Zrób zdjęcie', chooseFile:'Wybierz plik (PDF lub zdjęcie)', skipLater:'Pomiń, wyślę później', skip:'Pomiń',
+  qTaxClass:'Które pole jest zaznaczone w linii 3 Twojego W-9?',
+  taxClasses:['Osoba fizyczna / jednoosobowa działalność lub jednoosobowe LLC','Korporacja C','Korporacja S','Spółka osobowa (partnership)','Trust / masa spadkowa','LLC opodatkowane jak korporacja C','LLC opodatkowane jak korporacja S','LLC opodatkowane jak spółka osobowa','Inne'],
+  qRefsAsk:'Czy chcesz dodać referencje?', subRefsAsk:'Wykonawcy generalni lub klienci, dla których pracowałeś. Opcjonalnie.', refsYes:'Tak, dodaj referencje', refsNo:'Nie, pomiń',
+  qRefs:'Referencje', lRef:n=>'Referencja '+n, phRef:'Imię, firma, telefon lub e-mail',
+  qReview:'Sprawdź i wyślij', rAbout:'Ty', rWork:'Twoja praca', rDocs:'Dokumenty', rType:'Rodzaj', rTrade:'Specjalizacja', rSupply:'Dostarcza', rDetails:'Szczegóły',
+  rYears:'Lata działalności', rTaxRes:'Podatki', r1099:'Formularz 1099', rTaxClass:'W-9, linia 3', rRefs:'Referencje', refsN:n=>'dodano: '+n, later:'później', none:'—',
+  laterNote:'Możesz je wysłać później przez osobisty link, który wyślemy e-mailem:',
+  sending:'Wysyłanie…', uploading:'Przesyłanie…', checking:'Przesyłanie i sprawdzanie…', uploaded:'Przesłano', waitSignal:'Brak zasięgu. Prześle się, gdy pojawi się zasięg.',
+  pagesN:n=>n+' '+plUk(n,'strona','strony','stron'),
+  coiExp:d=>'Ważny do '+d, coiExpired:d=>'Ten certyfikat wygasł '+d+'. Wyślij aktualny, jeśli go masz.',
+  coiNotCoi:'To nie wygląda na certyfikat ubezpieczenia. Sprawdź, czy wybrano właściwy plik.',
+  coiRolesMissing:r=>'BreezePoint LLC nie jest wpisana jako '+r+'. Możesz go wysłać i poprosić agenta o zaktualizowany.', and:' ani ',
+  eChoice:'Wybierz jedną opcję.', eTrade:'Wybierz specjalizację albo wpisz ją w „Inne”.', eCompany:'Wpisz nazwę firmy.', eContact:'Wpisz imię i nazwisko.',
+  ePhone:'Wpisz numer telefonu.', eEmail:'Sprawdź adres e-mail.', eAddress:'Wpisz adres firmy.',
+  noNet:'Brak zasięgu. Odpowiedzi są zapisane na tym telefonie. Naciśnij „Wyślij” ponownie, gdy pojawi się zasięg.', serverErr:'Coś poszło nie tak po naszej stronie. Spróbuj ponownie za kilka minut.',
+  busyErr:'Zbyt wiele zgłoszeń. Spróbuj za godzinę.', tooBig:'Plik jest za duży (maks. 10 MB). Zrób lepiej zdjęcia stron.',
+  badType:'Użyj pliku PDF lub zdjęcia.', badLink:'Ten link jest już nieaktywny. Skontaktuj się z BreezePoint.',
+  cropTitle:'Przeciągnij rogi do krawędzi strony', retake:'Powtórz', wholePhoto:'Całe zdjęcie', loadingScanner:'Przygotowuję skaner…',
+  scannerSimple:'Skaner się nie uruchomił, więc zdjęcie zostanie użyte bez zmian.', finding:'Szukam strony…', preparing:'Przygotowuję PDF…', noPhoto:'Nie udało się otworzyć zdjęcia. Spróbuj ponownie.',
+  addPage:'Dodaj stronę', bw:'Czarno-białe', color:'Kolorowe', pageTip:'Dotknij strony, aby ją obrócić, poprawić, powtórzyć lub usunąć.', pageN:n=>'Strona '+n,
+  rotate:'Obróć', adjust:'Popraw rogi', retakePage:'Zrób zdjęcie ponownie', deletePage:'Usuń stronę', discardScan:'Usunąć ten skan?', del:'Usuń',
+  doneTitle:n=>n?'Dziękujemy, '+n+'!':'Dziękujemy!', doneText:e=>'Otrzymaliśmy Twoje informacje. Potwierdzenie z osobistym linkiem wysłaliśmy na '+e+'.',
+  doneSupplier:'Otrzymaliśmy Twoje informacje. Skontaktujemy się, gdy projekt będzie potrzebował tego, co dostarczasz.', doneNoLink:'Otrzymaliśmy Twoje informacje.',
+  stillNeeded:'Jeszcze potrzebne:', addNow:'Dodaj teraz', laterHint:'Albo później: otwórz link z naszego e-maila w dowolnej chwili, na dowolnym telefonie.',
+  docNames:{coi:'Certyfikat ubezpieczenia (COI)', coi_expired:'Aktualny certyfikat ubezpieczenia (COI)', w9:'Formularz W-9', license:'Licencja wykonawcy'},
+  hi:n=>n?'Witaj, '+n+'!':'Witaj!', stAllSet:'Wszystko gotowe. Dziękujemy!', stNeeded:'Jeszcze potrzebne', stOnFile:'Mamy już', stUntil:d=>'ważny do '+d,
+  stAdd:'Dodaj', stNew:'Wyślij nowy', stOptional:'Opcjonalnie', stEin:'EIN (numer podatkowy)', stNotYou:c=>'To nie '+c+'? Zacznij nowe zgłoszenie', notYouQ:'Rozpocząć nowe zgłoszenie na tym telefonie?',
+  sentOk:'Wysłano. Dziękujemy!', offlineStatus:'Brak zasięgu. To stan z ostatniego razu.', expiredOn:d=>'wygasł '+d
+}};
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = id => document.getElementById(id);
+function ls(k, v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){ return null; } }
+function lj(k){ try{ return JSON.parse(ls(k) || 'null'); }catch(e){ return null; } }
+function pickLang(){
+  const saved = ls('bpp_lang'); if(LANGS.includes(saved)) return saved;
+  for(const l of (navigator.languages || [navigator.language || 'en'])){ const c = String(l).slice(0,2).toLowerCase(); if(LANGS.includes(c)) return c; }
+  return 'en';
+}
+let lang = pickLang();
+function t(k, ...a){ const v = STR[lang][k] !== undefined ? STR[lang][k] : STR.en[k]; return typeof v === 'function' ? v(...a) : v; }
+function el(tag, props, ...kids){
+  const e = document.createElement(tag);
+  if(props) for(const k in props){ const v = props[k]; if(v == null || v === false) continue;
+    if(k === 'class') e.className = v; else if(k === 'text') e.textContent = v; else if(k === 'html') e.innerHTML = v;
+    else if(k.startsWith('on')) e.addEventListener(k.slice(2), v); else if(k === 'style') e.style.cssText = v; else e.setAttribute(k, v === true ? '' : v); }
+  kids.flat().forEach(c => { if(c == null || c === false) return; e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+  return e;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const dist = (a,b) => Math.hypot(a[0]-b[0], a[1]-b[1]);
+const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2,'0')).join('');
+const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const first = n => String(n || '').trim().split(/\s+/)[0] || '';
+function fmtDate(iso){ const m = String(iso||'').match(/^(\d{4})-(\d\d)-(\d\d)/); if(!m) return iso||''; return new Date(+m[1], +m[2]-1, +m[3]).toLocaleDateString(LOCALE[lang], {year:'numeric', month:'short', day:'numeric'}); }
+function fmtSize(b){ return b >= 1048576 ? (b/1048576).toFixed(1)+' MB' : Math.max(1, Math.round(b/1024))+' KB'; }
+let cur = 'welcome';
+function show(id){ document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); cur = id; }
+function busy(on, text){ $('busy').classList.toggle('on', !!on); if(text) $('busyText').textContent = text; }
+let toastT; function toast(msg, ms){ const e = $('toast'); e.textContent = msg; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), ms || 3600); }
+function sheet(title, note, actions, noCancel){
+  const s = $('sheet'); s.innerHTML = '';
+  if(title) s.appendChild(el('h3', {text:title}));
+  if(note) s.appendChild(el('p', {text:note}));
+  (noCancel ? actions : actions.concat([{label:t('cancel')}])).forEach(a => s.appendChild(el('button', {
+    class:'btn ' + (a.kind === 'primary' ? 'primary' : 'secondary') + (a.kind === 'danger' ? ' danger' : ''), text:a.label,
+    onclick:() => { closeSheet(); a.fn && a.fn(); }})));
+  $('sheetWrap').classList.add('on');
+}
+function closeSheet(){ $('sheetWrap').classList.remove('on'); }
+$('sheetWrap').addEventListener('click', e => { if(e.target.id === 'sheetWrap') closeSheet(); });
+function canvasToBlob(c, q){ return new Promise(r => c.toBlob(r, 'image/jpeg', q)); }
+function loadImg(src){ return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+async function blobToCanvas(blob, max){
+  const url = URL.createObjectURL(blob);
+  try{ const img = await loadImg(url); const w = img.naturalWidth, h = img.naturalHeight, s = max ? Math.min(1, max/Math.max(w,h)) : 1;
+    const c = document.createElement('canvas'); c.width = Math.round(w*s); c.height = Math.round(h*s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c; }
+  finally{ URL.revokeObjectURL(url); }
+}
+function blobToB64(blob){ return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); }); }
+
+/* ---------- talking to the BP sheet ---------- */
+async function api(action, payload, timeout){
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), timeout || 60000);
+  let j;
+  try{ const r = await fetch(SCRIPT_URL, {method:'POST', body:JSON.stringify(Object.assign({action}, payload || {})), redirect:'follow', signal:ctl.signal}); j = await r.json(); }
+  catch(e){ throw {net:true}; }
+  finally{ clearTimeout(tm); }
+  if(!j) throw {code:'server'};
+  if(j.error) throw {code:j.error, doc:j.doc};
+  return j;
+}
+function errText(e){
+  if(!e) return t('serverErr');
+  if(e.net) return t('noNet');
+  return ({busy:t('busyErr'), too_big:t('tooBig'), bad_type:t('badType'), bad_link:t('badLink'), need_email:t('eEmail'), need_phone:t('ePhone'), need_trade:t('eTrade'), need_name:t('eCompany')})[e.code] || t('serverErr');
+}
+
+/* ---------- files kept on the phone until sent (IndexedDB) ---------- */
+let _db = null;
+function idb(){ if(_db) return Promise.resolve(_db); return new Promise((res, rej) => { const r = indexedDB.open('bpp', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('files'); r.onsuccess = () => { _db = r.result; res(_db); }; r.onerror = () => rej(r.error); }); }
+function idbDo(mode, fn){ return idb().then(d => new Promise((res, rej) => { const x = d.transaction('files', mode); const q = fn(x.objectStore('files')); x.oncomplete = () => res(q && q.result); x.onerror = () => rej(x.error); })); }
+const idbPut = (k, v) => idbDo('readwrite', s => s.put(v, k)).catch(() => {});
+const idbGet = k => idbDo('readonly', s => s.get(k)).catch(() => null);
+const idbDel = k => idbDo('readwrite', s => s.delete(k)).catch(() => {});
+const mem = {};      // same files in memory (if IndexedDB isn't available, e.g. private browsing)
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const S = {
+  A:{refs:['','','']}, docs:{}, sid:'', cid:'', step:'type', returnTo:'', hp:'',
+  mode:'apply',                       // apply = new application · finish = sending missing documents later
+  fdocs:{}, fsid:'', fcid:'', fdoc:'', ftaxClass:'', fstep:'',
+  token:ls('bpp_token') || '', status:lj('bpp_status'), lists:null, sending:false
+};
+function docs(){ return S.mode === 'finish' ? S.fdocs : S.docs; }
+function dkey(doc){ return (S.mode === 'finish' ? 'fin:' : 'app:') + doc; }
+function sidNow(){ return S.mode === 'finish' ? S.fsid : S.sid; }
+function saveDraft(){
+  if(S.mode !== 'apply') return;
+  const d = {}; for(const k in S.docs){ const x = S.docs[k]; if(x) d[k] = {name:x.name, size:x.size, pages:x.pages, mime:x.mime, thumb:x.thumb||'', fileId:x.fileId||'', read:x.read||null, status:x.status === 'ok' ? 'ok' : 'wait'}; }
+  ls('bpp_draft', JSON.stringify({A:S.A, docs:d, sid:S.sid, cid:S.cid, step:S.step, at:Date.now()}));
+}
+function loadDraft(){
+  const d = lj('bpp_draft'); if(!d || !d.A) return false;
+  S.A = Object.assign({refs:['','','']}, d.A); S.docs = d.docs || {}; S.sid = d.sid || rid(); S.cid = d.cid || ''; S.step = d.step || 'type';
+  return true;
+}
+function clearDraft(){ ls('bpp_draft', null); ['coi','license','w9'].forEach(k => { idbDel('app:'+k); delete mem['app:'+k]; }); S.A = {refs:['','','']}; S.docs = {}; S.sid = ''; S.cid = ''; S.step = 'type'; S.returnTo = ''; }
+
+/* ---------- live trade list in the partner's language ---------- */
+async function loadLists(){
+  S.lists = lj('bpp_lists_' + lang);
+  try{
+    const r = await api('p_lists', {lang}, 25000);
+    if(r && r.contractor && r.contractor.length){ S.lists = r; ls('bpp_lists_' + lang, JSON.stringify(r)); if(cur === 'step' && S.step === 'trade') renderStep(); }
+  }catch(e){ /* offline: cached or built-in list */ }
+}
+function tradeList(type){ const L = S.lists && S.lists.lang === lang && S.lists[type]; return (L && L.length) ? L : FALLBACK[type].map(v => ({v, l:v})); }
+function tradeLabel(v){ const x = tradeList(S.A.type).find(o => o.v === v); return x ? x.l : v; }
+
+/* ---------- language switch ---------- */
+function applyText(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll('[data-lang]').forEach(b => { b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>' + LANG_SHORT[lang]; b.setAttribute('aria-label', t('langTitle')); });
+  $('btnStart').textContent = lj('bpp_draft') ? t('continueDraft') : t('start');
+}
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => sheet(t('langTitle'), '', LANGS.map(l => ({label:LANG_NAME[l], kind:l === lang ? 'primary' : '', fn:() => setLang(l)}))));
+function setLang(l){
+  lang = l; ls('bpp_lang', l); applyText(); loadLists();
+  if(cur === 'step') renderStep(); else if(cur === 'done') renderDone(); else if(cur === 'status') renderStatus(); else if(cur === 'pages') renderPages();
+}
+
+/* =========================================================
+   QUESTIONS — one per screen
+   ========================================================= */
+function stepList(){
+  if(S.mode === 'finish') return S.fdoc === 'w9' ? ['w9','taxclass'] : [S.fdoc];
+  const a = S.A, s = ['type','trade'];
+  if(a.type === 'supplier') s.push('materials');
+  s.push('who','reach','where');
+  if(a.type !== 'supplier') s.push('years');
+  if(a.type === 'supplier') s.push('taxres');
+  if(a.type !== 'supplier' || a.taxRes === 'United States') s.push('ein');
+  if(a.type !== 'supplier'){ s.push('need1099','coi','license','w9'); if(S.docs.w9) s.push('taxclass'); }
+  s.push('refsask'); if(a.refsAsk === 'yes') s.push('refs');
+  s.push('review');
+  return s;
+}
+
+// building blocks
+function choiceList(box, items, value, onPick, big){
+  const wrap = el('div', {class:'opts'});
+  items.forEach(it => wrap.appendChild(el('button', {class:'opt' + (big ? ' big' : '') + (it.v === value ? ' on' : ''), type:'button', onclick:() => onPick(it.v)},
+    it.icon ? el('span', {class:'ic', text:it.icon}) : null,
+    el('span', {class:'tx'}, el('span', {class:'l', text:it.l}), it.s ? el('span', {class:'s', text:it.s}) : null),
+    el('span', {class:'ck', text:it.v === value ? '✓' : ''}))));
+  box.appendChild(wrap);
+}
+function pickAndGo(set){ set(); saveDraft(); renderStep(); setTimeout(() => go(1), 170); }
+function field(box, o){
+  const id = 'f_' + o.key;
+  const inp = el(o.area ? 'textarea' : 'input', {class:'field', id, type:o.type || (o.area ? null : 'text'), inputmode:o.mode, autocomplete:o.ac || 'off',
+    autocapitalize:o.cap || 'sentences', maxlength:o.max || 200, placeholder:o.ph || null, enterkeyhint:o.area ? null : 'next', spellcheck:o.spell === false ? 'false' : null});
+  inp.value = o.get() || '';
+  inp.addEventListener('input', () => { o.set(inp.value); saveDraft(); w.classList.remove('bad'); const er = w.querySelector('.err'); if(er) er.textContent = ''; });
+  if(!o.area) inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); const all = [...$('stepBody').querySelectorAll('.field:not(.search)')]; const i = all.indexOf(inp); if(i >= 0 && i < all.length - 1) all[i+1].focus(); else go(1); } });
+  const w = el('div', {class:'fld', 'data-key':o.key}, el('label', {for:id}, o.label, o.opt ? el('i', {text:' (' + t('optional') + ')'}) : null), inp,
+    o.hint ? el('div', {class:'hint', text:o.hint}) : null, el('div', {class:'err'}));
+  box.appendChild(w); return inp;
+}
+function fieldErr(key, msg){ const w = $('stepBody').querySelector(`.fld[data-key="${key}"]`); if(!w){ toast(msg); return; } w.classList.add('bad'); w.querySelector('.err').textContent = msg; const f = w.querySelector('.field'); if(f) f.focus(); }
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+
+const STEPS = {
+  type:{ q:'qType', choice:() => S.A.type, render(b){
+    choiceList(b, [{v:'contractor', l:t('tContractor'), s:t('tContractorSub'), icon:'🔨'}, {v:'supplier', l:t('tSupplier'), s:t('tSupplierSub'), icon:'📦'}], S.A.type,
+      v => pickAndGo(() => { if(S.A.type !== v){ S.A.type = v; S.A.trade = ''; S.A.tradeOther = ''; S.returnTo = ''; } }), true);
+  }, check:() => S.A.type ? '' : 'eChoice' },
+
+  trade:{ q:() => S.A.type === 'supplier' ? 'qSupply' : 'qTrade', choice:() => S.A.trade, render(b){
+    const list = tradeList(S.A.type);
+    const box = el('div');
+    let search = null;
+    if(list.length > 12){ search = el('input', {class:'field search', type:'search', placeholder:'🔍 ' + t('search'), autocomplete:'off', enterkeyhint:'search'}); b.appendChild(search); }
+    b.appendChild(box);
+    const draw = () => {
+      box.innerHTML = '';
+      const q = search ? fold(search.value.trim()) : '';
+      const items = list.filter(x => !q || fold(x.l).includes(q) || fold(x.v).includes(q))
+        .map(x => ({v:x.v, l:x.l, s:lang !== 'en' && x.l !== x.v ? x.v : ''}));
+      items.push({v:'__other', l:t('other'), icon:''});
+      choiceList(box, items, S.A.trade, v => {
+        if(v === '__other'){ S.A.trade = '__other'; saveDraft(); renderStep(); const f = $('f_tradeOther'); if(f){ f.focus(); f.scrollIntoView({block:'center'}); } }
+        else pickAndGo(() => { S.A.trade = v; S.A.tradeOther = ''; });
+      });
+      if(S.A.trade === '__other') field(box, {key:'tradeOther', label:t(S.A.type === 'supplier' ? 'otherSupply' : 'otherTrade'), max:120, get:() => S.A.tradeOther, set:v => S.A.tradeOther = v});
+    };
+    if(search) search.addEventListener('input', draw);
+    draw();
+  }, check:() => (!S.A.trade || (S.A.trade === '__other' && !(S.A.tradeOther || '').trim())) ? 'eTrade' : '' },
+
+  materials:{ q:'qMaterials', sub:'subMaterials', render(b){
+    field(b, {key:'materials', label:t('qSupply'), area:true, max:600, ph:t('phMaterials'), get:() => S.A.materials, set:v => S.A.materials = v, opt:true});
+  }, check:() => '' },
+
+  who:{ q:'qWho', render(b){
+    field(b, {key:'company', label:t('lCompany'), hint:t('hCompany'), ac:'organization', cap:'words', max:120, get:() => S.A.company, set:v => S.A.company = v});
+    field(b, {key:'contact', label:t('lContact'), ac:'name', cap:'words', max:100, get:() => S.A.contact, set:v => S.A.contact = v});
+  }, check(){ if(!(S.A.company || '').trim()) return ['company','eCompany']; if(!(S.A.contact || '').trim()) return ['contact','eContact']; return ''; } },
+
+  reach:{ q:'qReach', render(b){
+    field(b, {key:'phone', label:t('lPhone'), type:'tel', mode:'tel', ac:'tel', cap:'off', max:40, get:() => S.A.phone, set:v => S.A.phone = v});
+    field(b, {key:'email', label:t('lEmail'), type:'email', mode:'email', ac:'email', cap:'off', spell:false, max:120, hint:t('hEmail'), get:() => S.A.email, set:v => S.A.email = v});
+  }, check(){ if(String(S.A.phone || '').replace(/\D/g, '').length < 7) return ['phone','ePhone']; if(!EMAIL_RE.test(String(S.A.email || '').trim())) return ['email','eEmail']; return ''; } },
+
+  where:{ q:'qWhere', render(b){
+    field(b, {key:'address', label:t('lAddress'), ac:'street-address', cap:'words', max:200, get:() => S.A.address, set:v => S.A.address = v});
+    field(b, {key:'website', label:t('lWebsite'), type:'url', mode:'url', ac:'url', cap:'off', spell:false, max:150, opt:true, get:() => S.A.website, set:v => S.A.website = v});
+    const hp = el('input', {class:'hp', tabindex:'-1', autocomplete:'off', 'aria-hidden':'true', name:'company_fax'}); hp.oninput = () => S.hp = hp.value; b.appendChild(hp);
+  }, check(){ if(!(S.A.address || '').trim()) return ['address','eAddress']; return ''; } },
+
+  years:{ q:'qYears', choice:() => S.A.years, render(b){
+    choiceList(b, YEARS.map(v => ({v, l:t('years')[v]})), S.A.years, v => pickAndGo(() => S.A.years = v));
+  }, check:() => S.A.years ? '' : 'eChoice' },
+
+  taxres:{ q:'qTaxRes', choice:() => S.A.taxRes, render(b){
+    choiceList(b, [{v:'United States', l:t('resUS'), icon:'🇺🇸'}, {v:'Outside the United States', l:t('resOut'), icon:'🌍'}], S.A.taxRes, v => pickAndGo(() => S.A.taxRes = v));
+  }, check:() => S.A.taxRes ? '' : 'eChoice' },
+
+  ein:{ q:'qEin', sub:'subEin', render(b){
+    const f = field(b, {key:'ein', label:t('lEin'), mode:'numeric', cap:'off', max:20, opt:true, ph:'12-3456789', get:() => S.A.ein, set:v => S.A.ein = v});
+    f.addEventListener('blur', () => { const d = f.value.replace(/\D/g, ''); if(d.length === 9){ f.value = d.slice(0,2) + '-' + d.slice(2); S.A.ein = f.value; saveDraft(); } });
+  }, check:() => '' },
+
+  need1099:{ q:'q1099', choice:() => S.A.need1099, render(b){
+    choiceList(b, [{v:'Yes', l:t('yes')}, {v:'No', l:t('no')}, {v:'Maybe', l:t('notSure')}], S.A.need1099, v => pickAndGo(() => S.A.need1099 = v));
+  }, check:() => S.A.need1099 ? '' : 'eChoice' },
+
+  coi:{ q:'qCoi', doc:'coi', render(b){ docStep(b, 'coi'); }, check:() => '' },
+  license:{ q:'qLicense', sub:'subLicense', doc:'license', render(b){ docStep(b, 'license'); }, check:() => '' },
+  w9:{ q:'qW9', sub:'subW9', doc:'w9', render(b){ docStep(b, 'w9'); }, check:() => '' },
+
+  taxclass:{ q:'qTaxClass', render(b){
+    const cur_ = S.mode === 'finish' ? S.ftaxClass : S.A.taxClass;
+    const set = v => { if(S.mode === 'finish') S.ftaxClass = v; else S.A.taxClass = v; };
+    const items = TAX_CLASSES.map((v, i) => ({v, l:t('taxClasses')[i], s:lang !== 'en' ? v : ''}));
+    items.push({v:'', l:t('notSure')});
+    choiceList(b, items, cur_ === undefined ? null : cur_, v => { set(v); saveDraft(); renderStep(); if(S.mode !== 'finish') setTimeout(() => go(1), 170); });
+  }, check:() => '' },
+
+  refsask:{ q:'qRefsAsk', sub:'subRefsAsk', choice:() => S.A.refsAsk, render(b){
+    choiceList(b, [{v:'yes', l:t('refsYes'), icon:'👍'}, {v:'no', l:t('refsNo'), icon:'➡️'}], S.A.refsAsk, v => pickAndGo(() => { S.A.refsAsk = v; if(v === 'yes') S.returnTo = ''; }));
+  }, check:() => S.A.refsAsk ? '' : 'eChoice' },
+
+  refs:{ q:'qRefs', sub:'subRefsAsk', render(b){
+    [0,1,2].forEach(i => field(b, {key:'ref' + i, label:t('lRef', i + 1), area:true, max:400, ph:t('phRef'), opt:i > 0, get:() => S.A.refs[i], set:v => S.A.refs[i] = v}));
+  }, check:() => '' },
+
+  review:{ q:'qReview', render(b){ renderReview(b); }, check:() => '' }
+};
+
+function renderStep(){
+  const list = stepList();
+  if(!list.includes(S.step)) S.step = list[0];
+  const i = list.indexOf(S.step), def = STEPS[S.step];
+  $('prog').style.width = (S.mode === 'finish' ? 100 * (i + 1) / list.length : 100 * (i + 1) / Math.max(list.length, 14)) + '%';
+  const b = $('stepBody'); b.innerHTML = '';
+  b.appendChild(el('h2', {class:'q', text:t(typeof def.q === 'function' ? def.q() : def.q)}));
+  if(def.sub) b.appendChild(el('p', {class:'sub', text:t(def.sub)}));
+  def.render(b);
+  // bottom buttons
+  const nb = $('btnNext'), sk = $('btnSkip');
+  const last = i === list.length - 1;
+  nb.textContent = (S.step === 'review' || (S.mode === 'finish' && last)) ? t('send') : t('next');
+  let showNext = true, skip = '';
+  if(def.choice && !def.choice()) showNext = false;
+  if(def.doc){
+    const d = docs()[def.doc];
+    if(!d){ showNext = false; if(S.mode === 'apply') skip = def.doc === 'license' ? t('skip') : t('skipLater'); }
+  }
+  if(S.step === 'taxclass' && S.mode === 'finish') showNext = true;
+  nb.classList.toggle('hidden', !showNext);
+  sk.classList.toggle('hidden', !skip); sk.textContent = skip;
+  show('step'); b.scrollTop = 0;
+  if(def.doc === 'coi' || def.doc === 'w9' || def.doc === 'license') loadCv();      // get the scanner ready in the background
+}
+
+function go(dir){
+  const list = stepList(); let i = list.indexOf(S.step);
+  if(dir > 0){
+    const def = STEPS[S.step], err = def.check();
+    if(err){ if(Array.isArray(err)) fieldErr(err[0], t(err[1])); else toast(t(err)); return; }
+    if(S.mode === 'finish' && i === list.length - 1){ finishSend(); return; }
+    if(S.step === 'review'){ submit(); return; }
+    if(S.returnTo === 'review' && S.step !== 'type'){ S.returnTo = ''; S.step = 'review'; saveDraft(); renderStep(); return; }
+    S.step = stepList()[i + 1];
+  } else {
+    if(S.mode === 'finish'){ if(i <= 0){ showStatus(); return; } S.step = list[i - 1]; renderStep(); return; }
+    if(i <= 0){ showWelcome(); return; }
+    S.step = list[i - 1];
+  }
+  saveDraft(); renderStep();
+}
+$('btnNext').onclick = () => go(1);
+$('btnBack').onclick = () => go(-1);
+$('btnSkip').onclick = () => go(1);
+
+/* ---------- review ---------- */
+function renderReview(b){
+  const a = S.A, isC = a.type !== 'supplier';
+  const row = (k, v, step, later) => el('button', {class:'rvr', type:'button', onclick:() => { S.returnTo = 'review'; S.step = step; renderStep(); }},
+    el('span', {class:'tx'}, el('span', {class:'k', text:k}), el('span', {class:'v' + (later ? ' later' : ''), text:v || t('none')})), el('span', {class:'ed', text:t('change')}));
+  const trade = a.trade === '__other' ? a.tradeOther : tradeLabel(a.trade);
+  b.appendChild(el('div', {class:'rvh', text:t('rWork')}));
+  b.appendChild(row(t('rType'), isC ? t('tContractor') : t('tSupplier'), 'type'));
+  b.appendChild(row(isC ? t('rTrade') : t('rSupply'), trade, 'trade'));
+  if(!isC && (a.materials || '').trim()) b.appendChild(row(t('rDetails'), a.materials, 'materials'));
+  if(isC) b.appendChild(row(t('rYears'), a.years ? t('years')[a.years] : '', 'years'));
+  b.appendChild(el('div', {class:'rvh', text:t('rAbout')}));
+  b.appendChild(row(t('lCompany'), a.company, 'who'));
+  b.appendChild(row(t('lContact'), a.contact, 'who'));
+  b.appendChild(row(t('lPhone') + ' · ' + t('lEmail'), (a.phone || '') + '\n' + (a.email || ''), 'reach'));
+  b.appendChild(row(t('lAddress'), (a.address || '') + (a.website ? '\n' + a.website : ''), 'where'));
+  if(!isC) b.appendChild(row(t('rTaxRes'), a.taxRes === 'United States' ? t('resUS') : a.taxRes ? t('resOut') : '', 'taxres'));
+  if(stepList().includes('ein')) b.appendChild(row(t('lEin'), a.ein, 'ein'));
+  if(isC) b.appendChild(row(t('r1099'), ({Yes:t('yes'), No:t('no'), Maybe:t('notSure')})[a.need1099], 'need1099'));
+  const later = [];
+  if(isC){
+    b.appendChild(el('div', {class:'rvh', text:t('rDocs')}));
+    [['coi','qCoi'], ['license','qLicense'], ['w9','qW9']].forEach(([doc, q]) => {
+      const d = S.docs[doc];
+      if(!d && doc !== 'license') later.push(t('docNames')[doc]);
+      b.appendChild(row(t(q), d ? '✓ ' + (d.pages ? t('pagesN', d.pages) : d.name) + (d.status === 'wait' ? ' · ' + t('waitSignal') : '') : (doc === 'license' ? t('none') : t('later')), doc, !d && doc !== 'license'));
+    });
+    if(S.docs.w9) b.appendChild(row(t('rTaxClass'), a.taxClass ? t('taxClasses')[TAX_CLASSES.indexOf(a.taxClass)] : t('notSure'), 'taxclass'));
+  }
+  const nRefs = a.refsAsk === 'yes' ? a.refs.filter(x => (x || '').trim()).length : 0;
+  b.appendChild(row(t('rRefs'), nRefs ? t('refsN', nRefs) : t('none'), a.refsAsk === 'yes' ? 'refs' : 'refsask'));
+  if(later.length) b.appendChild(el('div', {class:'note', style:'margin-top:16px'}, t('laterNote') + ' ' + later.join(', ') + '.'));
+}
+
+/* =========================================================
+   DOCUMENTS (COI, license, W-9)
+   ========================================================= */
+function docStep(b, doc){
+  if(doc === 'coi'){
+    b.appendChild(el('p', {class:'sub', text:t('subCoi')}));
+    b.appendChild(el('div', {class:'holder', style:'white-space:pre-line', text:HOLDER}));
+    b.appendChild(el('p', {class:'sub', style:'margin-bottom:8px', text:t('coiRoles')}));
+    b.appendChild(el('button', {class:'mini', type:'button', style:'margin-bottom:14px', text:'✉️ ' + t('sendAgent'), onclick:sendToAgent}));
+  }
+  if(doc === 'w9') b.appendChild(el('p', {class:'sub', style:'margin-top:-6px'}, el('a', {href:W9_URL, target:'_blank', rel:'noopener', text:t('getW9')})));
+  const d = docs()[doc];
+  if(!d){
+    b.appendChild(el('div', {class:'opts'},
+      el('button', {class:'btn primary big', type:'button', onclick:() => startCapture(doc, 'camera'), html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'}, t('takePhoto')),
+      el('button', {class:'btn secondary big', type:'button', onclick:() => startCapture(doc, 'file'), html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5"/></svg>'}, t('chooseFile'))));
+    return;
+  }
+  const thumb = el('div', {class:'dthumb'});
+  if(d.thumb) thumb.appendChild(el('img', {src:d.thumb, alt:''})); else thumb.textContent = 'PDF';
+  const lines = el('div', {class:'lines'});
+  docLines(doc, d).forEach(([k, txt]) => lines.appendChild(el('div', {class:'ln ' + k},
+    k === 'busy' ? el('span', {class:'spin'}) : el('span', {class:'b', text:k === 'ok' ? '✓' : k === 'bad' ? '✕' : '!'}), el('span', {text:txt}))));
+  const btns = el('div', {class:'minirow'},
+    (d.status === 'wait' || d.status === 'error') ? el('button', {class:'mini', type:'button', text:t('retry'), onclick:() => upload(doc)}) : null,
+    el('button', {class:'mini', type:'button', text:t('replace'), onclick:() => sheet(t('replace'), '', [{label:t('takePhoto'), fn:() => startCapture(doc, 'camera')}, {label:t('chooseFile'), fn:() => startCapture(doc, 'file')}])}),
+    el('button', {class:'mini', type:'button', style:'color:var(--danger);background:#fbecec', text:t('remove'), onclick:() => removeDoc(doc)}));
+  b.appendChild(el('div', {class:'card'}, el('div', {class:'doccard'}, thumb, el('div', {class:'dinfo'},
+    el('div', {class:'dname', text:t({coi:'qCoi', license:'qLicense', w9:'qW9'}[doc])}),
+    el('div', {class:'dmeta', text:(d.pages ? t('pagesN', d.pages) + ' · ' : '') + fmtSize(d.size)}))), lines, btns));
+}
+function docLines(doc, d){
+  const out = [];
+  if(d.status === 'uploading') out.push(['busy', doc === 'coi' ? t('checking') : t('uploading')]);
+  else if(d.status === 'wait') out.push(['warn', t('waitSignal')]);
+  else if(d.status === 'error') out.push(['bad', d.err || t('serverErr')]);
+  else {
+    out.push(['ok', t('uploaded')]);
+    const r = d.read;
+    if(doc === 'coi' && r && r.status === 'ok'){
+      if(!r.isCoi) out.push(['warn', t('coiNotCoi')]);
+      else {
+        if(r.exp) out.push(r.expired ? ['warn', t('coiExpired', fmtDate(r.exp))] : ['ok', t('coiExp', fmtDate(r.exp))]);
+        const roles = []; if(!r.ai) roles.push('Additional Insured'); if(!r.lp) roles.push('Loss Payee');
+        if(roles.length) out.push(['warn', t('coiRolesMissing', roles.join(t('and')))]);
+      }
+    }
+  }
+  return out;
+}
+async function sendToAgent(){
+  const co = S.mode === 'finish' && S.status ? S.status.company : (S.A.company || '').trim();
+  const text = 'Hello,\n\nPlease send me a certificate of liability insurance' + (co ? ' for ' + co : '') + ' with this certificate holder, listed as Additional Insured and Loss Payee:\n\n' + HOLDER + '\n\nThank you.';
+  try{ if(navigator.share){ await navigator.share({title:'Certificate of insurance', text}); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
+  try{ await navigator.clipboard.writeText(text); toast(t('copied')); }catch(e){ sheet(t('sendAgent'), text, [], false); }
+}
+async function removeDoc(doc){
+  const ds = docs(); delete ds[doc]; idbDel(dkey(doc)); delete mem[dkey(doc)];
+  if(doc === 'w9'){ if(S.mode === 'finish') S.ftaxClass = ''; else S.A.taxClass = ''; }
+  saveDraft(); renderStep();
+}
+async function setDoc(doc, blob, meta){
+  if(blob.size > MAX_MB * 1048576){ toast(t('tooBig'), 5000); show('step'); renderStep(); return; }
+  const d = {name:meta.name || ({coi:'COI', license:'License', w9:'W-9'}[doc] + '.pdf'), size:blob.size, pages:meta.pages || 0, mime:blob.type || 'application/pdf',
+             thumb:meta.thumb || '', status:'uploading', fileId:'', read:null};
+  docs()[doc] = d; mem[dkey(doc)] = blob; await idbPut(dkey(doc), blob);
+  saveDraft(); show('step'); renderStep();
+  upload(doc);
+}
+async function upload(doc){
+  const ds = docs(), d = ds[doc]; if(!d) return;
+  d.status = 'uploading'; d.err = ''; refreshDoc(doc);
+  try{
+    const blob = mem[dkey(doc)] || await idbGet(dkey(doc));
+    if(!blob) throw {code:'gone'};
+    const data = await blobToB64(blob);
+    const r = await api('p_upload', {sid:sidNow(), doc, mime:blob.type || 'application/pdf', data}, 150000);
+    if(ds[doc] !== d) return;
+    d.fileId = r.fileId; d.read = r.read || null; d.status = 'ok';
+    if(doc === 'w9' && d.read && d.read.taxClass){            // W-9 read: tax type pre-selected, they just confirm
+      if(S.mode === 'finish'){ if(!S.ftaxClass) S.ftaxClass = d.read.taxClass; }
+      else if(!S.A.taxClass) S.A.taxClass = d.read.taxClass;
+    }
+  }catch(e){
+    if(ds[doc] !== d) return;
+    if(e && e.net) d.status = 'wait';
+    else if(e && e.code === 'gone'){ delete ds[doc]; }
+    else { d.status = 'error'; d.err = errText(e); }
+  }
+  saveDraft(); refreshDoc(doc);
+}
+function refreshDoc(doc){ if(cur === 'step' && (S.step === doc || S.step === 'review' || (doc === 'w9' && S.step === 'taxclass'))) renderStep(); }
+window.addEventListener('online', () => { const ds = docs(); for(const k in ds) if(ds[k] && ds[k].status === 'wait') upload(k); });
+
+/* ---------- capture: camera or file ---------- */
+let capDoc = null;
+function startCapture(doc, how){
+  capDoc = doc; scan = newScan();
+  if(how === 'camera'){ loadCv(); $('cam').value = ''; $('cam').click(); }
+  else { $('pick').value = ''; $('pick').click(); }
+}
+$('cam').addEventListener('change', e => onPhoto(e.target.files[0]));
+$('pick').addEventListener('change', async e => {
+  const f = e.target.files[0]; if(!f) return;
+  if(f.type === 'application/pdf' || /\.pdf$/i.test(f.name)){
+    if(f.size > MAX_MB * 1048576){ toast(t('tooBig'), 5000); return; }
+    await setDoc(capDoc, f.type ? f : new Blob([f], {type:'application/pdf'}), {name:f.name});
+  } else if(/^image\//.test(f.type) || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name)){ loadCv(); onPhoto(f); }
+  else toast(t('badType'));
+});
+
+/* =========================================================
+   SCANNER (same engine as the BP Money app; loaded only when needed)
+   ========================================================= */
+let cvState = 'idle';
+function loadCv(){
+  if(cvState !== 'idle') return; cvState = 'loading';
+  const s = document.createElement('script'); s.src = 'lib/opencv.js'; s.async = true;
+  s.onload = () => { const w = window.cv; if(w && typeof w.then === 'function' && !w.Mat) w.then(m => { window.cv = m; }); };
+  s.onerror = () => { cvState = 'failed'; };
+  document.head.appendChild(s);
+}
+async function cvReady(ms){
+  loadCv(); const start = Date.now();
+  while(Date.now() - start < (ms || 45000)){
+    if(window.cv && window.cv.Mat && window.cv.getPerspectiveTransform){ cvState = 'ready'; return true; }
+    if(cvState === 'failed') return false;
+    await sleep(100);
+  }
+  return false;
+}
+let jspdfP = null;
+function needJsPdf(){
+  if(window.jspdf) return Promise.resolve(true);
+  if(!jspdfP) jspdfP = new Promise(res => { const s = document.createElement('script'); s.src = 'lib/jspdf.umd.min.js'; s.onload = () => res(true); s.onerror = () => { jspdfP = null; res(false); }; document.head.appendChild(s); });
+  return jspdfP;
+}
+function orderQuad(p){
+  const s = p.map(q => q[0] + q[1]), d = p.map(q => q[1] - q[0]);
+  return [p[s.indexOf(Math.min(...s))], p[d.indexOf(Math.min(...d))], p[s.indexOf(Math.max(...s))], p[d.indexOf(Math.max(...d))]];
+}
+function defaultQuad(w, h, inset = 0.04){ const x = w * inset, y = h * inset; return [[x,y],[w-x,y],[w-x,h-y],[x,h-y]]; }
+function frameLike(q, W, H){ const m = 0.03; let n = 0; for(const p of q){ const nx = p[0] < W*m || p[0] > W*(1-m), ny = p[1] < H*m || p[1] > H*(1-m); if(nx && ny) n++; } return n >= 3; }
+function findQuad(canvas){
+  const cv = window.cv, W = canvas.width, H = canvas.height, s = Math.min(1, 640 / Math.max(W, H));
+  const sc = document.createElement('canvas'); sc.width = Math.round(W*s); sc.height = Math.round(H*s);
+  sc.getContext('2d').drawImage(canvas, 0, 0, sc.width, sc.height);
+  const area = sc.width * sc.height, mats = []; const M = m => (mats.push(m), m);
+  const src = M(cv.imread(sc)), gray = M(new cv.Mat());
+  cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY); cv.GaussianBlur(gray, gray, new cv.Size(5,5), 0);
+  function find(bin, mode){
+    const cs = new cv.MatVector(), hi = new cv.Mat(); cv.findContours(bin, cs, hi, mode, cv.CHAIN_APPROX_SIMPLE);
+    let best = null, bestA = 0;
+    for(let i = 0; i < cs.size(); i++){
+      const c = cs.get(i), a = cv.contourArea(c);
+      if(a > area*0.03 && a < area*0.985 && a > bestA){
+        const per = cv.arcLength(c, true);
+        for(const e of [0.02,0.03,0.045,0.06,0.08]){
+          const ap = new cv.Mat(); cv.approxPolyDP(c, ap, e*per, true);
+          if(ap.rows === 4 && cv.isContourConvex(ap)){ const pts = []; for(let k = 0; k < 4; k++) pts.push([ap.data32S[k*2], ap.data32S[k*2+1]]); ap.delete();
+            if(!frameLike(pts, sc.width, sc.height)){ best = pts; bestA = a; } break; }
+          ap.delete();
+        }
+      }
+      c.delete();
+    }
+    cs.delete(); hi.delete(); return best;
+  }
+  let q = null;
+  try{
+    const k3 = M(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(3,3)));
+    for(const [a, b] of [[40,120],[20,70],[75,200]]){ const ed = M(new cv.Mat()); cv.Canny(gray, ed, a, b); cv.dilate(ed, ed, k3); q = find(ed, cv.RETR_LIST); if(q) break; }
+    if(!q){ const th = M(new cv.Mat()); cv.threshold(gray, th, 0, 255, cv.THRESH_BINARY + cv.THRESH_OTSU);
+      const k9 = M(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(9,9))); cv.morphologyEx(th, th, cv.MORPH_CLOSE, k9); q = find(th, cv.RETR_EXTERNAL); }
+  }catch(e){ q = null; }
+  mats.forEach(m => { try{ m.delete(); }catch(e){} });
+  if(!q) return null;
+  const o = orderQuad(q.map(p => [p[0]/s, p[1]/s])), cx = o.reduce((a,p) => a + p[0], 0) / 4, cy = o.reduce((a,p) => a + p[1], 0) / 4;
+  const hd = Math.min(...o.map(p => Math.hypot(p[0]-cx, p[1]-cy))) * s, f = Math.max(0.012, 3/hd);
+  return o.map(p => [p[0] + (cx-p[0])*f, p[1] + (cy-p[1])*f]);
+}
+function estimateBg(cv, m){
+  const small = new cv.Mat(), k = cv.getStructuringElement(cv.MORPH_ELLIPSE, new cv.Size(7,7)), bg = new cv.Mat();
+  cv.resize(m, small, new cv.Size(Math.max(8, Math.round(m.cols/4)), Math.max(8, Math.round(m.rows/4))), 0, 0, cv.INTER_AREA);
+  cv.dilate(small, small, k); cv.medianBlur(small, small, 15);
+  cv.resize(small, bg, new cv.Size(m.cols, m.rows), 0, 0, cv.INTER_LINEAR);
+  small.delete(); k.delete(); return bg;
+}
+function levels(m, lo, hi){ const a = 255/(hi-lo); m.convertTo(m, -1, a, -lo*a); }
+function sharpen(cv, m, amt, sigma){ const b = new cv.Mat(); cv.GaussianBlur(m, b, new cv.Size(0,0), sigma || 1.4); cv.addWeighted(m, 1+amt, b, -amt, 0, m); b.delete(); }
+function renderPage(srcCanvas, quad, rot, filter){
+  const cv = window.cv, [tl,tr,br,bl] = quad;
+  let W = (dist(br,bl) + dist(tr,tl)) / 2, H = (dist(tr,br) + dist(tl,bl)) / 2;
+  const r = Math.max(W,H) / Math.min(W,H); let best = null, bd = 0.1;
+  for(const c of [11/8.5, 297/210, 85.6/53.98, 14/8.5]){ const d = Math.abs(r-c)/c; if(d < bd){ bd = d; best = c; } }
+  if(best){ if(H >= W) H = W*best; else W = H*best; }
+  let s = MAX_OUT / Math.max(W,H); if(Math.min(W,H)*s < 1000) s = Math.min(1000/Math.min(W,H), 4400/Math.max(W,H));
+  W = Math.max(16, Math.round(W*s)); H = Math.max(16, Math.round(H*s));
+  const src = cv.imread(srcCanvas), dst = new cv.Mat();
+  const from = cv.matFromArray(4, 1, cv.CV_32FC2, [tl[0],tl[1],tr[0],tr[1],br[0],br[1],bl[0],bl[1]]);
+  const to = cv.matFromArray(4, 1, cv.CV_32FC2, [0,0,W-1,0,W-1,H-1,0,H-1]);
+  const Mx = cv.getPerspectiveTransform(from, to);
+  cv.warpPerspective(src, dst, Mx, new cv.Size(W,H), cv.INTER_CUBIC, cv.BORDER_REPLICATE, new cv.Scalar());
+  src.delete(); from.delete(); to.delete(); Mx.delete();
+  let out = new cv.Mat();
+  if(filter === 'bw'){
+    cv.cvtColor(dst, out, cv.COLOR_RGBA2GRAY); const bg = estimateBg(cv, out); cv.divide(out, bg, out, 255); bg.delete();
+    cv.GaussianBlur(out, out, new cv.Size(3,3), 0); sharpen(cv, out, 1.6, 1.3);
+    const k = cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(FILTER.ink + 1, FILTER.ink + 1)); cv.erode(out, out, k); k.delete();
+    levels(out, FILTER.bw[0], FILTER.bw[1]);
+  } else {
+    cv.cvtColor(dst, out, cv.COLOR_RGBA2RGB); const bg = estimateBg(cv, out); cv.divide(out, bg, out, 255); bg.delete();
+    sharpen(cv, out, 0.7, 1.4); levels(out, FILTER.color[0], FILTER.color[1]);
+  }
+  dst.delete();
+  if(rot){ const rr = new cv.Mat(); cv.rotate(out, rr, [cv.ROTATE_90_CLOCKWISE, cv.ROTATE_180, cv.ROTATE_90_COUNTERCLOCKWISE][rot-1]); out.delete(); out = rr; }
+  const c = document.createElement('canvas'); cv.imshow(c, out); out.delete(); return c;
+}
+// Without the scanner engine (no signal on first use): the photo as is, shrunk, rotated, optional gray
+function renderSimple(srcCanvas, rot, filter){
+  const s = Math.min(1, MAX_OUT / Math.max(srcCanvas.width, srcCanvas.height));
+  const w = Math.round(srcCanvas.width*s), h = Math.round(srcCanvas.height*s), sw = rot % 2 ? h : w, sh = rot % 2 ? w : h;
+  const c = document.createElement('canvas'); c.width = sw; c.height = sh; const g = c.getContext('2d');
+  g.translate(sw/2, sh/2); g.rotate(rot * Math.PI/2); g.drawImage(srcCanvas, -w/2, -h/2, w, h);
+  if(filter === 'bw'){ const im = g.getImageData(0, 0, sw, sh), d = im.data;
+    for(let i = 0; i < d.length; i += 4){ let v = (d[i]*3 + d[i+1]*6 + d[i+2]) / 10; v = Math.max(0, Math.min(255, (v - 60) * 1.45)); d[i] = d[i+1] = d[i+2] = v; }
+    g.putImageData(im, 0, 0); }
+  return c;
+}
+
+let scan = newScan(), uid = 1;
+function newScan(){ return {pages:[], filter:'bw', gen:0, pdf:null, simple:false}; }
+async function processPage(p, gen){
+  const canvas = await blobToCanvas(p.src); if(gen !== scan.gen) return;
+  const out = scan.simple ? renderSimple(canvas, p.rot, scan.filter) : renderPage(canvas, p.quad, p.rot, scan.filter);
+  const blob = await canvasToBlob(out, 0.8); if(gen !== scan.gen) return;
+  if(p.thumb) URL.revokeObjectURL(p.thumb);
+  p.out = blob; p.w = out.width; p.h = out.height; p.thumb = URL.createObjectURL(blob);
+}
+let working = null;
+function changed(){ scan.pdf = null; scan.gen++; if(cur === 'pages') renderPages(); if(!working) working = runQueue(); }
+async function runQueue(){
+  try{
+    while(true){
+      const gen = scan.gen;
+      if(!scan.simple && !await cvReady()) { scan.simple = true; }
+      const p = scan.pages.find(x => !x.out);
+      if(p){ await sleep(16); await processPage(p, gen); if(gen === scan.gen && cur === 'pages') renderPages(); continue; }
+      if(!scan.pdf && scan.pages.length){ await buildPdf(gen); continue; }
+      break;
+    }
+  }catch(e){ console.error(e); }
+  working = null;
+}
+async function makePdf(pages){
+  if(!await needJsPdf()) return null;
+  const {jsPDF} = window.jspdf; let pdf = null;
+  for(const p of pages){
+    const r = Math.max(p.w,p.h) / Math.min(p.w,p.h);
+    const short = Math.abs(r - 85.6/53.98) < 0.02 ? 243 : 612;        // ID-card size or Letter
+    const pw = p.w <= p.h ? short : Math.round(short*p.w/p.h), ph = p.w <= p.h ? Math.round(short*p.h/p.w) : short, o = pw > ph ? 'l' : 'p';
+    if(!pdf) pdf = new jsPDF({orientation:o, unit:'pt', format:[pw,ph], compress:true}); else pdf.addPage([pw,ph], o);
+    pdf.addImage(new Uint8Array(await p.blob.arrayBuffer()), 'JPEG', 0, 0, pw, ph, undefined, 'NONE');
+  }
+  if(!pdf) return null;
+  pdf.setProperties({title:'BreezePoint document', creator:'BreezePoint Partners'});
+  return pdf.output('blob');
+}
+async function buildPdf(gen){
+  if(!scan.pages.length || scan.pages.some(p => !p.out)) return;
+  const blob = await makePdf(scan.pages.map(p => ({blob:p.out, w:p.w, h:p.h})));
+  if(gen === scan.gen) scan.pdf = blob || 'none';
+}
+
+async function onPhoto(file){
+  if(!file) return;
+  busy(true, t('finding'));
+  let canvas;
+  try{ canvas = await blobToCanvas(file, MAX_SRC); }catch(e){ busy(false); toast(t('noPhoto')); return; }
+  const blob = await canvasToBlob(canvas, 0.92);
+  if(!scan.simple){ busy(true, t('loadingScanner')); if(!await cvReady(25000)){ scan.simple = true; toast(t('scannerSimple'), 4500); } }
+  busy(false);
+  if(scan.simple){ addPage(blob, defaultQuad(canvas.width, canvas.height, 0)); return; }
+  busy(true, t('finding')); await sleep(30);
+  let quad; try{ quad = findQuad(canvas) || defaultQuad(canvas.width, canvas.height); }catch(e){ quad = defaultQuad(canvas.width, canvas.height); }
+  busy(false);
+  cropCtx = {canvas, blob, quad, replace:replaceIdx, editIndex:null}; replaceIdx = null;
+  show('crop'); requestAnimationFrame(layoutCrop);
+}
+let replaceIdx = null;
+function addPage(blob, quad){
+  if(replaceIdx !== null && scan.pages[replaceIdx]){ const p = scan.pages[replaceIdx]; p.src = blob; p.quad = quad; p.rot = 0; p.out = null; replaceIdx = null; }
+  else scan.pages.push({id:uid++, src:blob, quad, rot:0, out:null, thumb:null, w:0, h:0});
+  show('pages'); changed();
+}
+
+/* ---------- crop screen ---------- */
+let cropCtx = null, view = {s:1, ox:0, oy:0}, drag = null;
+function layoutCrop(){
+  if(!cropCtx) return;
+  const st = $('stage'), r = st.getBoundingClientRect(), c = cropCtx.canvas, padd = 22;
+  const s = Math.min((r.width - padd*2) / c.width, (r.height - padd*2) / c.height);
+  view = {s, ox:(r.width - c.width*s) / 2, oy:(r.height - c.height*s) / 2};
+  const cc = $('cropCanvas'), dpr = Math.min(2, window.devicePixelRatio || 1);
+  cc.width = Math.round(c.width*s*dpr); cc.height = Math.round(c.height*s*dpr);
+  cc.style.width = c.width*s + 'px'; cc.style.height = c.height*s + 'px'; cc.style.left = view.ox + 'px'; cc.style.top = view.oy + 'px';
+  cc.getContext('2d').drawImage(c, 0, 0, cc.width, cc.height);
+  drawOverlay();
+}
+function toScreen(p){ return [view.ox + p[0]*view.s, view.oy + p[1]*view.s]; }
+function drawOverlay(){
+  const q = cropCtx.quad.map(toScreen);
+  let h = `<polygon points="${q.map(p => p.join(',')).join(' ')}"/>`;
+  q.forEach((p, i) => { h += `<circle class="h" cx="${p[0]}" cy="${p[1]}" r="13"/><circle class="hit" data-i="${i}" cx="${p[0]}" cy="${p[1]}" r="34"/>`; });
+  $('overlay').innerHTML = h;
+}
+function stagePoint(e){ const r = $('stage').getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+$('overlay').addEventListener('pointerdown', e => {
+  const sp = stagePoint(e); let bi = -1, bd = 60;
+  cropCtx.quad.map(toScreen).forEach((p, i) => { const d = dist(p, sp); if(d < bd){ bd = d; bi = i; } });
+  if(bi < 0) return;
+  e.preventDefault(); $('overlay').setPointerCapture(e.pointerId);
+  const p = toScreen(cropCtx.quad[bi]); drag = {i:bi, dx:p[0]-sp[0], dy:p[1]-sp[1]}; moveLoupe(sp);
+});
+$('overlay').addEventListener('pointermove', e => {
+  if(!drag) return; e.preventDefault();
+  const sp = stagePoint(e), c = cropCtx.canvas;
+  let x = (sp[0] + drag.dx - view.ox) / view.s, y = (sp[1] + drag.dy - view.oy) / view.s;
+  x = Math.max(0, Math.min(c.width, x)); y = Math.max(0, Math.min(c.height, y));
+  cropCtx.quad[drag.i] = [x, y]; drawOverlay(); moveLoupe(toScreen([x, y]));
+});
+function endDrag(){ drag = null; $('loupe').style.display = 'none'; }
+$('overlay').addEventListener('pointerup', endDrag); $('overlay').addEventListener('pointercancel', endDrag);
+function moveLoupe(sp){
+  const L = $('loupe'), st = $('stage').getBoundingClientRect();
+  let lx = sp[0] - 60, ly = sp[1] - 160; if(ly < 4) ly = sp[1] + 50; lx = Math.max(4, Math.min(st.width - 124, lx));
+  L.style.left = lx + 'px'; L.style.top = ly + 'px'; L.style.display = 'block';
+  const g = $('loupeCanvas').getContext('2d'), c = cropCtx.canvas;
+  const ix = (sp[0] - view.ox) / view.s, iy = (sp[1] - view.oy) / view.s, span = 60 / view.s / 2;
+  g.fillStyle = '#000'; g.fillRect(0, 0, 240, 240); g.drawImage(c, ix - span, iy - span, span*2, span*2, 0, 0, 240, 240);
+  g.strokeStyle = '#a3c63c'; g.lineWidth = 3; g.beginPath(); g.moveTo(120,96); g.lineTo(120,144); g.moveTo(96,120); g.lineTo(144,120); g.stroke();
+}
+window.addEventListener('resize', () => { if(cur === 'crop') layoutCrop(); });
+$('cropFull').onclick = () => { const c = cropCtx.canvas; cropCtx.quad = defaultQuad(c.width, c.height, 0); drawOverlay(); };
+$('cropRetake').onclick = () => { const r = cropCtx ? (cropCtx.editIndex !== null ? cropCtx.editIndex : cropCtx.replace) : null; cropCtx = null; replaceIdx = r; $('cam').value = ''; $('cam').click(); };
+$('cropClose').onclick = () => { cropCtx = null; if(scan.pages.length){ show('pages'); renderPages(); } else { show('step'); renderStep(); } };
+$('cropNext').onclick = () => {
+  const c = cropCtx; cropCtx = null;
+  if(c.editIndex !== null){ const p = scan.pages[c.editIndex]; p.quad = c.quad; p.out = null; show('pages'); changed(); return; }
+  replaceIdx = c.replace; addPage(c.blob, c.quad);
+};
+
+/* ---------- pages of the scan ---------- */
+function renderPages(){
+  $('pagesTitle').textContent = t('pagesN', scan.pages.length);
+  document.querySelectorAll('#filterSeg button').forEach(b => { b.classList.toggle('on', b.dataset.f === scan.filter); b.textContent = t(b.dataset.f); });
+  const g = $('grid'); g.innerHTML = '';
+  scan.pages.forEach((p, i) => g.appendChild(el('button', {class:'thumb', type:'button', onclick:() => pageMenu(i)},
+    p.out && p.thumb ? el('img', {src:p.thumb, alt:''}) : el('span', {class:'spin lg'}), el('span', {class:'n', text:String(i + 1)}))));
+}
+function pageMenu(i){
+  const p = scan.pages[i];
+  const acts = [{label:t('rotate'), fn:() => { p.rot = (p.rot + 1) % 4; p.out = null; changed(); }}];
+  if(!scan.simple) acts.push({label:t('adjust'), fn:async () => { const c = await blobToCanvas(p.src); cropCtx = {canvas:c, blob:p.src, quad:p.quad.map(q => q.slice()), replace:null, editIndex:i}; show('crop'); requestAnimationFrame(layoutCrop); }});
+  acts.push({label:t('retakePage'), fn:() => { replaceIdx = i; $('cam').value = ''; $('cam').click(); }});
+  acts.push({label:t('deletePage'), kind:'danger', fn:() => { const [x] = scan.pages.splice(i, 1); if(x.thumb) URL.revokeObjectURL(x.thumb); if(!scan.pages.length){ scan = newScan(); show('step'); renderStep(); } else changed(); }});
+  sheet(t('pageN', i + 1), '', acts);
+}
+document.querySelectorAll('#filterSeg button').forEach(b => b.onclick = () => { if(scan.filter === b.dataset.f) return; scan.filter = b.dataset.f; scan.pages.forEach(p => p.out = null); changed(); });
+$('btnAddPage').onclick = () => { replaceIdx = null; $('cam').value = ''; $('cam').click(); };
+$('pagesClose').onclick = () => sheet(t('discardScan'), '', [{label:t('del'), kind:'danger', fn:() => { scan = newScan(); show('step'); renderStep(); }}]);
+$('btnPagesDone').onclick = async () => {
+  if(!scan.pages.length) return;
+  busy(true, t('preparing'));
+  if(!working) working = runQueue();
+  const start = Date.now();
+  while(!scan.pdf && Date.now() - start < 90000){ if(!working && !scan.pdf) working = runQueue(); await sleep(100); }
+  busy(false);
+  let blob = scan.pdf, pages = scan.pages.length;
+  if(!blob || blob === 'none'){ if(scan.pages[0] && scan.pages[0].out){ blob = scan.pages[0].out; pages = 1; } else { toast(t('serverErr')); return; } }
+  let thumb = '';
+  try{ const c = await blobToCanvas(scan.pages[0].out, 160); thumb = c.toDataURL('image/jpeg', 0.6); }catch(e){}
+  const doc = capDoc; scan = newScan();
+  await setDoc(doc, blob, {pages, thumb});
+};
+
+/* =========================================================
+   SEND THE APPLICATION
+   ========================================================= */
+function payload(){
+  const a = S.A, list = stepList();
+  return {
+    sid:S.sid, cid:S.cid, lang, hp:S.hp || '',
+    answers:{
+      type:a.type, trade:a.trade === '__other' ? '' : a.trade, tradeOther:a.trade === '__other' ? (a.tradeOther || '') : '',
+      materials:a.type === 'supplier' ? (a.materials || '') : '', company:a.company, contact:a.contact, phone:a.phone, email:String(a.email || '').trim(),
+      address:a.address, website:a.website || '', years:a.years || '', taxRes:a.taxRes || '', ein:list.includes('ein') ? (a.ein || '') : '',
+      need1099:a.need1099 || '', taxClass:S.docs.w9 ? (a.taxClass || '') : '', refs:a.refsAsk === 'yes' ? a.refs : []
+    },
+    files:Object.fromEntries(['coi','license','w9'].filter(k => S.docs[k] && S.docs[k].fileId && a.type !== 'supplier').map(k => [k, [S.docs[k].fileId]]))
+  };
+}
+async function submit(){
+  if(S.sending) return; S.sending = true; busy(true, t('sending'));
+  try{
+    if(S.A.type !== 'supplier') for(const doc of ['coi','license','w9']){
+      const d = S.docs[doc];
+      if(d && d.status !== 'ok'){ await upload(doc); const d2 = S.docs[doc]; if(d2 && d2.status !== 'ok') throw d2.status === 'wait' ? {net:true} : {code:'upload'}; }
+    }
+    if(!S.cid){ S.cid = rid(); saveDraft(); }
+    let r = null;
+    for(let tries = 0; tries < 2 && !r; tries++){
+      try{ r = await api('p_submit', payload(), 120000); }
+      catch(e){
+        if(e.code === 'file_missing' && e.doc && S.docs[e.doc] && tries === 0){ S.docs[e.doc].fileId = ''; S.docs[e.doc].status = 'wait'; await upload(e.doc); if(S.docs[e.doc].status !== 'ok') throw {net:true}; continue; }
+        throw e;
+      }
+    }
+    if(r.token){ S.token = r.token; ls('bpp_token', r.token); }
+    const done = {name:first(S.A.contact), email:String(S.A.email || '').trim(), missing:r.missing || [], type:S.A.type, token:r.token || ''};
+    ls('bpp_done', JSON.stringify(done));
+    clearDraft(); applyText();
+    busy(false); showDone();
+  }catch(e){ busy(false); toast(errText(e), 6000); }
+  finally{ S.sending = false; busy(false); }
+}
+
+/* ---------- after sending ---------- */
+function showDone(){ renderDone(); show('done'); }
+function renderDone(){
+  const d = lj('bpp_done') || {}, b = $('doneBody'), bt = $('doneBottom');
+  b.innerHTML = ''; bt.innerHTML = '';
+  b.appendChild(el('div', {class:'big-ok', text:'✅'}));
+  b.appendChild(el('h1', {class:'hero', style:'text-align:center', text:t('doneTitle', d.name)}));
+  b.appendChild(el('p', {class:'lead', style:'text-align:center', text:d.type === 'supplier' ? t('doneSupplier') : d.token ? t('doneText', d.email) : t('doneNoLink')}));
+  const miss = (d.missing || []);
+  if(miss.length && d.type !== 'supplier'){
+    b.appendChild(el('div', {class:'rvh', text:t('stillNeeded')}));
+    b.appendChild(el('div', {class:'sl'}, miss.map(k => el('div', {class:'si need'}, el('span', {class:'ic', text:'📄'}), el('span', {class:'tx'}, el('span', {class:'l', text:t('docNames')[k]}))))));
+    if(d.token){
+      bt.appendChild(el('button', {class:'btn primary', text:t('addNow'), onclick:() => showStatus()}));
+      bt.appendChild(el('p', {class:'small muted', style:'text-align:center;margin:4px 0 0', text:t('laterHint')}));
+    }
+  }
+}
+
+/* =========================================================
+   PERSONAL PAGE — what's on file, what's missing, send it
+   ========================================================= */
+async function showStatus(){
+  S.mode = 'apply';
+  show('status'); renderStatus(!S.status);
+  try{
+    const r = await api('p_status', {t:S.token}, 30000);
+    S.status = r; ls('bpp_status', JSON.stringify(r)); S.statusOffline = false;
+    if(!ls('bpp_lang') && LANGS.includes(r.lang) && r.lang !== lang){ lang = r.lang; applyText(); }
+  }catch(e){
+    if(e.code === 'bad_link'){ S.status = {bad:true}; ls('bpp_status', null); }
+    else S.statusOffline = true;
+  }
+  if(cur === 'status') renderStatus();
+}
+function renderStatus(loading){
+  const b = $('statusBody'); b.innerHTML = '';
+  const st = S.status;
+  if(loading || !st){ b.appendChild(el('div', {style:'display:flex;justify-content:center;margin-top:60px'}, el('span', {class:'spin lg'}))); return; }
+  if(st.bad){
+    b.appendChild(el('p', {class:'lead', style:'margin-top:30px', text:t('badLink')}));
+    b.appendChild(el('button', {class:'btn primary', text:t('start'), onclick:() => { forgetPartner(); showWelcome(); }}));
+    return;
+  }
+  b.appendChild(el('h1', {class:'hero', text:t('hi', st.name)}));
+  b.appendChild(el('p', {class:'lead muted', style:'margin-top:-6px', text:st.company}));
+  if(S.statusOffline) b.appendChild(el('div', {class:'note', text:t('offlineStatus')}));
+  const isC = st.type !== 'supplier', miss = st.missing || [], has = st.has || {};
+  if(!miss.length) b.appendChild(el('div', {class:'note', style:'font-weight:650;font-size:16px', text:'✓ ' + t('stAllSet')}));
+  const item = (icon, label, sub, need, btnText, fn) => el('div', {class:'si' + (need ? ' need' : '')}, el('span', {class:'ic', text:icon}),
+    el('span', {class:'tx'}, el('span', {class:'l', text:label}), sub ? el('span', {class:'s', text:sub}) : null),
+    btnText ? el('button', {class:'mini', type:'button', text:btnText, onclick:fn}) : null);
+  if(isC){
+    if(miss.length){
+      b.appendChild(el('div', {class:'rvh', text:t('stNeeded')}));
+      b.appendChild(el('div', {class:'sl'}, miss.map(k => item('📄', t('docNames')[k], k === 'coi_expired' && st.coiExp ? t('expiredOn', fmtDate(st.coiExp)) : '', true, t('stAdd'), () => startFinish(k === 'w9' ? 'w9' : 'coi')))));
+    }
+    const onfile = [], extra = [];
+    if(!miss.some(k => /^coi/.test(k)) && !st.coiNA) onfile.push(item('✅', t('docNames').coi, st.coiExp ? t('stUntil', fmtDate(st.coiExp)) : '', false, t('stNew'), () => startFinish('coi')));
+    if(!miss.includes('w9')) onfile.push(item('✅', t('docNames').w9, '', false, t('stNew'), () => startFinish('w9')));
+    if(has.license) onfile.push(item('✅', t('docNames').license, '', false, t('stNew'), () => startFinish('license')));
+    else extra.push(item('➕', t('docNames').license, '', false, t('stAdd'), () => startFinish('license')));
+    if(has.ein) onfile.push(item('✅', t('stEin'), '', false, null)); else extra.push(item('➕', t('stEin'), '', false, t('stAdd'), askEin));
+    if(onfile.length){ b.appendChild(el('div', {class:'rvh', text:t('stOnFile')})); b.appendChild(el('div', {class:'sl'}, onfile)); }
+    if(extra.length){ b.appendChild(el('div', {class:'rvh', text:t('stOptional')})); b.appendChild(el('div', {class:'sl'}, extra)); }
+  }
+  b.appendChild(el('button', {class:'link', style:'margin-top:26px', text:t('stNotYou', st.company), onclick:() => sheet(t('notYouQ'), '', [{label:t('start'), kind:'primary', fn:() => { forgetPartner(); showWelcome(); }}])}));
+}
+function forgetPartner(){ S.token = ''; S.status = null; ls('bpp_token', null); ls('bpp_status', null); ls('bpp_done', null); }
+function startFinish(doc){
+  S.mode = 'finish'; S.fdoc = doc; S.fdocs = {}; S.fsid = rid(); S.fcid = ''; S.ftaxClass = undefined; S.step = doc;
+  ['coi','license','w9'].forEach(k => { idbDel('fin:' + k); delete mem['fin:' + k]; });
+  renderStep();
+}
+async function finishSend(){
+  const d = S.fdocs[S.fdoc];
+  if(!d){ toast(t('eChoice')); return; }
+  if(S.sending) return; S.sending = true; busy(true, t('sending'));
+  try{
+    if(d.status !== 'ok'){ await upload(S.fdoc); if(S.fdocs[S.fdoc].status !== 'ok') throw S.fdocs[S.fdoc].status === 'wait' ? {net:true} : {code:'upload'}; }
+    if(!S.fcid) S.fcid = rid();
+    const r = await api('p_finish', {t:S.token, sid:S.fsid, cid:S.fcid, lang, files:{[S.fdoc]:[S.fdocs[S.fdoc].fileId]}, taxClass:S.fdoc === 'w9' ? (S.ftaxClass || '') : ''}, 120000);
+    Object.assign(S.status || (S.status = {}), {missing:r.missing, has:r.has, coiExp:r.coiExp}); ls('bpp_status', JSON.stringify(S.status));
+    ['coi','license','w9'].forEach(k => { idbDel('fin:' + k); delete mem['fin:' + k]; }); S.fdocs = {};
+    busy(false); S.mode = 'apply'; show('status'); renderStatus(); toast('✓ ' + t('sentOk'));
+  }catch(e){ busy(false); toast(errText(e), 6000); }
+  finally{ S.sending = false; busy(false); }
+}
+function askEin(){
+  const s = $('sheet'); s.innerHTML = '';
+  const inp = el('input', {class:'field', inputmode:'numeric', placeholder:'12-3456789', maxlength:'20', autocomplete:'off'});
+  s.append(el('h3', {text:t('qEin')}), el('p', {text:t('subEin').split('. ').slice(0, 2).join('. ') + '.'}), inp,
+    el('button', {class:'btn primary', text:t('send'), onclick:async () => {
+      const v = inp.value.trim(); if(v.replace(/\D/g, '').length < 9){ inp.focus(); return; }
+      closeSheet(); busy(true, t('sending'));
+      try{ const r = await api('p_finish', {t:S.token, sid:rid(), cid:rid(), lang, ein:v}, 60000);
+        Object.assign(S.status, {missing:r.missing, has:r.has, coiExp:r.coiExp}); ls('bpp_status', JSON.stringify(S.status)); renderStatus(); toast('✓ ' + t('sentOk')); }
+      catch(e){ toast(errText(e), 6000); } finally{ busy(false); }
+    }}), el('button', {class:'btn secondary', text:t('cancel'), onclick:closeSheet}));
+  $('sheetWrap').classList.add('on'); setTimeout(() => inp.focus(), 100);
+}
+
+/* =========================================================
+   START
+   ========================================================= */
+function showWelcome(){
+  S.mode = 'apply';
+  const has = !!lj('bpp_draft');
+  applyText();
+  $('btnStartOver').classList.toggle('hidden', !has);
+  show('welcome');
+}
+$('btnStart').onclick = () => {
+  if(!loadDraft()){ S.A = {refs:['','','']}; S.docs = {}; S.sid = rid(); S.cid = ''; S.step = 'type'; }
+  S.mode = 'apply'; renderStep();
+  for(const k in S.docs) if(S.docs[k] && S.docs[k].status !== 'ok') upload(k);
+};
+$('btnStartOver').onclick = () => sheet(t('startOverQ'), '', [{label:t('startOver'), kind:'danger', fn:() => { clearDraft(); showWelcome(); }}]);
+
+(function init(){
+  const m = location.hash.match(/k=([a-f0-9]{32})/);
+  if(m){ if(m[1] !== S.token){ S.status = null; ls('bpp_status', null); } S.token = m[1]; ls('bpp_token', m[1]); history.replaceState(null, '', location.pathname + location.search); }
+  applyText();
+  loadLists();
+  if(S.token) showStatus();
+  else if(lj('bpp_done') && !lj('bpp_draft')) showDone();
+  else showWelcome();
+  if('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
