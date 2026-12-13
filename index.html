@@ -274,7 +274,7 @@ input[type=file]{display:none}
    ========================================================= */
 // Same web app link as the BP Money app (BP Sheet script → Deploy → Manage deployments)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwDtKAcMgS8cnfoxIh0Lg1ernixxZJvID6vpswU-tpVlPIht-3noQYb4qjIwOu0xZrDsA/exec';
-const VERSION = '1.3';
+const VERSION = '1.4';
 const MAX_MB = 10;                 // per document (the script refuses bigger)
 const MAX_SRC = 2800, MAX_OUT = 2200, FILTER = {bw:[170,212], color:[115,236], ink:1};
 const LANGS = ['en','es','uk','pl'];
@@ -322,10 +322,10 @@ en:{
   qLicense:'Contractor license', subLicense:'Only if your trade needs one, like plumbing or electrical.',
   qW9:'W-9 form', subW9:'The IRS form with your tax ID. We need it to pay you.', getW9:'Get a blank W-9 (irs.gov)',
   takePhoto:'Scan with camera', chooseFile:'Choose a file (PDF or photo)',
-  camPoint:'Point the camera at the document', camHold:'Hold still…', camNext:'Got it. Next page, or tap Done', camTap:'Tap the button to take the page',
+  camPoint:'Point the camera at the document', camHold:'Hold still…', camBlank:'This page looks blank', camNext:'Got it. Next page, or tap Done', camTap:'Tap the button to take the page',
   auto:'Auto', done:'Done', camFallback:'The live camera isn’t available here. Tap Scan again to use the regular camera.',
-  qEinW9:'Your EIN and W-9', subEinW9:'Both are optional now. You can also send them later, for example when you’re hired.',
-  hEinW9:'9 digits, like 12-3456789. Not needed if you add your W-9: it’s on the form.', skipLater:'Skip, I’ll send it later', skip:'Skip',
+  qW9only:'Your W-9 form', subW9opt:'Optional now. You can also send it later, for example when you’re hired.', lEinAlt:'No W-9 handy? Type your EIN instead', lEinMissing:'We couldn’t read the tax ID on this W-9. Please type your EIN', hEin9:'9 digits, like 12-3456789.', tinOk:'Tax ID read from the W-9', einFromW9:'From your W-9', tcAuto:'Filled in from your W-9. Check it and tap Next, or pick another.', tcNone:'We couldn’t tell from the W-9. Please pick one.', blankRemoved:n=>n===1?'Removed a blank page':'Removed '+n+' blank pages', blankOnly:'This page looks blank. Retake it?',
+  skipLater:'Skip, I’ll send it later', skip:'Skip',
   qTaxClass:'Which box is checked on line 3 of your W-9?',
   taxClasses:['Individual / sole proprietor or single-member LLC','C corporation','S corporation','Partnership','Trust / estate','LLC taxed as C corporation','LLC taxed as S corporation','LLC taxed as partnership','Other'],
   qRefsAsk:'Would you like to add references?', subRefsAsk:'Builders or clients you have worked for. Optional.', refsYes:'Yes, add references', refsNo:'No, skip',
@@ -375,10 +375,10 @@ es:{
   qLicense:'Licencia de contratista', subLicense:'Solo si su oficio la requiere, como plomería o electricidad.',
   qW9:'Formulario W-9', subW9:'El formulario del IRS con su número fiscal. Lo necesitamos para pagarle.', getW9:'Descargar un W-9 en blanco (irs.gov)',
   takePhoto:'Escanear con la cámara', chooseFile:'Elegir un archivo (PDF o foto)',
-  camPoint:'Apunte la cámara al documento', camHold:'No se mueva…', camNext:'Listo. Siguiente página o toque Listo', camTap:'Toque el botón para tomar la página',
+  camPoint:'Apunte la cámara al documento', camHold:'No se mueva…', camBlank:'Esta página parece en blanco', camNext:'Listo. Siguiente página o toque Listo', camTap:'Toque el botón para tomar la página',
   auto:'Auto', done:'Listo', camFallback:'La cámara en vivo no está disponible aquí. Toque Escanear otra vez para usar la cámara normal.',
-  qEinW9:'Su EIN y W-9', subEinW9:'Ambos son opcionales ahora. También puede enviarlos después, por ejemplo cuando lo contratemos.',
-  hEinW9:'9 dígitos, como 12-3456789. No hace falta si agrega su W-9: está en el formulario.', skipLater:'Saltar, lo envío después', skip:'Saltar',
+  qW9only:'Su formulario W-9', subW9opt:'Opcional ahora. También puede enviarlo después, por ejemplo cuando lo contratemos.', lEinAlt:'¿No tiene el W-9 a mano? Escriba su EIN', lEinMissing:'No pudimos leer el número fiscal en este W-9. Escriba su EIN', hEin9:'9 dígitos, como 12-3456789.', tinOk:'Número fiscal leído del W-9', einFromW9:'Del W-9', tcAuto:'Completado desde su W-9. Revíselo y toque Siguiente, o elija otro.', tcNone:'No pudimos saberlo por el W-9. Elija una opción.', blankRemoved:n=>n===1?'Se quitó una página en blanco':'Se quitaron '+n+' páginas en blanco', blankOnly:'Esta página parece en blanco. ¿Repetirla?',
+  skipLater:'Saltar, lo envío después', skip:'Saltar',
   qTaxClass:'¿Qué casilla está marcada en la línea 3 de su W-9?',
   taxClasses:['Persona física / propietario único o LLC de un solo miembro','Corporación C','Corporación S','Sociedad colectiva (partnership)','Fideicomiso / sucesión','LLC que tributa como corporación C','LLC que tributa como corporación S','LLC que tributa como sociedad (partnership)','Otro'],
   qRefsAsk:'¿Quiere agregar referencias?', subRefsAsk:'Constructores o clientes para los que ha trabajado. Opcional.', refsYes:'Sí, agregar referencias', refsNo:'No, saltar',
@@ -428,10 +428,10 @@ uk:{
   qLicense:'Ліцензія підрядника', subLicense:'Лише якщо вона потрібна для вашої спеціальності, наприклад сантехніка чи електрика.',
   qW9:'Форма W-9', subW9:'Форма IRS з вашим податковим номером. Вона потрібна, щоб ми могли вам платити.', getW9:'Завантажити порожню форму W-9 (irs.gov)',
   takePhoto:'Сканувати камерою', chooseFile:'Вибрати файл (PDF або фото)',
-  camPoint:'Наведіть камеру на документ', camHold:'Не рухайте…', camNext:'Готово. Наступна сторінка або натисніть «Готово»', camTap:'Натисніть кнопку, щоб зняти сторінку',
+  camPoint:'Наведіть камеру на документ', camHold:'Не рухайте…', camBlank:'Сторінка схожа на порожню', camNext:'Готово. Наступна сторінка або натисніть «Готово»', camTap:'Натисніть кнопку, щоб зняти сторінку',
   auto:'Авто', done:'Готово', camFallback:'Живий режим камери тут недоступний. Натисніть «Сканувати» ще раз, щоб відкрити звичайну камеру.',
-  qEinW9:'Ваш EIN і форма W-9', subEinW9:'Обидва зараз необов’язкові. Їх можна надіслати й пізніше, наприклад, коли вас наймуть.',
-  hEinW9:'9 цифр, наприклад 12-3456789. Не потрібно, якщо додасте W-9: номер є у формі.', skipLater:'Пропустити, надішлю пізніше', skip:'Пропустити',
+  qW9only:'Ваша форма W-9', subW9opt:'Зараз необов’язково. Її можна надіслати й пізніше, наприклад, коли вас наймуть.', lEinAlt:'Немає W-9 під рукою? Впишіть свій EIN', lEinMissing:'Не вдалося прочитати податковий номер у цій W-9. Впишіть свій EIN', hEin9:'9 цифр, наприклад 12-3456789.', tinOk:'Податковий номер прочитано з W-9', einFromW9:'З форми W-9', tcAuto:'Заповнено з вашої W-9. Перевірте й натисніть «Далі» або виберіть інше.', tcNone:'З W-9 це визначити не вдалося. Виберіть, будь ласка.', blankRemoved:n=>n===1?'Порожню сторінку прибрано':'Прибрано порожніх сторінок: '+n, blankOnly:'Ця сторінка схожа на порожню. Перезняти?',
+  skipLater:'Пропустити, надішлю пізніше', skip:'Пропустити',
   qTaxClass:'Яке поле позначено в рядку 3 вашої форми W-9?',
   taxClasses:['Фізична особа / одноосібний власник або LLC з одним учасником','Корпорація C','Корпорація S','Партнерство (partnership)','Траст / спадкове майно','LLC, що оподатковується як корпорація C','LLC, що оподатковується як корпорація S','LLC, що оподатковується як партнерство','Інше'],
   qRefsAsk:'Бажаєте додати рекомендації?', subRefsAsk:'Забудовники чи клієнти, для яких ви працювали. Необов’язково.', refsYes:'Так, додати рекомендації', refsNo:'Ні, пропустити',
@@ -481,10 +481,10 @@ pl:{
   qLicense:'Licencja wykonawcy', subLicense:'Tylko jeśli wymaga jej Twoja branża, np. hydraulika lub elektryka.',
   qW9:'Formularz W-9', subW9:'Formularz IRS z Twoim numerem podatkowym. Potrzebujemy go, żeby Ci płacić.', getW9:'Pobierz pusty formularz W-9 (irs.gov)',
   takePhoto:'Zeskanuj aparatem', chooseFile:'Wybierz plik (PDF lub zdjęcie)',
-  camPoint:'Skieruj aparat na dokument', camHold:'Nie ruszaj…', camNext:'Mam. Następna strona albo naciśnij „Gotowe”', camTap:'Naciśnij przycisk, aby zrobić zdjęcie strony',
+  camPoint:'Skieruj aparat na dokument', camHold:'Nie ruszaj…', camBlank:'Strona wygląda na pustą', camNext:'Mam. Następna strona albo naciśnij „Gotowe”', camTap:'Naciśnij przycisk, aby zrobić zdjęcie strony',
   auto:'Auto', done:'Gotowe', camFallback:'Podgląd na żywo jest tu niedostępny. Naciśnij „Zeskanuj” ponownie, aby użyć zwykłego aparatu.',
-  qEinW9:'Twój EIN i W-9', subEinW9:'Oba są teraz opcjonalne. Możesz je też wysłać później, np. po zatrudnieniu.',
-  hEinW9:'9 cyfr, np. 12-3456789. Niepotrzebny, jeśli dodasz W-9: numer jest na formularzu.', skipLater:'Pomiń, wyślę później', skip:'Pomiń',
+  qW9only:'Twój formularz W-9', subW9opt:'Teraz opcjonalnie. Możesz go też wysłać później, np. po zatrudnieniu.', lEinAlt:'Nie masz W-9 pod ręką? Wpisz swój EIN', lEinMissing:'Nie udało się odczytać numeru podatkowego z tego W-9. Wpisz swój EIN', hEin9:'9 cyfr, np. 12-3456789.', tinOk:'Numer podatkowy odczytany z W-9', einFromW9:'Z formularza W-9', tcAuto:'Uzupełnione z Twojego W-9. Sprawdź i naciśnij „Dalej” albo wybierz inne.', tcNone:'Nie udało się tego odczytać z W-9. Wybierz jedną opcję.', blankRemoved:n=>n===1?'Usunięto pustą stronę':'Usunięto puste strony: '+n, blankOnly:'Ta strona wygląda na pustą. Powtórzyć?',
+  skipLater:'Pomiń, wyślę później', skip:'Pomiń',
   qTaxClass:'Które pole jest zaznaczone w linii 3 Twojego W-9?',
   taxClasses:['Osoba fizyczna / jednoosobowa działalność lub jednoosobowe LLC','Korporacja C','Korporacja S','Spółka osobowa (partnership)','Trust / masa spadkowa','LLC opodatkowane jak korporacja C','LLC opodatkowane jak korporacja S','LLC opodatkowane jak spółka osobowa','Inne'],
   qRefsAsk:'Czy chcesz dodać referencje?', subRefsAsk:'Wykonawcy generalni lub klienci, dla których pracowałeś. Opcjonalnie.', refsYes:'Tak, dodaj referencje', refsNo:'Nie, pomiń',
@@ -689,6 +689,26 @@ function field(box, o){
     o.hint ? el('div', {class:'hint', text:o.hint}) : null, el('div', {class:'err'}));
   box.appendChild(w); return inp;
 }
+function einField(b, label, hint){
+  const f = field(b, {key:'ein', label, mode:'numeric', cap:'off', max:20, opt:true, ph:'12-3456789', hint, get:() => S.A.ein, set:v => S.A.ein = v});
+  f.addEventListener('blur', () => { const d = f.value.replace(/\D/g, ''); if(d.length === 9){ f.value = d.slice(0,2) + '-' + d.slice(2); S.A.ein = f.value; saveDraft(); } });
+  return f;
+}
+// EIN box under the W-9: hidden while the W-9 uploads, and when the tax ID was read from it
+function w9State(){
+  const d = S.docs.w9;
+  if(!d) return 'none';
+  if(d.status === 'uploading') return 'busy';
+  if(d.status === 'ok' && d.read && d.read.status === 'ok' && d.read.tinFound) return 'read';
+  if(d.status === 'ok' && d.read && d.read.status === 'ok' && d.read.tinFound === false) return 'unread';
+  return 'other';
+}
+function einBox(eb){
+  eb.innerHTML = '';
+  const st = w9State();
+  if(st === 'busy' || st === 'read') return;
+  einField(eb, t(st === 'unread' ? 'lEinMissing' : 'lEinAlt'), t('hEin9'));
+}
 function fieldErr(key, msg){ const w = $('stepBody').querySelector(`.fld[data-key="${key}"]`); if(!w){ toast(msg); return; } w.classList.add('bad'); w.querySelector('.err').textContent = msg; const f = w.querySelector('.field'); if(f) f.focus(); }
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
 
@@ -772,15 +792,15 @@ const STEPS = {
     choiceList(b, [{v:'United States', l:t('resUS'), icon:'🇺🇸'}, {v:'Outside the United States', l:t('resOut'), icon:'🌍'}], S.A.taxRes, v => pickAndGo(() => S.A.taxRes = v));
   }, check:() => S.A.taxRes ? '' : 'eChoice' },
 
-  ein:{ q:() => S.A.type === 'supplier' ? 'qEin' : 'qEinW9', sub:() => S.A.type === 'supplier' ? 'subEin' : 'subEinW9', render(b){
-    const isC = S.A.type !== 'supplier';
-    const f = field(b, {key:'ein', label:t('lEin'), mode:'numeric', cap:'off', max:20, opt:true, ph:'12-3456789', hint:isC ? t('hEinW9') : null, get:() => S.A.ein, set:v => S.A.ein = v});
-    if(isC){                                   // W-9 right here (optional); it carries the EIN too
-      b.appendChild(el('h3', {class:'dh', text:t('qW9')}));
-      b.appendChild(el('p', {class:'sub', text:t('subW9')}));
-      const box = el('div', {id:'docbox_w9'}); b.appendChild(box); docStep(box, 'w9');
+  ein:{ q:() => S.A.type === 'supplier' ? 'qEin' : 'qW9only', sub:() => S.A.type === 'supplier' ? 'subEin' : 'subW9opt', render(b){
+    if(S.A.type === 'supplier'){
+      einField(b, t('lEin'), null);
+      return;
     }
-    f.addEventListener('blur', () => { const d = f.value.replace(/\D/g, ''); if(d.length === 9){ f.value = d.slice(0,2) + '-' + d.slice(2); S.A.ein = f.value; saveDraft(); } });
+    // Contractors: W-9 first (it carries the EIN); the EIN box only when there's no W-9 or it couldn't be read
+    b.appendChild(el('p', {class:'sub', text:t('subW9')}));
+    const box = el('div', {id:'docbox_w9'}); b.appendChild(box); docStep(box, 'w9');
+    const eb = el('div', {id:'einbox'}); b.appendChild(eb); einBox(eb);
   }, check:() => '' },
 
   need1099:{ q:'q1099', choice:() => S.A.need1099, render(b){
@@ -793,6 +813,10 @@ const STEPS = {
 
   taxclass:{ q:'qTaxClass', render(b){
     const cur_ = S.mode === 'finish' ? S.ftaxClass : S.A.taxClass;
+    const auto = S.mode === 'finish' ? S.ftaxAuto : S.A.taxAuto;
+    const rd = (docs().w9 || {}).read;
+    if(auto && cur_ === auto) b.appendChild(el('div', {class:'note', text:'✓ ' + t('tcAuto')}));
+    else if(!cur_ && rd && rd.status === 'ok' && !rd.taxClass) b.appendChild(el('div', {class:'note', style:'background:var(--warn-bg);color:var(--warn)', text:t('tcNone')}));
     const set = v => { if(S.mode === 'finish') S.ftaxClass = v; else S.A.taxClass = v; };
     const items = TAX_CLASSES.map((v, i) => ({v, l:t('taxClasses')[i], s:lang !== 'en' ? v : ''}));
     items.push({v:'', l:t('notSure')});
@@ -873,7 +897,7 @@ function renderReview(b){
   b.appendChild(row(t('lPhone') + ' · ' + t('lEmail'), (a.phone || '') + '\n' + (a.email || ''), 'reach'));
   b.appendChild(row(t('lAddress'), (a.address || '') + (a.website ? '\n' + a.website : ''), 'where'));
   if(!isC) b.appendChild(row(t('rTaxRes'), a.taxRes === 'United States' ? t('resUS') : a.taxRes ? t('resOut') : '', 'taxres'));
-  if(stepList().includes('ein')) b.appendChild(row(t('lEin'), a.ein, 'ein'));
+  if(stepList().includes('ein')) b.appendChild(row(t('lEin'), a.ein || (isC && w9State() === 'read' ? t('einFromW9') : ''), 'ein'));
   if(isC) b.appendChild(row(t('r1099'), ({Yes:t('yes'), No:t('no'), Maybe:t('notSure')})[a.need1099], 'need1099'));
   const later = [];
   if(isC){
@@ -929,6 +953,7 @@ function docLines(doc, d){
   else {
     out.push(['ok', t('uploaded')]);
     const r = d.read;
+    if(doc === 'w9' && r && r.status === 'ok' && r.tinFound) out.push(['ok', t('tinOk')]);
     if(doc === 'coi' && r && r.status === 'ok'){
       if(!r.isCoi) out.push(['warn', t('coiNotCoi')]);
       else {
@@ -948,7 +973,7 @@ async function sendToAgent(){
 }
 async function removeDoc(doc){
   const ds = docs(); delete ds[doc]; idbDel(dkey(doc)); delete mem[dkey(doc)];
-  if(doc === 'w9'){ if(S.mode === 'finish') S.ftaxClass = ''; else S.A.taxClass = ''; }
+  if(doc === 'w9'){ if(S.mode === 'finish'){ S.ftaxClass = ''; S.ftaxAuto = ''; } else { S.A.taxClass = ''; S.A.taxAuto = ''; } }
   saveDraft();
   if(S.step === 'ein' && $('docbox_' + doc)) refreshDoc(doc); else renderStep();
 }
@@ -971,8 +996,8 @@ async function upload(doc){
     if(ds[doc] !== d) return;
     d.fileId = r.fileId; d.read = r.read || null; d.status = 'ok';
     if(doc === 'w9' && d.read && d.read.taxClass){            // W-9 read: tax type pre-selected, they just confirm
-      if(S.mode === 'finish'){ if(!S.ftaxClass) S.ftaxClass = d.read.taxClass; }
-      else if(!S.A.taxClass) S.A.taxClass = d.read.taxClass;
+      if(S.mode === 'finish'){ if(!S.ftaxClass){ S.ftaxClass = d.read.taxClass; S.ftaxAuto = d.read.taxClass; } }
+      else if(!S.A.taxClass){ S.A.taxClass = d.read.taxClass; S.A.taxAuto = d.read.taxClass; }
     }
   }catch(e){
     if(ds[doc] !== d) return;
@@ -985,7 +1010,7 @@ async function upload(doc){
 function refreshDoc(doc){
   if(cur !== 'step') return;
   const box = $('docbox_' + doc);
-  if(box && S.step === 'ein'){ box.innerHTML = ''; docStep(box, doc); return; }
+  if(box && S.step === 'ein'){ box.innerHTML = ''; docStep(box, doc); const eb = $('einbox'); if(eb) einBox(eb); return; }
   if(S.step === doc || S.step === 'review' || (doc === 'w9' && S.step === 'taxclass')) renderStep();
 }
 window.addEventListener('online', () => { const ds = docs(); for(const k in ds) if(ds[k] && ds[k].status === 'wait') upload(k); });
@@ -1127,6 +1152,18 @@ function renderSimple(srcCanvas, rot, filter){
   return c;
 }
 
+// Share of dark pixels on the finished page (edges ignored). A blank page is ~0 %,
+// a page with one signature line ~0.5 %, a receipt ~4 %. Below 0.1 % counts as blank.
+const BLANK_INK = 0.1;
+function inkPct(c){
+  const s = 600 / Math.max(c.width, c.height), w = Math.max(1, Math.round(c.width*s)), h = Math.max(1, Math.round(c.height*s));
+  const t2 = document.createElement('canvas'); t2.width = w; t2.height = h;
+  const g = t2.getContext('2d', {willReadFrequently:true}); g.drawImage(c, 0, 0, w, h);
+  const d = g.getImageData(0, 0, w, h).data, mx = Math.round(w*0.06), my = Math.round(h*0.06);
+  let dark = 0, n = 0;
+  for(let y = my; y < h - my; y++) for(let x = mx; x < w - mx; x++){ const i = (y*w + x)*4; n++; if(d[i]*0.3 + d[i+1]*0.59 + d[i+2]*0.11 < 140) dark++; }
+  return n ? 100*dark/n : 100;
+}
 let scan = newScan(), uid = 1;
 function newScan(){ return {pages:[], filter:'bw', gen:0, pdf:null, simple:false}; }
 async function processPage(p, gen){
@@ -1134,6 +1171,7 @@ async function processPage(p, gen){
   const out = scan.simple ? renderSimple(canvas, p.rot, scan.filter) : renderPage(canvas, p.quad, p.rot, scan.filter);
   const blob = await canvasToBlob(out, 0.8); if(gen !== scan.gen) return;
   if(p.thumb) URL.revokeObjectURL(p.thumb);
+  p.blank = !scan.simple && inkPct(out) < BLANK_INK;
   p.out = blob; p.w = out.width; p.h = out.height; p.thumb = URL.createObjectURL(blob);
 }
 let working = null;
@@ -1145,11 +1183,26 @@ async function runQueue(){
       if(!scan.simple && !await cvReady()) { scan.simple = true; }
       const p = scan.pages.find(x => !x.out);
       if(p){ await sleep(16); await processPage(p, gen); if(gen === scan.gen && cur === 'pages') renderPages(); continue; }
+      if(dropBlanks()) continue;
       if(!scan.pdf && scan.pages.length){ await buildPdf(gen); continue; }
       break;
     }
   }catch(e){ console.error(e); }
   working = null;
+}
+// Blank pages are taken out once every page is ready (only if a real page is left)
+function dropBlanks(){
+  const blanks = scan.pages.filter(p => p.blank);
+  if(!blanks.length) return false;
+  if(blanks.length === scan.pages.length){
+    if(!scan.warned){ scan.warned = true; toast(t('blankOnly'), 5000); }
+    return false;
+  }
+  blanks.forEach(p => { if(p.thumb) URL.revokeObjectURL(p.thumb); });
+  scan.pages = scan.pages.filter(p => !p.blank);
+  toast(t('blankRemoved', blanks.length), 3500);
+  changed();
+  return true;
 }
 async function makePdf(pages){
   if(!await needJsPdf()) return null;
@@ -1247,7 +1300,9 @@ function liveTick(){
       if(live.lost >= 4) live.armed = true;
     }
     drawLive();
-    if(live.auto && live.armed && live.last && live.stable >= LIVE.steady){ capture(); return; }
+    live.empty = !!(live.last && live.stable >= LIVE.steady && !hasContent(live.last));
+    if(!live.last) live.empty = false;
+    if(live.auto && live.armed && live.last && live.stable >= LIVE.steady && !live.empty){ capture(); return; }
   }
   liveLoop();
 }
@@ -1272,6 +1327,16 @@ function looksLikePage(q, c){
   if(n < 6){ let all = 0, k = 0; for(let y = 0; y < H; y += 6) for(let x = 0; x < W; x += 6){ all += g(x, y); k++; } return inn > all/k + 8; }
   return inn > out/n + 18;
 }
+// Live view: anything printed inside the outline? (a blank sheet isn't auto-snapped; the shutter still works)
+function hasContent(qn){
+  const W = lsmall.width, H = lsmall.height, d = lsmall.getContext('2d', {willReadFrequently:true}).getImageData(0, 0, W, H).data;
+  const L = (x, y) => { const i = ((Math.min(H-1, Math.max(0, y|0)))*W + Math.min(W-1, Math.max(0, x|0)))*4; return d[i]*0.3 + d[i+1]*0.59 + d[i+2]*0.11; };
+  const [tl, tr, br, bl] = qn.map(p => [p[0]*W, p[1]*H]), vals = [];
+  for(let v = 0.1; v <= 0.9001; v += 0.8/59) for(let u = 0.1; u <= 0.9001; u += 0.8/39){
+    vals.push(L((1-v)*((1-u)*tl[0] + u*tr[0]) + v*((1-u)*bl[0] + u*br[0]), (1-v)*((1-u)*tl[1] + u*tr[1]) + v*((1-u)*bl[1] + u*br[1]))); }
+  const med = vals.slice().sort((a, b) => a - b)[vals.length >> 1];
+  return 100 * vals.filter(x => x < med - 28).length / vals.length >= 0.05;
+}
 function sharpness(canvas){
   const cv = window.cv, c2 = document.createElement('canvas'), s = 480 / Math.max(canvas.width, canvas.height);
   c2.width = Math.round(canvas.width*s); c2.height = Math.round(canvas.height*s); c2.getContext('2d').drawImage(canvas, 0, 0, c2.width, c2.height);
@@ -1292,7 +1357,7 @@ function drawLive(){
     const k = Math.min(1, live.stable / LIVE.steady), done = live.auto && !live.armed;
     svg.innerHTML = `<polygon class="${done ? 'done' : ''}" style="${done ? '' : `fill:rgba(163,198,60,${(0.12 + 0.33*k).toFixed(2)});stroke-width:${(3 + 3*k).toFixed(1)}`}" points="${pts}"/>`;
   }
-  $('liveHint').textContent = !live.last ? t('camPoint') : !live.auto ? t('camTap') : !live.armed ? t('camNext') : t('camHold');
+  $('liveHint').textContent = !live.last ? t('camPoint') : !live.auto ? t('camTap') : !live.armed ? t('camNext') : live.empty ? t('camBlank') : t('camHold');
 }
 function renderLive(){
   const a = $('autoBtn'); a.textContent = t('auto') + (live.auto ? ' ✓' : ''); a.classList.toggle('on', live.auto);
@@ -1539,7 +1604,7 @@ function renderStatus(loading){
 }
 function forgetPartner(){ S.token = ''; S.status = null; ls('bpp_token', null); ls('bpp_status', null); ls('bpp_done', null); }
 function startFinish(doc){
-  S.mode = 'finish'; S.fdoc = doc; S.fdocs = {}; S.fsid = rid(); S.fcid = ''; S.ftaxClass = undefined; S.step = doc;
+  S.mode = 'finish'; S.fdoc = doc; S.fdocs = {}; S.fsid = rid(); S.fcid = ''; S.ftaxClass = undefined; S.ftaxAuto = ''; S.step = doc;
   ['coi','license','w9'].forEach(k => { idbDel('fin:' + k); delete mem['fin:' + k]; });
   renderStep();
 }
