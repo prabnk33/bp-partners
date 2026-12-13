@@ -64,6 +64,8 @@ p.sub{margin:0 0 14px;color:var(--muted);font-size:16px}
 .opt .s{font-size:14px;color:var(--muted);display:block;margin-top:1px}
 .opt .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
 .opt.on .ck{background:var(--green);border-color:var(--green)}
+.opt.off{opacity:.45}
+.picked{font-size:14px;color:var(--green-dk);font-weight:650;margin:-6px 2px 10px;min-height:18px}
 .opt.big{min-height:84px}
 .field{font:inherit;font-size:18px;padding:13px 14px;border-radius:13px;border:1.5px solid var(--line);background:#fff;width:100%;color:var(--ink);-webkit-appearance:none;appearance:none}
 .field:focus{outline:none;border-color:var(--green)}
@@ -232,7 +234,7 @@ input[type=file]{display:none}
    ========================================================= */
 // Same web app link as the BP Money app (BP Sheet script → Deploy → Manage deployments)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwDtKAcMgS8cnfoxIh0Lg1ernixxZJvID6vpswU-tpVlPIht-3noQYb4qjIwOu0xZrDsA/exec';
-const VERSION = '1.1';
+const VERSION = '1.2';
 const MAX_MB = 10;                 // per document (the script refuses bigger)
 const MAX_SRC = 2800, MAX_OUT = 2200, FILTER = {bw:[170,212], color:[115,236], ink:1};
 const LANGS = ['en','es','uk','pl'];
@@ -266,7 +268,7 @@ en:{
   wDocs:'If you can, have your insurance certificate (COI) and W-9 ready. You can also skip them and send them later.',
   start:'Start', continueDraft:'Continue where you left off', startOver:'Start over', startOverQ:'Start over? Your answers on this phone will be cleared.',
   qType:'What do you do?', tContractor:'Contractor', tContractorSub:'My crew does the work: build, install, repair', tSupplier:'Material supplier', tSupplierSub:'I sell or deliver materials',
-  qTrade:'What is your main trade?', qSupply:'What do you supply?', search:'Search', other:'Other / not listed', otherTrade:'Your trade', otherSupply:'What kind of materials',
+  qTrade:'What are your trades?', subTrade:'Pick up to 3. Start with your main trade.', subSupply:'Pick up to 3.', eMax:'You can pick up to 3.', qSupply:'What do you supply?', search:'Search', other:'Other / not listed', otherTrade:'Your trade', otherSupply:'What kind of materials',
   qMaterials:'Tell us more about what you supply', subMaterials:'Products, brands, anything that helps. Optional.', phMaterials:'For example: LED fixtures, recessed lights',
   qWho:'Your company', lCompany:'Company name', hCompany:'If you work for yourself, type your own name.', lContact:'Your name',
   qReach:'How can we reach you?', lPhone:'Phone', lEmail:'Email', hEmail:'We send a confirmation and your personal link here.',
@@ -284,7 +286,7 @@ en:{
   taxClasses:['Individual / sole proprietor or single-member LLC','C corporation','S corporation','Partnership','Trust / estate','LLC taxed as C corporation','LLC taxed as S corporation','LLC taxed as partnership','Other'],
   qRefsAsk:'Would you like to add references?', subRefsAsk:'Builders or clients you have worked for. Optional.', refsYes:'Yes, add references', refsNo:'No, skip',
   qRefs:'References', lRef:n=>'Reference '+n, phRef:'Name, company, phone or email',
-  qReview:'Check and send', rAbout:'You', rWork:'Your work', rDocs:'Documents', rType:'Type', rTrade:'Trade', rSupply:'Supplies', rDetails:'Details',
+  qReview:'Check and send', rAbout:'You', rWork:'Your work', rDocs:'Documents', rType:'Type', rTrade:'Trades', rSupply:'Supplies', rDetails:'Details',
   rYears:'Years in business', rTaxRes:'Taxes', r1099:'1099 form', rTaxClass:'W-9 line 3', rRefs:'References', refsN:n=>n+' added', later:'later', none:'—',
   laterNote:'You can send these later with the personal link we email you:',
   sending:'Sending…', uploading:'Uploading…', checking:'Uploading and checking…', uploaded:'Uploaded', waitSignal:'No signal. It will upload when you have signal.',
@@ -315,7 +317,7 @@ es:{
   wDocs:'Si puede, tenga a mano su certificado de seguro (COI) y su W-9. También puede saltarlos y enviarlos después.',
   start:'Empezar', continueDraft:'Continuar donde lo dejó', startOver:'Empezar de nuevo', startOverQ:'¿Empezar de nuevo? Se borrarán sus respuestas en este teléfono.',
   qType:'¿A qué se dedica?', tContractor:'Contratista', tContractorSub:'Mi equipo hace el trabajo: construir, instalar, reparar', tSupplier:'Proveedor de materiales', tSupplierSub:'Vendo o entrego materiales',
-  qTrade:'¿Cuál es su oficio principal?', qSupply:'¿Qué suministra?', search:'Buscar', other:'Otro / no está en la lista', otherTrade:'Su oficio', otherSupply:'Qué tipo de materiales',
+  qTrade:'¿Cuáles son sus oficios?', subTrade:'Elija hasta 3. Empiece por su oficio principal.', subSupply:'Elija hasta 3.', eMax:'Puede elegir hasta 3.', qSupply:'¿Qué suministra?', search:'Buscar', other:'Otro / no está en la lista', otherTrade:'Su oficio', otherSupply:'Qué tipo de materiales',
   qMaterials:'Cuéntenos más sobre lo que suministra', subMaterials:'Productos, marcas, lo que ayude. Opcional.', phMaterials:'Por ejemplo: lámparas LED, luces empotradas',
   qWho:'Su empresa', lCompany:'Nombre de la empresa', hCompany:'Si trabaja por su cuenta, escriba su nombre.', lContact:'Su nombre',
   qReach:'¿Cómo le contactamos?', lPhone:'Teléfono', lEmail:'Correo electrónico', hEmail:'Aquí le enviamos la confirmación y su enlace personal.',
@@ -333,7 +335,7 @@ es:{
   taxClasses:['Persona física / propietario único o LLC de un solo miembro','Corporación C','Corporación S','Sociedad colectiva (partnership)','Fideicomiso / sucesión','LLC que tributa como corporación C','LLC que tributa como corporación S','LLC que tributa como sociedad (partnership)','Otro'],
   qRefsAsk:'¿Quiere agregar referencias?', subRefsAsk:'Constructores o clientes para los que ha trabajado. Opcional.', refsYes:'Sí, agregar referencias', refsNo:'No, saltar',
   qRefs:'Referencias', lRef:n=>'Referencia '+n, phRef:'Nombre, empresa, teléfono o correo',
-  qReview:'Revise y envíe', rAbout:'Usted', rWork:'Su trabajo', rDocs:'Documentos', rType:'Tipo', rTrade:'Oficio', rSupply:'Suministra', rDetails:'Detalles',
+  qReview:'Revise y envíe', rAbout:'Usted', rWork:'Su trabajo', rDocs:'Documentos', rType:'Tipo', rTrade:'Oficios', rSupply:'Suministra', rDetails:'Detalles',
   rYears:'Años en el negocio', rTaxRes:'Impuestos', r1099:'Formulario 1099', rTaxClass:'W-9, línea 3', rRefs:'Referencias', refsN:n=>n===1?'1 agregada':n+' agregadas', later:'después', none:'—',
   laterNote:'Puede enviarlos después con el enlace personal que le mandamos por correo:',
   sending:'Enviando…', uploading:'Subiendo…', checking:'Subiendo y revisando…', uploaded:'Subido', waitSignal:'Sin señal. Se subirá cuando tenga señal.',
@@ -364,7 +366,7 @@ uk:{
   wDocs:'Якщо можете, підготуйте сертифікат страхування (COI) і форму W-9. Їх можна пропустити й надіслати пізніше.',
   start:'Почати', continueDraft:'Продовжити з того ж місця', startOver:'Почати спочатку', startOverQ:'Почати спочатку? Ваші відповіді на цьому телефоні буде видалено.',
   qType:'Чим ви займаєтеся?', tContractor:'Підрядник', tContractorSub:'Моя бригада виконує роботи: будівництво, монтаж, ремонт', tSupplier:'Постачальник матеріалів', tSupplierSub:'Я продаю або постачаю матеріали',
-  qTrade:'Яка ваша основна спеціальність?', qSupply:'Що ви постачаєте?', search:'Пошук', other:'Інше / немає в списку', otherTrade:'Ваша спеціальність', otherSupply:'Які матеріали',
+  qTrade:'Які ваші спеціальності?', subTrade:'Виберіть до 3. Почніть з основної.', subSupply:'Виберіть до 3.', eMax:'Можна вибрати до 3.', qSupply:'Що ви постачаєте?', search:'Пошук', other:'Інше / немає в списку', otherTrade:'Ваша спеціальність', otherSupply:'Які матеріали',
   qMaterials:'Розкажіть більше про те, що ви постачаєте', subMaterials:'Товари, бренди — усе, що допоможе. Необов’язково.', phMaterials:'Наприклад: LED-світильники, вбудовані світильники',
   qWho:'Ваша компанія', lCompany:'Назва компанії', hCompany:'Якщо працюєте самі на себе, напишіть своє ім’я.', lContact:'Ваше ім’я',
   qReach:'Як з вами зв’язатися?', lPhone:'Телефон', lEmail:'Ел. пошта', hEmail:'Сюди ми надішлемо підтвердження та ваше особисте посилання.',
@@ -382,7 +384,7 @@ uk:{
   taxClasses:['Фізична особа / одноосібний власник або LLC з одним учасником','Корпорація C','Корпорація S','Партнерство (partnership)','Траст / спадкове майно','LLC, що оподатковується як корпорація C','LLC, що оподатковується як корпорація S','LLC, що оподатковується як партнерство','Інше'],
   qRefsAsk:'Бажаєте додати рекомендації?', subRefsAsk:'Забудовники чи клієнти, для яких ви працювали. Необов’язково.', refsYes:'Так, додати рекомендації', refsNo:'Ні, пропустити',
   qRefs:'Рекомендації', lRef:n=>'Рекомендація '+n, phRef:'Ім’я, компанія, телефон або ел. пошта',
-  qReview:'Перевірте та надішліть', rAbout:'Ви', rWork:'Ваша робота', rDocs:'Документи', rType:'Тип', rTrade:'Спеціальність', rSupply:'Постачає', rDetails:'Деталі',
+  qReview:'Перевірте та надішліть', rAbout:'Ви', rWork:'Ваша робота', rDocs:'Документи', rType:'Тип', rTrade:'Спеціальності', rSupply:'Постачає', rDetails:'Деталі',
   rYears:'Років на ринку', rTaxRes:'Податки', r1099:'Форма 1099', rTaxClass:'W-9, рядок 3', rRefs:'Рекомендації', refsN:n=>'додано: '+n, later:'пізніше', none:'—',
   laterNote:'Їх можна надіслати пізніше за особистим посиланням, яке ми надішлемо вам на пошту:',
   sending:'Надсилаємо…', uploading:'Завантажуємо…', checking:'Завантажуємо й перевіряємо…', uploaded:'Завантажено', waitSignal:'Немає зв’язку. Завантажиться, коли з’явиться зв’язок.',
@@ -413,7 +415,7 @@ pl:{
   wDocs:'Jeśli możesz, przygotuj certyfikat ubezpieczenia (COI) i formularz W-9. Możesz je też pominąć i wysłać później.',
   start:'Rozpocznij', continueDraft:'Kontynuuj wypełnianie', startOver:'Zacznij od nowa', startOverQ:'Zacząć od nowa? Twoje odpowiedzi na tym telefonie zostaną usunięte.',
   qType:'Czym się zajmujesz?', tContractor:'Wykonawca', tContractorSub:'Moja ekipa wykonuje prace: budowa, montaż, naprawy', tSupplier:'Dostawca materiałów', tSupplierSub:'Sprzedaję lub dostarczam materiały',
-  qTrade:'Jaka jest Twoja główna specjalizacja?', qSupply:'Co dostarczasz?', search:'Szukaj', other:'Inne / brak na liście', otherTrade:'Twoja specjalizacja', otherSupply:'Jakie materiały',
+  qTrade:'Jakie są Twoje specjalizacje?', subTrade:'Wybierz do 3. Zacznij od głównej.', subSupply:'Wybierz do 3.', eMax:'Możesz wybrać do 3.', qSupply:'Co dostarczasz?', search:'Szukaj', other:'Inne / brak na liście', otherTrade:'Twoja specjalizacja', otherSupply:'Jakie materiały',
   qMaterials:'Napisz więcej o tym, co dostarczasz', subMaterials:'Produkty, marki – wszystko, co pomoże. Opcjonalnie.', phMaterials:'Na przykład: oprawy LED, oświetlenie wpuszczane',
   qWho:'Twoja firma', lCompany:'Nazwa firmy', hCompany:'Jeśli pracujesz na własny rachunek, wpisz swoje imię i nazwisko.', lContact:'Imię i nazwisko',
   qReach:'Jak możemy się z Tobą skontaktować?', lPhone:'Telefon', lEmail:'E-mail', hEmail:'Na ten adres wyślemy potwierdzenie i Twój osobisty link.',
@@ -431,7 +433,7 @@ pl:{
   taxClasses:['Osoba fizyczna / jednoosobowa działalność lub jednoosobowe LLC','Korporacja C','Korporacja S','Spółka osobowa (partnership)','Trust / masa spadkowa','LLC opodatkowane jak korporacja C','LLC opodatkowane jak korporacja S','LLC opodatkowane jak spółka osobowa','Inne'],
   qRefsAsk:'Czy chcesz dodać referencje?', subRefsAsk:'Wykonawcy generalni lub klienci, dla których pracowałeś. Opcjonalnie.', refsYes:'Tak, dodaj referencje', refsNo:'Nie, pomiń',
   qRefs:'Referencje', lRef:n=>'Referencja '+n, phRef:'Imię, firma, telefon lub e-mail',
-  qReview:'Sprawdź i wyślij', rAbout:'Ty', rWork:'Twoja praca', rDocs:'Dokumenty', rType:'Rodzaj', rTrade:'Specjalizacja', rSupply:'Dostarcza', rDetails:'Szczegóły',
+  qReview:'Sprawdź i wyślij', rAbout:'Ty', rWork:'Twoja praca', rDocs:'Dokumenty', rType:'Rodzaj', rTrade:'Specjalizacje', rSupply:'Dostarcza', rDetails:'Szczegóły',
   rYears:'Lata działalności', rTaxRes:'Podatki', r1099:'Formularz 1099', rTaxClass:'W-9, linia 3', rRefs:'Referencje', refsN:n=>'dodano: '+n, later:'później', none:'—',
   laterNote:'Możesz je wysłać później przez osobisty link, który wyślemy e-mailem:',
   sending:'Wysyłanie…', uploading:'Przesyłanie…', checking:'Przesyłanie i sprawdzanie…', uploaded:'Przesłano', waitSignal:'Brak zasięgu. Prześle się, gdy pojawi się zasięg.',
@@ -541,7 +543,7 @@ const mem = {};      // same files in memory (if IndexedDB isn't available, e.g.
    STATE
    ========================================================= */
 const S = {
-  A:{refs:['','','']}, docs:{}, sid:'', cid:'', step:'type', returnTo:'', hp:'',
+  A:{refs:['','',''], trades:[]}, docs:{}, sid:'', cid:'', step:'type', returnTo:'', hp:'',
   mode:'apply',                       // apply = new application · finish = sending missing documents later
   fdocs:{}, fsid:'', fcid:'', fdoc:'', ftaxClass:'', fstep:'',
   token:ls('bpp_token') || '', status:lj('bpp_status'), lists:null, sending:false
@@ -556,10 +558,11 @@ function saveDraft(){
 }
 function loadDraft(){
   const d = lj('bpp_draft'); if(!d || !d.A) return false;
-  S.A = Object.assign({refs:['','','']}, d.A); S.docs = d.docs || {}; S.sid = d.sid || rid(); S.cid = d.cid || ''; S.step = d.step || 'type';
+  S.A = Object.assign({refs:['','',''], trades:[]}, d.A); S.docs = d.docs || {}; S.sid = d.sid || rid(); S.cid = d.cid || ''; S.step = d.step || 'type';
+  if(d.A.trade && !d.A.trades){ if(d.A.trade === '__other') S.A.otherOn = true; else S.A.trades = [d.A.trade]; delete S.A.trade; }   // drafts from page 1.1
   return true;
 }
-function clearDraft(){ ls('bpp_draft', null); ['coi','license','w9'].forEach(k => { idbDel('app:'+k); delete mem['app:'+k]; }); S.A = {refs:['','','']}; S.docs = {}; S.sid = ''; S.cid = ''; S.step = 'type'; S.returnTo = ''; }
+function clearDraft(){ ls('bpp_draft', null); ['coi','license','w9'].forEach(k => { idbDel('app:'+k); delete mem['app:'+k]; }); S.A = {refs:['','',''], trades:[]}; S.docs = {}; S.sid = ''; S.cid = ''; S.step = 'type'; S.returnTo = ''; }
 
 /* ---------- live trade list in the partner's language ---------- */
 async function loadLists(){
@@ -571,6 +574,9 @@ async function loadLists(){
 }
 function tradeList(type){ const L = S.lists && S.lists.lang === lang && S.lists[type]; return (L && L.length) ? L : FALLBACK[type].map(v => ({v, l:v})); }
 function tradeLabel(v){ const x = tradeList(S.A.type).find(o => o.v === v); return x ? x.l : v; }
+function tradesN(){ return (S.A.trades || []).length + (S.A.otherOn ? 1 : 0); }
+function tradeNames(){ return (S.A.trades || []).map(tradeLabel).concat(S.A.otherOn && (S.A.tradeOther || '').trim() ? [S.A.tradeOther.trim()] : S.A.otherOn ? [t('other')] : []); }
+function syncNext(){ const def = STEPS[S.step]; if(def && def.choice) $('btnNext').classList.toggle('hidden', !def.choice()); }
 
 /* ---------- language switch ---------- */
 function applyText(){
@@ -629,30 +635,54 @@ const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
 const STEPS = {
   type:{ q:'qType', choice:() => S.A.type, render(b){
     choiceList(b, [{v:'contractor', l:t('tContractor'), s:t('tContractorSub'), icon:'🔨'}, {v:'supplier', l:t('tSupplier'), s:t('tSupplierSub'), icon:'📦'}], S.A.type,
-      v => pickAndGo(() => { if(S.A.type !== v){ S.A.type = v; S.A.trade = ''; S.A.tradeOther = ''; S.returnTo = ''; } }), true);
+      v => pickAndGo(() => { if(S.A.type !== v){ S.A.type = v; S.A.trades = []; S.A.otherOn = false; S.A.tradeOther = ''; S.returnTo = ''; } }), true);
   }, check:() => S.A.type ? '' : 'eChoice' },
 
-  trade:{ q:() => S.A.type === 'supplier' ? 'qSupply' : 'qTrade', choice:() => S.A.trade, render(b){
+  trade:{ q:() => S.A.type === 'supplier' ? 'qSupply' : 'qTrade', sub:() => S.A.type === 'supplier' ? 'subSupply' : 'subTrade',
+    choice:() => tradesN() > 0, render(b){
     const list = tradeList(S.A.type);
+    const picked = el('div', {class:'picked'});
     const box = el('div');
     let search = null;
+    b.appendChild(picked);
     if(list.length > 12){ search = el('input', {class:'field search', type:'search', placeholder:'🔍 ' + t('search'), autocomplete:'off', enterkeyhint:'search'}); b.appendChild(search); }
     b.appendChild(box);
+    const toggle = v => {
+      const tr = S.A.trades, i = tr.indexOf(v);
+      if(i >= 0) tr.splice(i, 1);
+      else if(tradesN() >= 3){ toast(t('eMax')); return; }
+      else tr.push(v);
+      saveDraft(); draw(); syncNext();
+    };
+    const opt = (label, sub, on, num, full, fn) => el('button', {class:'opt' + (on ? ' on' : '') + (full && !on ? ' off' : ''), type:'button', onclick:fn},
+      el('span', {class:'tx'}, el('span', {class:'l', text:label}), sub ? el('span', {class:'s', text:sub}) : null),
+      el('span', {class:'ck', text:on ? String(num) : ''}));
     const draw = () => {
       box.innerHTML = '';
+      const names = tradeNames();
+      picked.textContent = names.length ? '✓ ' + names.join(' · ') : '';
       const q = search ? fold(search.value.trim()) : '';
-      const items = list.filter(x => !q || fold(x.l).includes(q) || fold(x.v).includes(q))
-        .map(x => ({v:x.v, l:x.l, s:lang !== 'en' && x.l !== x.v ? x.v : ''}));
-      items.push({v:'__other', l:t('other'), icon:''});
-      choiceList(box, items, S.A.trade, v => {
-        if(v === '__other'){ S.A.trade = '__other'; saveDraft(); renderStep(); const f = $('f_tradeOther'); if(f){ f.focus(); f.scrollIntoView({block:'center'}); } }
-        else pickAndGo(() => { S.A.trade = v; S.A.tradeOther = ''; });
+      const full = tradesN() >= 3;
+      const wrap = el('div', {class:'opts'});
+      list.filter(x => !q || fold(x.l).includes(q) || fold(x.v).includes(q)).forEach(x => {
+        const i = S.A.trades.indexOf(x.v);
+        wrap.appendChild(opt(x.l, lang !== 'en' && x.l !== x.v ? x.v : '', i >= 0, i + 1, full, () => toggle(x.v)));
       });
-      if(S.A.trade === '__other') field(box, {key:'tradeOther', label:t(S.A.type === 'supplier' ? 'otherSupply' : 'otherTrade'), max:120, get:() => S.A.tradeOther, set:v => S.A.tradeOther = v});
+      wrap.appendChild(opt(t('other'), '', !!S.A.otherOn, S.A.trades.length + 1, full, () => {
+        if(!S.A.otherOn && tradesN() >= 3){ toast(t('eMax')); return; }
+        S.A.otherOn = !S.A.otherOn; saveDraft(); draw(); syncNext();
+        const f = $('f_tradeOther'); if(f){ f.focus(); f.scrollIntoView({block:'center'}); }
+      }));
+      box.appendChild(wrap);
+      if(S.A.otherOn) field(box, {key:'tradeOther', label:t(S.A.type === 'supplier' ? 'otherSupply' : 'otherTrade'), max:120, get:() => S.A.tradeOther, set:v => S.A.tradeOther = v});
     };
     if(search) search.addEventListener('input', draw);
     draw();
-  }, check:() => (!S.A.trade || (S.A.trade === '__other' && !(S.A.tradeOther || '').trim())) ? 'eTrade' : '' },
+  }, check(){
+    if(!tradesN()) return 'eTrade';
+    if(S.A.otherOn && !(S.A.tradeOther || '').trim()) return ['tradeOther', 'eTrade'];
+    return '';
+  } },
 
   materials:{ q:'qMaterials', sub:'subMaterials', render(b){
     field(b, {key:'materials', label:t('qSupply'), area:true, max:600, ph:t('phMaterials'), get:() => S.A.materials, set:v => S.A.materials = v, opt:true});
@@ -721,7 +751,7 @@ function renderStep(){
   $('prog').style.width = (S.mode === 'finish' ? 100 * (i + 1) / list.length : 100 * (i + 1) / Math.max(list.length, 14)) + '%';
   const b = $('stepBody'); b.innerHTML = '';
   b.appendChild(el('h2', {class:'q', text:t(typeof def.q === 'function' ? def.q() : def.q)}));
-  if(def.sub) b.appendChild(el('p', {class:'sub', text:t(def.sub)}));
+  if(def.sub) b.appendChild(el('p', {class:'sub', text:t(typeof def.sub === 'function' ? def.sub() : def.sub)}));
   def.render(b);
   // bottom buttons
   const nb = $('btnNext'), sk = $('btnSkip');
@@ -765,7 +795,7 @@ function renderReview(b){
   const a = S.A, isC = a.type !== 'supplier';
   const row = (k, v, step, later) => el('button', {class:'rvr', type:'button', onclick:() => { S.returnTo = 'review'; S.step = step; renderStep(); }},
     el('span', {class:'tx'}, el('span', {class:'k', text:k}), el('span', {class:'v' + (later ? ' later' : ''), text:v || t('none')})), el('span', {class:'ed', text:t('change')}));
-  const trade = a.trade === '__other' ? a.tradeOther : tradeLabel(a.trade);
+  const trade = tradeNames().join(', ');
   b.appendChild(el('div', {class:'rvh', text:t('rWork')}));
   b.appendChild(row(t('rType'), isC ? t('tContractor') : t('tSupplier'), 'type'));
   b.appendChild(row(isC ? t('rTrade') : t('rSupply'), trade, 'trade'));
@@ -1188,7 +1218,7 @@ function payload(){
   return {
     sid:S.sid, cid:S.cid, lang, hp:S.hp || '',
     answers:{
-      type:a.type, trade:a.trade === '__other' ? '' : a.trade, tradeOther:a.trade === '__other' ? (a.tradeOther || '') : '',
+      type:a.type, trades:(a.trades || []).slice(0, 3), trade:(a.trades || [])[0] || '', tradeOther:a.otherOn ? (a.tradeOther || '') : '',
       materials:a.type === 'supplier' ? (a.materials || '') : '', company:a.company, contact:a.contact, phone:a.phone, email:String(a.email || '').trim(),
       address:a.address, website:a.website || '', years:a.years || '', taxRes:a.taxRes || '', ein:list.includes('ein') ? (a.ein || '') : '',
       need1099:a.need1099 || '', taxClass:S.docs.w9 ? (a.taxClass || '') : '', refs:a.refsAsk === 'yes' ? a.refs : []
@@ -1334,7 +1364,7 @@ function showWelcome(){
   show('welcome');
 }
 $('btnStart').onclick = () => {
-  if(!loadDraft()){ S.A = {refs:['','','']}; S.docs = {}; S.sid = rid(); S.cid = ''; S.step = 'type'; }
+  if(!loadDraft()){ S.A = {refs:['','',''], trades:[]}; S.docs = {}; S.sid = rid(); S.cid = ''; S.step = 'type'; }
   S.mode = 'apply'; renderStep();
   for(const k in S.docs) if(S.docs[k] && S.docs[k].status !== 'ok') upload(k);
 };
