@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fefbf3">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob: mediastream:; frame-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com blob: data:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Send your company details and documents to BreezePoint LLC from your phone.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -114,7 +115,9 @@ textarea.field{min-height:96px;resize:vertical;line-height:1.4}
 .shutter::after{content:'';width:60px;height:60px;border-radius:50%;background:#fff;transition:transform .1s}
 .shutter:active::after{transform:scale(.88)}
 .lthumb{width:64px;height:64px;border-radius:12px;background:rgba(255,255,255,.18);position:relative;overflow:visible;display:grid;place-items:center;color:#fff;font-weight:700}
-.lthumb img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.lthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px}
+.lthumb.pop{animation:pop .28s ease}
+@keyframes pop{40%{transform:scale(1.18)}}
 .lthumb .c{position:absolute;right:-8px;top:-8px;background:#a3c63c;color:#1d2608;border-radius:999px;min-width:26px;height:26px;font-size:14px;display:grid;place-items:center;padding:0 6px}
 .ldone{min-width:72px;height:50px;border-radius:14px;background:#fff;color:var(--accent);font-weight:700;padding:0 16px;font-size:17px}
 .ldone[hidden],.lthumb[hidden]{visibility:hidden;display:grid}
@@ -159,6 +162,8 @@ h3.dh{font-size:19px;margin:26px 0 4px;padding-top:18px;border-top:1px solid var
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .thumb{position:relative;background:var(--card);border-radius:12px;border:1px solid var(--line);aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden}
 .thumb img{position:absolute;left:6px;top:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}
+.thumb img.old{opacity:.35}
+.thumb .spin{position:absolute}
 .thumb .n{position:absolute;left:8px;top:8px;background:rgba(43,41,41,.78);color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px}
 .ptop h3{flex:1;text-align:center;margin:0;font-size:17px}
 /* overlays */
@@ -222,7 +227,7 @@ input[type=file]{display:none}
 <!-- LIVE SCANNER -->
 <section id="live" class="screen">
   <video id="vid" playsinline muted autoplay></video>
-  <svg id="liveOverlay"></svg>
+  <svg id="liveOverlay"><polygon id="livePoly" style="display:none"/></svg>
   <div id="flash"></div>
   <div class="lt">
     <button class="iconbtn" id="liveClose" aria-label="close">✕</button>
@@ -267,6 +272,7 @@ input[type=file]{display:none}
 <div id="sheetWrap"><div id="sheet"></div></div>
 <div id="toast" role="status"></div>
 
+<script src="scan.js?v=1"></script>
 <script>
 'use strict';
 /* =========================================================
@@ -274,9 +280,9 @@ input[type=file]{display:none}
    ========================================================= */
 // Same web app link as the BP Money app (BP Sheet script → Deploy → Manage deployments)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwDtKAcMgS8cnfoxIh0Lg1ernixxZJvID6vpswU-tpVlPIht-3noQYb4qjIwOu0xZrDsA/exec';
-const VERSION = '1.4';
+const VERSION = '1.5';
 const MAX_MB = 10;                 // per document (the script refuses bigger)
-const MAX_SRC = 2800, MAX_OUT = 2200, FILTER = {bw:[170,212], color:[115,236], ink:1};
+const PHOTO_MAX = 2200;            // longest side of a plain photo page (px), when the scanner can't start
 const LANGS = ['en','es','uk','pl'];
 const LANG_NAME = {en:'English', es:'Español', uk:'Українська', pl:'Polski'};
 const LANG_SHORT = {en:'EN', es:'ES', uk:'УКР', pl:'PL'};
@@ -323,7 +329,7 @@ en:{
   qW9:'W-9 form', subW9:'The IRS form with your tax ID. We need it to pay you.', getW9:'Get a blank W-9 (irs.gov)',
   takePhoto:'Scan with camera', chooseFile:'Choose a file (PDF or photo)',
   camPoint:'Point the camera at the document', camHold:'Hold still…', camBlank:'This page looks blank', camNext:'Got it. Next page, or tap Done', camTap:'Tap the button to take the page',
-  auto:'Auto', done:'Done', camFallback:'The live camera isn’t available here. Tap Scan again to use the regular camera.',
+  auto:'Auto', done:'Done', camStart:'Starting the camera…', camSame:'Same page. Show the next one, or tap Done', snapFailed:'That picture didn’t work. Try again.', pageFailed:'Couldn’t finish a page. Try again, or retake that page.', camFallback:'The live camera isn’t available here. Tap Scan again to use the regular camera.',
   qW9only:'Your W-9 form', subW9opt:'Optional now. You can also send it later, for example when you’re hired.', lEinAlt:'No W-9 handy? Type your EIN instead', lEinMissing:'We couldn’t read the tax ID on this W-9. Please type your EIN', hEin9:'9 digits, like 12-3456789.', tinOk:'Tax ID read from the W-9', einFromW9:'From your W-9', tcAuto:'Filled in from your W-9. Check it and tap Next, or pick another.', tcNone:'We couldn’t tell from the W-9. Please pick one.', blankRemoved:n=>n===1?'Removed a blank page':'Removed '+n+' blank pages', blankOnly:'This page looks blank. Retake it?',
   skipLater:'Skip, I’ll send it later', skip:'Skip',
   qTaxClass:'Which box is checked on line 3 of your W-9?',
@@ -376,7 +382,7 @@ es:{
   qW9:'Formulario W-9', subW9:'El formulario del IRS con su número fiscal. Lo necesitamos para pagarle.', getW9:'Descargar un W-9 en blanco (irs.gov)',
   takePhoto:'Escanear con la cámara', chooseFile:'Elegir un archivo (PDF o foto)',
   camPoint:'Apunte la cámara al documento', camHold:'No se mueva…', camBlank:'Esta página parece en blanco', camNext:'Listo. Siguiente página o toque Listo', camTap:'Toque el botón para tomar la página',
-  auto:'Auto', done:'Listo', camFallback:'La cámara en vivo no está disponible aquí. Toque Escanear otra vez para usar la cámara normal.',
+  auto:'Auto', done:'Listo', camStart:'Abriendo la cámara…', camSame:'Es la misma página. Muestre la siguiente o toque Listo', snapFailed:'Esa foto no salió. Inténtelo de nuevo.', pageFailed:'No se pudo terminar una página. Inténtelo de nuevo o repita esa foto.', camFallback:'La cámara en vivo no está disponible aquí. Toque Escanear otra vez para usar la cámara normal.',
   qW9only:'Su formulario W-9', subW9opt:'Opcional ahora. También puede enviarlo después, por ejemplo cuando lo contratemos.', lEinAlt:'¿No tiene el W-9 a mano? Escriba su EIN', lEinMissing:'No pudimos leer el número fiscal en este W-9. Escriba su EIN', hEin9:'9 dígitos, como 12-3456789.', tinOk:'Número fiscal leído del W-9', einFromW9:'Del W-9', tcAuto:'Completado desde su W-9. Revíselo y toque Siguiente, o elija otro.', tcNone:'No pudimos saberlo por el W-9. Elija una opción.', blankRemoved:n=>n===1?'Se quitó una página en blanco':'Se quitaron '+n+' páginas en blanco', blankOnly:'Esta página parece en blanco. ¿Repetirla?',
   skipLater:'Saltar, lo envío después', skip:'Saltar',
   qTaxClass:'¿Qué casilla está marcada en la línea 3 de su W-9?',
@@ -429,7 +435,7 @@ uk:{
   qW9:'Форма W-9', subW9:'Форма IRS з вашим податковим номером. Вона потрібна, щоб ми могли вам платити.', getW9:'Завантажити порожню форму W-9 (irs.gov)',
   takePhoto:'Сканувати камерою', chooseFile:'Вибрати файл (PDF або фото)',
   camPoint:'Наведіть камеру на документ', camHold:'Не рухайте…', camBlank:'Сторінка схожа на порожню', camNext:'Готово. Наступна сторінка або натисніть «Готово»', camTap:'Натисніть кнопку, щоб зняти сторінку',
-  auto:'Авто', done:'Готово', camFallback:'Живий режим камери тут недоступний. Натисніть «Сканувати» ще раз, щоб відкрити звичайну камеру.',
+  auto:'Авто', done:'Готово', camStart:'Вмикаємо камеру…', camSame:'Це та сама сторінка. Покажіть наступну або натисніть «Готово»', snapFailed:'Фото не вдалося. Спробуйте ще раз.', pageFailed:'Не вдалося обробити сторінку. Спробуйте ще раз або перезніміть її.', camFallback:'Живий режим камери тут недоступний. Натисніть «Сканувати» ще раз, щоб відкрити звичайну камеру.',
   qW9only:'Ваша форма W-9', subW9opt:'Зараз необов’язково. Її можна надіслати й пізніше, наприклад, коли вас наймуть.', lEinAlt:'Немає W-9 під рукою? Впишіть свій EIN', lEinMissing:'Не вдалося прочитати податковий номер у цій W-9. Впишіть свій EIN', hEin9:'9 цифр, наприклад 12-3456789.', tinOk:'Податковий номер прочитано з W-9', einFromW9:'З форми W-9', tcAuto:'Заповнено з вашої W-9. Перевірте й натисніть «Далі» або виберіть інше.', tcNone:'З W-9 це визначити не вдалося. Виберіть, будь ласка.', blankRemoved:n=>n===1?'Порожню сторінку прибрано':'Прибрано порожніх сторінок: '+n, blankOnly:'Ця сторінка схожа на порожню. Перезняти?',
   skipLater:'Пропустити, надішлю пізніше', skip:'Пропустити',
   qTaxClass:'Яке поле позначено в рядку 3 вашої форми W-9?',
@@ -482,7 +488,7 @@ pl:{
   qW9:'Formularz W-9', subW9:'Formularz IRS z Twoim numerem podatkowym. Potrzebujemy go, żeby Ci płacić.', getW9:'Pobierz pusty formularz W-9 (irs.gov)',
   takePhoto:'Zeskanuj aparatem', chooseFile:'Wybierz plik (PDF lub zdjęcie)',
   camPoint:'Skieruj aparat na dokument', camHold:'Nie ruszaj…', camBlank:'Strona wygląda na pustą', camNext:'Mam. Następna strona albo naciśnij „Gotowe”', camTap:'Naciśnij przycisk, aby zrobić zdjęcie strony',
-  auto:'Auto', done:'Gotowe', camFallback:'Podgląd na żywo jest tu niedostępny. Naciśnij „Zeskanuj” ponownie, aby użyć zwykłego aparatu.',
+  auto:'Auto', done:'Gotowe', camStart:'Uruchamiam aparat…', camSame:'To ta sama strona. Pokaż następną albo naciśnij „Gotowe”', snapFailed:'To zdjęcie się nie udało. Spróbuj ponownie.', pageFailed:'Nie udało się przygotować strony. Spróbuj ponownie albo zrób to zdjęcie jeszcze raz.', camFallback:'Podgląd na żywo jest tu niedostępny. Naciśnij „Zeskanuj” ponownie, aby użyć zwykłego aparatu.',
   qW9only:'Twój formularz W-9', subW9opt:'Teraz opcjonalnie. Możesz go też wysłać później, np. po zatrudnieniu.', lEinAlt:'Nie masz W-9 pod ręką? Wpisz swój EIN', lEinMissing:'Nie udało się odczytać numeru podatkowego z tego W-9. Wpisz swój EIN', hEin9:'9 cyfr, np. 12-3456789.', tinOk:'Numer podatkowy odczytany z W-9', einFromW9:'Z formularza W-9', tcAuto:'Uzupełnione z Twojego W-9. Sprawdź i naciśnij „Dalej” albo wybierz inne.', tcNone:'Nie udało się tego odczytać z W-9. Wybierz jedną opcję.', blankRemoved:n=>n===1?'Usunięto pustą stronę':'Usunięto puste strony: '+n, blankOnly:'Ta strona wygląda na pustą. Powtórzyć?',
   skipLater:'Pomiń, wyślę później', skip:'Pomiń',
   qTaxClass:'Które pole jest zaznaczone w linii 3 Twojego W-9?',
@@ -543,9 +549,9 @@ const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ
 const first = n => String(n || '').trim().split(/\s+/)[0] || '';
 function fmtDate(iso){ const m = String(iso||'').match(/^(\d{4})-(\d\d)-(\d\d)/); if(!m) return iso||''; return new Date(+m[1], +m[2]-1, +m[3]).toLocaleDateString(LOCALE[lang], {year:'numeric', month:'short', day:'numeric'}); }
 function fmtSize(b){ return b >= 1048576 ? (b/1048576).toFixed(1)+' MB' : Math.max(1, Math.round(b/1024))+' KB'; }
-let cur = 'welcome';
+let cur = 'welcome', _cam = null, _pager = null;
 function show(id){
-  if(id !== 'live' && typeof live !== 'undefined' && live.stream) stopStream();
+  if(id !== 'live' && _cam) _cam.close();
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); cur = id;
 }
 function busy(on, text){ $('busy').classList.toggle('on', !!on); if(text) $('busyText').textContent = text; }
@@ -561,14 +567,6 @@ function sheet(title, note, actions, noCancel){
 }
 function closeSheet(){ $('sheetWrap').classList.remove('on'); }
 $('sheetWrap').addEventListener('click', e => { if(e.target.id === 'sheetWrap') closeSheet(); });
-function canvasToBlob(c, q){ return new Promise(r => c.toBlob(r, 'image/jpeg', q)); }
-function loadImg(src){ return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
-async function blobToCanvas(blob, max){
-  const url = URL.createObjectURL(blob);
-  try{ const img = await loadImg(url); const w = img.naturalWidth, h = img.naturalHeight, s = max ? Math.min(1, max/Math.max(w,h)) : 1;
-    const c = document.createElement('canvas'); c.width = Math.round(w*s); c.height = Math.round(h*s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c; }
-  finally{ URL.revokeObjectURL(url); }
-}
 function blobToB64(blob){ return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); }); }
 
 /* ---------- talking to the BP sheet ---------- */
@@ -590,9 +588,22 @@ function errText(e){
 
 /* ---------- files kept on the phone until sent (IndexedDB) ---------- */
 let _db = null;
-function idb(){ if(_db) return Promise.resolve(_db); return new Promise((res, rej) => { const r = indexedDB.open('bpp', 1);
-  r.onupgradeneeded = () => r.result.createObjectStore('files'); r.onsuccess = () => { _db = r.result; res(_db); }; r.onerror = () => rej(r.error); }); }
-function idbDo(mode, fn){ return idb().then(d => new Promise((res, rej) => { const x = d.transaction('files', mode); const q = fn(x.objectStore('files')); x.oncomplete = () => res(q && q.result); x.onerror = () => rej(x.error); })); }
+function idb(){
+  if(_db) return Promise.resolve(_db);
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('bpp', 1); r.onupgradeneeded = () => r.result.createObjectStore('files');
+    r.onsuccess = () => { const d = _db = r.result; d.onclose = () => { if(_db === d) _db = null; }; d.onversionchange = () => { d.close(); if(_db === d) _db = null; }; res(d); };
+    r.onerror = () => rej(r.error);
+  });
+}
+async function idbDo(mode, fn){      // iPhones drop the storage connection while the page is in the background: connect again and retry
+  for(let n = 0;; n++){
+    try{
+      const d = await idb();
+      return await new Promise((res, rej) => { const x = d.transaction('files', mode); const q = fn(x.objectStore('files')); x.oncomplete = () => res(q && q.result); x.onerror = x.onabort = () => rej(x.error || new Error('storage')); });
+    }catch(e){ if(n >= 2 || (e && e.name === 'QuotaExceededError')) throw e; try{ if(_db) _db.close(); }catch(x){} _db = null; await sleep(120*(n+1)); }
+  }
+}
 const idbPut = (k, v) => idbDo('readwrite', s => s.put(v, k)).catch(() => {});
 const idbGet = k => idbDo('readonly', s => s.get(k)).catch(() => null);
 const idbDel = k => idbDo('readwrite', s => s.delete(k)).catch(() => {});
@@ -857,7 +868,7 @@ function renderStep(){
   nb.classList.toggle('hidden', !showNext);
   sk.classList.toggle('hidden', !skip); sk.textContent = skip;
   show('step'); b.scrollTop = 0;
-  if(def.doc || (S.step === 'ein' && S.A.type !== 'supplier')) loadCv();      // get the scanner ready in the background
+  if(def.doc || (S.step === 'ein' && S.A.type !== 'supplier')) warmScanner();      // get the scanner ready in the background
 }
 
 function go(dir){
@@ -1018,131 +1029,30 @@ window.addEventListener('online', () => { const ds = docs(); for(const k in ds) 
 /* ---------- capture: camera or file ---------- */
 let capDoc = null;
 function startCapture(doc, how){
-  capDoc = doc; scan = newScan();
+  capDoc = doc; wipeScan();
   if(how === 'camera') openCamera(null);
   else { $('pick').value = ''; $('pick').click(); }
 }
-function openNativeCamera(replace){ replaceIdx = replace === undefined ? null : replace; loadCv(); $('cam').value = ''; $('cam').click(); }
+function warmScanner(){ if(window.Scan) Scan.start(); }
+function scanOk(){ if(window.Scan) return true; toast(t('noNet')); return false; }
+function openNativeCamera(replace){ replaceIdx = replace === undefined || replace === null ? null : replace; warmScanner(); $('cam').value = ''; $('cam').click(); }
 $('cam').addEventListener('change', e => onPhoto(e.target.files[0]));
 $('pick').addEventListener('change', async e => {
   const f = e.target.files[0]; if(!f) return;
   if(f.type === 'application/pdf' || /\.pdf$/i.test(f.name)){
     if(f.size > MAX_MB * 1048576){ toast(t('tooBig'), 5000); return; }
     await setDoc(capDoc, f.type ? f : new Blob([f], {type:'application/pdf'}), {name:f.name});
-  } else if(/^image\//.test(f.type) || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name)){ loadCv(); onPhoto(f); }
+  } else if(/^image\//.test(f.type) || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name)){ warmScanner(); onPhoto(f); }
   else toast(t('badType'));
 });
 
 /* =========================================================
-   SCANNER (same engine as the BP Money app; loaded only when needed)
+   SCANNER: scan.js does the work (page finding, clean-up, live camera, PDF), only on this phone; it loads when needed.
+   The same scan.js is in BP Money, Expenses and Закупки: fix it once, copy it everywhere.
    ========================================================= */
-let cvState = 'idle';
-function loadCv(){
-  if(cvState !== 'idle') return; cvState = 'loading';
-  const s = document.createElement('script'); s.src = 'lib/opencv.js'; s.async = true;
-  s.onload = () => { const w = window.cv; if(w && typeof w.then === 'function' && !w.Mat) w.then(m => { window.cv = m; }); };
-  s.onerror = () => { cvState = 'failed'; };
-  document.head.appendChild(s);
-}
-async function cvReady(ms){
-  loadCv(); const start = Date.now();
-  while(Date.now() - start < (ms || 45000)){
-    if(window.cv && window.cv.Mat && window.cv.getPerspectiveTransform){ cvState = 'ready'; return true; }
-    if(cvState === 'failed') return false;
-    await sleep(100);
-  }
-  return false;
-}
-let jspdfP = null;
-function needJsPdf(){
-  if(window.jspdf) return Promise.resolve(true);
-  if(!jspdfP) jspdfP = new Promise(res => { const s = document.createElement('script'); s.src = 'lib/jspdf.umd.min.js'; s.onload = () => res(true); s.onerror = () => { jspdfP = null; res(false); }; document.head.appendChild(s); });
-  return jspdfP;
-}
-function orderQuad(p){
-  const s = p.map(q => q[0] + q[1]), d = p.map(q => q[1] - q[0]);
-  return [p[s.indexOf(Math.min(...s))], p[d.indexOf(Math.min(...d))], p[s.indexOf(Math.max(...s))], p[d.indexOf(Math.max(...d))]];
-}
-function defaultQuad(w, h, inset = 0.04){ const x = w * inset, y = h * inset; return [[x,y],[w-x,y],[w-x,h-y],[x,h-y]]; }
-function frameLike(q, W, H){ const m = 0.03; let n = 0; for(const p of q){ const nx = p[0] < W*m || p[0] > W*(1-m), ny = p[1] < H*m || p[1] > H*(1-m); if(nx && ny) n++; } return n >= 3; }
-function findQuad(canvas, fast){
-  const cv = window.cv, W = canvas.width, H = canvas.height, s = Math.min(1, 640 / Math.max(W, H));
-  const sc = document.createElement('canvas'); sc.width = Math.round(W*s); sc.height = Math.round(H*s);
-  sc.getContext('2d').drawImage(canvas, 0, 0, sc.width, sc.height);
-  const area = sc.width * sc.height, mats = []; const M = m => (mats.push(m), m);
-  const src = M(cv.imread(sc)), gray = M(new cv.Mat());
-  cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY); cv.GaussianBlur(gray, gray, new cv.Size(5,5), 0);
-  function find(bin, mode){
-    const cs = new cv.MatVector(), hi = new cv.Mat(); cv.findContours(bin, cs, hi, mode, cv.CHAIN_APPROX_SIMPLE);
-    let best = null, bestA = 0;
-    for(let i = 0; i < cs.size(); i++){
-      const c = cs.get(i), a = cv.contourArea(c);
-      if(a > area*0.03 && a < area*0.985 && a > bestA){
-        const per = cv.arcLength(c, true);
-        for(const e of [0.02,0.03,0.045,0.06,0.08]){
-          const ap = new cv.Mat(); cv.approxPolyDP(c, ap, e*per, true);
-          if(ap.rows === 4 && cv.isContourConvex(ap)){ const pts = []; for(let k = 0; k < 4; k++) pts.push([ap.data32S[k*2], ap.data32S[k*2+1]]); ap.delete();
-            if(!frameLike(pts, sc.width, sc.height)){ best = pts; bestA = a; } break; }
-          ap.delete();
-        }
-      }
-      c.delete();
-    }
-    cs.delete(); hi.delete(); return best;
-  }
-  let q = null;
-  try{
-    const k3 = M(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(3,3)));
-    for(const [a, b] of (fast ? [[30,100]] : [[40,120],[20,70],[75,200]])){ const ed = M(new cv.Mat()); cv.Canny(gray, ed, a, b); cv.dilate(ed, ed, k3); q = find(ed, cv.RETR_LIST); if(q) break; }
-    if(!q){ const th = M(new cv.Mat()); cv.threshold(gray, th, 0, 255, cv.THRESH_BINARY + cv.THRESH_OTSU);
-      const k9 = M(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(9,9))); cv.morphologyEx(th, th, cv.MORPH_CLOSE, k9); q = find(th, cv.RETR_EXTERNAL); }
-  }catch(e){ q = null; }
-  mats.forEach(m => { try{ m.delete(); }catch(e){} });
-  if(!q) return null;
-  const o = orderQuad(q.map(p => [p[0]/s, p[1]/s])), cx = o.reduce((a,p) => a + p[0], 0) / 4, cy = o.reduce((a,p) => a + p[1], 0) / 4;
-  const hd = Math.min(...o.map(p => Math.hypot(p[0]-cx, p[1]-cy))) * s, f = Math.max(0.012, 3/hd);
-  return o.map(p => [p[0] + (cx-p[0])*f, p[1] + (cy-p[1])*f]);
-}
-function estimateBg(cv, m){
-  const small = new cv.Mat(), k = cv.getStructuringElement(cv.MORPH_ELLIPSE, new cv.Size(7,7)), bg = new cv.Mat();
-  cv.resize(m, small, new cv.Size(Math.max(8, Math.round(m.cols/4)), Math.max(8, Math.round(m.rows/4))), 0, 0, cv.INTER_AREA);
-  cv.dilate(small, small, k); cv.medianBlur(small, small, 15);
-  cv.resize(small, bg, new cv.Size(m.cols, m.rows), 0, 0, cv.INTER_LINEAR);
-  small.delete(); k.delete(); return bg;
-}
-function levels(m, lo, hi){ const a = 255/(hi-lo); m.convertTo(m, -1, a, -lo*a); }
-function sharpen(cv, m, amt, sigma){ const b = new cv.Mat(); cv.GaussianBlur(m, b, new cv.Size(0,0), sigma || 1.4); cv.addWeighted(m, 1+amt, b, -amt, 0, m); b.delete(); }
-function renderPage(srcCanvas, quad, rot, filter){
-  const cv = window.cv, [tl,tr,br,bl] = quad;
-  let W = (dist(br,bl) + dist(tr,tl)) / 2, H = (dist(tr,br) + dist(tl,bl)) / 2;
-  const r = Math.max(W,H) / Math.min(W,H); let best = null, bd = 0.1;
-  for(const c of [11/8.5, 297/210, 85.6/53.98, 14/8.5]){ const d = Math.abs(r-c)/c; if(d < bd){ bd = d; best = c; } }
-  if(best){ if(H >= W) H = W*best; else W = H*best; }
-  let s = MAX_OUT / Math.max(W,H); if(Math.min(W,H)*s < 1000) s = Math.min(1000/Math.min(W,H), 4400/Math.max(W,H));
-  W = Math.max(16, Math.round(W*s)); H = Math.max(16, Math.round(H*s));
-  const src = cv.imread(srcCanvas), dst = new cv.Mat();
-  const from = cv.matFromArray(4, 1, cv.CV_32FC2, [tl[0],tl[1],tr[0],tr[1],br[0],br[1],bl[0],bl[1]]);
-  const to = cv.matFromArray(4, 1, cv.CV_32FC2, [0,0,W-1,0,W-1,H-1,0,H-1]);
-  const Mx = cv.getPerspectiveTransform(from, to);
-  cv.warpPerspective(src, dst, Mx, new cv.Size(W,H), cv.INTER_CUBIC, cv.BORDER_REPLICATE, new cv.Scalar());
-  src.delete(); from.delete(); to.delete(); Mx.delete();
-  let out = new cv.Mat();
-  if(filter === 'bw'){
-    cv.cvtColor(dst, out, cv.COLOR_RGBA2GRAY); const bg = estimateBg(cv, out); cv.divide(out, bg, out, 255); bg.delete();
-    cv.GaussianBlur(out, out, new cv.Size(3,3), 0); sharpen(cv, out, 1.6, 1.3);
-    const k = cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(FILTER.ink + 1, FILTER.ink + 1)); cv.erode(out, out, k); k.delete();
-    levels(out, FILTER.bw[0], FILTER.bw[1]);
-  } else {
-    cv.cvtColor(dst, out, cv.COLOR_RGBA2RGB); const bg = estimateBg(cv, out); cv.divide(out, bg, out, 255); bg.delete();
-    sharpen(cv, out, 0.7, 1.4); levels(out, FILTER.color[0], FILTER.color[1]);
-  }
-  dst.delete();
-  if(rot){ const rr = new cv.Mat(); cv.rotate(out, rr, [cv.ROTATE_90_CLOCKWISE, cv.ROTATE_180, cv.ROTATE_90_COUNTERCLOCKWISE][rot-1]); out.delete(); out = rr; }
-  const c = document.createElement('canvas'); cv.imshow(c, out); out.delete(); return c;
-}
 // Without the scanner engine (no signal on first use): the photo as is, shrunk, rotated, optional gray
 function renderSimple(srcCanvas, rot, filter){
-  const s = Math.min(1, MAX_OUT / Math.max(srcCanvas.width, srcCanvas.height));
+  const s = Math.min(1, PHOTO_MAX / Math.max(srcCanvas.width, srcCanvas.height));
   const w = Math.round(srcCanvas.width*s), h = Math.round(srcCanvas.height*s), sw = rot % 2 ? h : w, sh = rot % 2 ? w : h;
   const c = document.createElement('canvas'); c.width = sw; c.height = sh; const g = c.getContext('2d');
   g.translate(sw/2, sh/2); g.rotate(rot * Math.PI/2); g.drawImage(srcCanvas, -w/2, -h/2, w, h);
@@ -1152,256 +1062,77 @@ function renderSimple(srcCanvas, rot, filter){
   return c;
 }
 
-// Share of dark pixels on the finished page (edges ignored). A blank page is ~0 %,
-// a page with one signature line ~0.5 %, a receipt ~4 %. Below 0.1 % counts as blank.
-const BLANK_INK = 0.1;
-function inkPct(c){
-  const s = 600 / Math.max(c.width, c.height), w = Math.max(1, Math.round(c.width*s)), h = Math.max(1, Math.round(c.height*s));
-  const t2 = document.createElement('canvas'); t2.width = w; t2.height = h;
-  const g = t2.getContext('2d', {willReadFrequently:true}); g.drawImage(c, 0, 0, w, h);
-  const d = g.getImageData(0, 0, w, h).data, mx = Math.round(w*0.06), my = Math.round(h*0.06);
-  let dark = 0, n = 0;
-  for(let y = my; y < h - my; y++) for(let x = mx; x < w - mx; x++){ const i = (y*w + x)*4; n++; if(d[i]*0.3 + d[i+1]*0.59 + d[i+2]*0.11 < 140) dark++; }
-  return n ? 100*dark/n : 100;
-}
-let scan = newScan(), uid = 1;
+let scan = newScan();
 function newScan(){ return {pages:[], filter:'bw', gen:0, pdf:null, simple:false}; }
-async function processPage(p, gen){
-  const canvas = await blobToCanvas(p.src); if(gen !== scan.gen) return;
-  const out = scan.simple ? renderSimple(canvas, p.rot, scan.filter) : renderPage(canvas, p.quad, p.rot, scan.filter);
-  const blob = await canvasToBlob(out, 0.8); if(gen !== scan.gen) return;
-  if(p.thumb) URL.revokeObjectURL(p.thumb);
-  p.blank = !scan.simple && inkPct(out) < BLANK_INK;
-  p.out = blob; p.w = out.width; p.h = out.height; p.thumb = URL.createObjectURL(blob);
+function wipeScan(){ if(window.Scan) Scan.clear(scan); scan = newScan(); }
+function pager(){
+  return _pager || (_pager = Scan.pager({doc:() => scan, camOpen:() => cur === 'live', patience:25000,
+    pdf:{title:'BreezePoint document', app:'BreezePoint Partners', receipt:0, card:243},
+    show:() => { if(cur === 'pages') renderPages(); else if(cur === 'live') renderLive(); },
+    blank:(n, all) => toast(all ? t('blankOnly') : t('blankRemoved', n), all ? 5000 : 3500),      // empty sheets are taken out
+    simple:async (p, filter) => { const c = await Scan.toCanvas(p.src), k = renderSimple(c, p.rot, filter); Scan.drop(c); const j = await Scan.safeJpeg(k, 0.8), r = j && {blob:j.blob, w:Math.round(k.width*j.scale), h:Math.round(k.height*j.scale)}; Scan.drop(k); if(!r) throw new Error('memory'); return r; },
+    wentSimple:() => toast(t('scannerSimple'), 4500),
+    fail:() => { if(cur !== 'live') toast(t('pageFailed'), 5000); }}));
 }
-let working = null;
-function changed(){ scan.pdf = null; scan.gen++; if(cur === 'pages') renderPages(); else if(cur === 'live') renderLive(); if(!working) working = runQueue(); }
-async function runQueue(){
-  try{
-    while(true){
-      const gen = scan.gen;
-      if(!scan.simple && !await cvReady()) { scan.simple = true; }
-      const p = scan.pages.find(x => !x.out);
-      if(p){ await sleep(16); await processPage(p, gen); if(gen === scan.gen && cur === 'pages') renderPages(); continue; }
-      if(dropBlanks()) continue;
-      if(!scan.pdf && scan.pages.length){ await buildPdf(gen); continue; }
-      break;
-    }
-  }catch(e){ console.error(e); }
-  working = null;
-}
-// Blank pages are taken out once every page is ready (only if a real page is left)
-function dropBlanks(){
-  const blanks = scan.pages.filter(p => p.blank);
-  if(!blanks.length) return false;
-  if(blanks.length === scan.pages.length){
-    if(!scan.warned){ scan.warned = true; toast(t('blankOnly'), 5000); }
-    return false;
-  }
-  blanks.forEach(p => { if(p.thumb) URL.revokeObjectURL(p.thumb); });
-  scan.pages = scan.pages.filter(p => !p.blank);
-  toast(t('blankRemoved', blanks.length), 3500);
-  changed();
-  return true;
-}
-async function makePdf(pages){
-  if(!await needJsPdf()) return null;
-  const {jsPDF} = window.jspdf; let pdf = null;
-  for(const p of pages){
-    const r = Math.max(p.w,p.h) / Math.min(p.w,p.h);
-    const short = Math.abs(r - 85.6/53.98) < 0.02 ? 243 : 612;        // ID-card size or Letter
-    const pw = p.w <= p.h ? short : Math.round(short*p.w/p.h), ph = p.w <= p.h ? Math.round(short*p.h/p.w) : short, o = pw > ph ? 'l' : 'p';
-    if(!pdf) pdf = new jsPDF({orientation:o, unit:'pt', format:[pw,ph], compress:true}); else pdf.addPage([pw,ph], o);
-    pdf.addImage(new Uint8Array(await p.blob.arrayBuffer()), 'JPEG', 0, 0, pw, ph, undefined, 'NONE');
-  }
-  if(!pdf) return null;
-  pdf.setProperties({title:'BreezePoint document', creator:'BreezePoint Partners'});
-  return pdf.output('blob');
-}
-async function buildPdf(gen){
-  if(!scan.pages.length || scan.pages.some(p => !p.out)) return;
-  const blob = await makePdf(scan.pages.map(p => ({blob:p.out, w:p.w, h:p.h})));
-  if(gen === scan.gen) scan.pdf = blob || 'none';
-}
+function changed(){ pager().changed(); }
 
 async function onPhoto(file){
-  if(!file) return;
-  busy(true, t('finding'));
-  let canvas;
-  try{ canvas = await blobToCanvas(file, MAX_SRC); }catch(e){ busy(false); toast(t('noPhoto')); return; }
-  const blob = await canvasToBlob(canvas, 0.92);
-  if(!scan.simple){ busy(true, t('loadingScanner')); if(!await cvReady(25000)){ scan.simple = true; toast(t('scannerSimple'), 4500); } }
-  busy(false);
-  if(scan.simple){ addPage(blob, defaultQuad(canvas.width, canvas.height, 0)); return; }
-  busy(true, t('finding')); await sleep(30);
-  let quad; try{ quad = findQuad(canvas) || defaultQuad(canvas.width, canvas.height); }catch(e){ quad = defaultQuad(canvas.width, canvas.height); }
-  busy(false);
-  cropCtx = {canvas, blob, quad, replace:replaceIdx, editIndex:null}; replaceIdx = null;
+  if(!file || !scanOk()) return;
+  busy(true, t('finding')); const ph = await Scan.openPhoto(file); busy(false);
+  if(!ph){ toast(t('noPhoto')); return; }
+  if(!scan.simple && !Scan.mode){ busy(true, t('loadingScanner')); const ok = await Scan.ready(25000); busy(false); if(!ok){ scan.simple = true; toast(t('scannerSimple'), 4500); } }
+  const c = ph.canvas;
+  if(scan.simple){ addPage(ph.blob, Scan.defaultQuad(c.width, c.height, 0)); Scan.drop(c); return; }
+  busy(true, t('finding')); let quad = null; try{ quad = await Scan.find(c); }catch(e){} busy(false);
+  cropCtx = {canvas:c, blob:ph.blob, quad:quad || Scan.defaultQuad(c.width, c.height), replace:replaceIdx, editIndex:null}; replaceIdx = null;
   show('crop'); requestAnimationFrame(layoutCrop);
 }
 let replaceIdx = null;
 function addPage(blob, quad){
-  if(replaceIdx !== null && scan.pages[replaceIdx]){ const p = scan.pages[replaceIdx]; p.src = blob; p.quad = quad; p.rot = 0; p.out = null; replaceIdx = null; }
-  else scan.pages.push({id:uid++, src:blob, quad, rot:0, out:null, thumb:null, w:0, h:0});
+  const p = replaceIdx !== null && scan.pages[replaceIdx]; replaceIdx = null;
+  if(p){ p.src = blob; p.quad = quad; p.cam = null; p.rot = 0; p.preview = null; Scan.dirty(p); }
+  else scan.pages.push(Scan.newPage(blob, quad));
   show('pages'); changed();
 }
 
 /* ---------- live scanner: finds the page while you aim, snaps when steady ---------- */
-const live = {stream:null, timer:null, replace:null, auto:ls('bpp_auto') !== '0', last:null, stable:0, lost:0, armed:true, snap:null, busy:false, unavailable:false};
-const LIVE = {tick:40, frame:320, steady:4, move:0.02};
-const lsmall = document.createElement('canvas'), ltiny = document.createElement('canvas'); ltiny.width = ltiny.height = 40;
-async function startStream(){
-  const tries = [{audio:false, video:{facingMode:{ideal:'environment'}, width:{ideal:3840}, height:{ideal:2160}}}, {audio:false, video:{facingMode:'environment'}}, {audio:false, video:true}];
-  for(const c of tries){ try{ live.stream = await navigator.mediaDevices.getUserMedia(c); break; }catch(e){ live.stream = null; if(e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) break; } }
-  if(!live.stream) return false;
-  const tr = live.stream.getVideoTracks()[0];
-  try{ await tr.applyConstraints({advanced:[{focusMode:'continuous'}]}); }catch(e){}
-  const v = $('vid'); v.srcObject = live.stream; try{ await v.play(); }catch(e){}
-  live.last = null; live.stable = 0; live.lost = 0; live.armed = true; return true;
+const live = {auto:ls('bpp_auto') !== '0', replace:null, n:0, key:''};
+function backToStep(){ show('step'); renderStep(); }
+function camera(){
+  return _cam || (_cam = Scan.camera({video:() => $('vid'), poly:() => $('livePoly'), box:() => $('live'), flash:() => $('flash'), auto:() => live.auto, skipBlank:true, color:'163,198,60', scan:() => scan,
+    hint:h => { $('liveHint').textContent = t({start:'camStart', wait:'loadingScanner', point:'camPoint', lost:'camPoint', tap:'camTap', hold:'camHold', blank:'camBlank', next:'camNext', same:'camSame'}[h]); },
+    snapped:img => { const p = Scan.newPage(null, null, null, img); scan.pages.push(p); scan.pdf = null; scan.gen++; renderLive(); return p; },
+    ready:(p, shot) => {
+      if(p){ Object.assign(p, shot); changed(); return; }
+      const o = scan.pages[live.replace]; live.replace = null; if(o){ Object.assign(o, shot, {rot:0, preview:null}); Scan.dirty(o); } show('pages'); changed();
+    },
+    failed:p => { toast(t('snapFailed')); const i = scan.pages.indexOf(p); if(i >= 0){ scan.pages.splice(i, 1); if(cur === 'live') renderLive(); changed(); } },
+    closed:() => { live.replace = null; toast(t('camFallback'), 5000); if(scan.pages.length){ show('pages'); renderPages(); } else backToStep(); }}));
 }
-function stopStream(){
-  clearTimeout(live.timer); live.timer = null;
-  if(live.stream){ live.stream.getTracks().forEach(x => x.stop()); live.stream = null; }
-  const v = $('vid'); if(v) v.srcObject = null;
-}
-async function openCamera(replace){
+function openCamera(replace){
+  if(cur === 'live' || !scanOk()) return; endCrop();
   live.replace = replace === undefined ? null : replace;
-  if(live.unavailable || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)){ openNativeCamera(live.replace); return; }
-  const ok = await startStream();
-  if(!ok){ live.unavailable = true; toast(t('camFallback'), 5000); return; }
-  if(!(window.cv && window.cv.Mat)){
-    busy(true, t('loadingScanner')); const ready = await cvReady(25000); busy(false);
-    if(!ready){ stopStream(); live.unavailable = true; scan.simple = true; toast(t('camFallback'), 5000); return; }
-  }
-  show('live'); renderLive(); liveLoop();
-}
-function liveLoop(){ clearTimeout(live.timer); live.timer = setTimeout(liveTick, LIVE.tick); }
-function tinyGray(src){ const g = ltiny.getContext('2d', {willReadFrequently:true}); g.drawImage(src, 0, 0, 40, 40); const d = g.getImageData(0, 0, 40, 40).data, o = new Uint8Array(1600); for(let i = 0; i < 1600; i++) o[i] = (d[i*4]*3 + d[i*4+1]*6 + d[i*4+2]) / 10; return o; }
-function liveTick(){
-  if(!live.stream || cur !== 'live') return;
-  const v = $('vid');
-  if(v.readyState >= 2 && v.videoWidth && !live.busy){
-    const vw = v.videoWidth, vh = v.videoHeight, s = LIVE.frame / Math.max(vw, vh);
-    lsmall.width = Math.round(vw*s); lsmall.height = Math.round(vh*s);
-    lsmall.getContext('2d', {willReadFrequently:true}).drawImage(v, 0, 0, lsmall.width, lsmall.height);
-    let q = null; try{ q = findQuad(lsmall, true); if(q && !looksLikePage(q, lsmall)) q = null; }catch(e){}
-    if(q){
-      q = q.map(p => [p[0]/lsmall.width, p[1]/lsmall.height]);
-      if(live.last){
-        const mv = Math.max(...q.map((p, i) => Math.hypot(p[0]-live.last[i][0], p[1]-live.last[i][1])));
-        live.stable = mv < LIVE.move ? live.stable + 1 : 0;
-        if(mv < 0.12) q = q.map((p, i) => [live.last[i][0]*0.45 + p[0]*0.55, live.last[i][1]*0.45 + p[1]*0.55]);
-      }
-      live.last = q; live.lost = 0;
-      if(!live.armed && live.snap){ const n = tinyGray(lsmall); let d = 0; for(let i = 0; i < 1600; i++) d += Math.abs(n[i] - live.snap[i]); if(d/1600 > 20) live.armed = true; }
-    } else {
-      live.stable = 0; live.lost++;
-      if(live.lost >= 3) live.last = null;
-      if(live.lost >= 4) live.armed = true;
-    }
-    drawLive();
-    live.empty = !!(live.last && live.stable >= LIVE.steady && !hasContent(live.last));
-    if(!live.last) live.empty = false;
-    if(live.auto && live.armed && live.last && live.stable >= LIVE.steady && !live.empty){ capture(); return; }
-  }
-  liveLoop();
-}
-function looksLikePage(q, c){
-  const W = c.width, H = c.height;
-  if(frameLike(q, W, H)) return false;
-  const d = c.getContext('2d').getImageData(0, 0, W, H).data, g = (x, y) => { const i = ((y|0)*W + (x|0))*4; return d[i]*0.3 + d[i+1]*0.59 + d[i+2]*0.11; };
-  const inside = (x, y) => x >= 0 && y >= 0 && x < W && y < H;
-  const [tl, tr, br, bl] = q, cx = (tl[0]+tr[0]+br[0]+bl[0])/4, cy = (tl[1]+tr[1]+br[1]+bl[1])/4;
-  const sideA = (Math.hypot(tr[0]-tl[0], tr[1]-tl[1]) + Math.hypot(br[0]-bl[0], br[1]-bl[1]))/2, sideB = (Math.hypot(bl[0]-tl[0], bl[1]-tl[1]) + Math.hypot(br[0]-tr[0], br[1]-tr[1]))/2;
-  if(Math.max(sideA, sideB) / Math.min(sideA, sideB) > 5.5) return false;
-  let inn = 0, m = 0, sat = 0;
-  for(let v = 0.15; v <= 0.85; v += 0.05) for(let u = 0.15; u <= 0.85; u += 0.05){
-    const x = (1-v)*((1-u)*tl[0] + u*tr[0]) + v*((1-u)*bl[0] + u*br[0]), y = (1-v)*((1-u)*tl[1] + u*tr[1]) + v*((1-u)*bl[1] + u*br[1]);
-    if(inside(x, y)){ inn += g(x, y); m++; const i = ((y|0)*W + (x|0))*4, mx = Math.max(d[i], d[i+1], d[i+2]), mn = Math.min(d[i], d[i+1], d[i+2]); sat += mx ? (mx-mn)/mx : 0; } }
-  if(!m) return false; inn /= m; sat /= m;
-  if(inn < 90 || sat > 0.33) return false;
-  let out = 0, n = 0;
-  for(const [a_, b_] of [[tl, tr], [tr, br], [br, bl], [bl, tl]]) for(let k = 0.1; k <= 0.9; k += 0.1){
-    const ex = a_[0] + (b_[0]-a_[0])*k, ey = a_[1] + (b_[1]-a_[1])*k, x = ex + (ex-cx)*0.12, y = ey + (ey-cy)*0.12;
-    if(inside(x, y)){ out += g(x, y); n++; } }
-  if(n < 6){ let all = 0, k = 0; for(let y = 0; y < H; y += 6) for(let x = 0; x < W; x += 6){ all += g(x, y); k++; } return inn > all/k + 8; }
-  return inn > out/n + 18;
-}
-// Live view: anything printed inside the outline? (a blank sheet isn't auto-snapped; the shutter still works)
-function hasContent(qn){
-  const W = lsmall.width, H = lsmall.height, d = lsmall.getContext('2d', {willReadFrequently:true}).getImageData(0, 0, W, H).data;
-  const L = (x, y) => { const i = ((Math.min(H-1, Math.max(0, y|0)))*W + Math.min(W-1, Math.max(0, x|0)))*4; return d[i]*0.3 + d[i+1]*0.59 + d[i+2]*0.11; };
-  const [tl, tr, br, bl] = qn.map(p => [p[0]*W, p[1]*H]), vals = [];
-  for(let v = 0.1; v <= 0.9001; v += 0.8/59) for(let u = 0.1; u <= 0.9001; u += 0.8/39){
-    vals.push(L((1-v)*((1-u)*tl[0] + u*tr[0]) + v*((1-u)*bl[0] + u*br[0]), (1-v)*((1-u)*tl[1] + u*tr[1]) + v*((1-u)*bl[1] + u*br[1]))); }
-  const med = vals.slice().sort((a, b) => a - b)[vals.length >> 1];
-  return 100 * vals.filter(x => x < med - 28).length / vals.length >= 0.05;
-}
-function sharpness(canvas){
-  const cv = window.cv, c2 = document.createElement('canvas'), s = 480 / Math.max(canvas.width, canvas.height);
-  c2.width = Math.round(canvas.width*s); c2.height = Math.round(canvas.height*s); c2.getContext('2d').drawImage(canvas, 0, 0, c2.width, c2.height);
-  const m = cv.imread(c2), g = new cv.Mat(), l = new cv.Mat(), mean = new cv.Mat(), sd = new cv.Mat();
-  cv.cvtColor(m, g, cv.COLOR_RGBA2GRAY); cv.Laplacian(g, l, cv.CV_64F); cv.meanStdDev(l, mean, sd);
-  const v = sd.data64F[0]; [m, g, l, mean, sd].forEach(x => x.delete()); return v;
-}
-function liveMap(){
-  const v = $('vid'), r = $('live').getBoundingClientRect(), vw = v.videoWidth || 1, vh = v.videoHeight || 1, s = Math.max(r.width/vw, r.height/vh);
-  return {s, ox:(r.width - vw*s)/2, oy:(r.height - vh*s)/2, vw, vh};
-}
-function drawLive(){
-  const svg = $('liveOverlay');
-  if(!live.last) svg.innerHTML = '';
-  else {
-    const m = liveMap();
-    const pts = live.last.map(p => [(m.ox + p[0]*m.vw*m.s).toFixed(1), (m.oy + p[1]*m.vh*m.s).toFixed(1)].join(',')).join(' ');
-    const k = Math.min(1, live.stable / LIVE.steady), done = live.auto && !live.armed;
-    svg.innerHTML = `<polygon class="${done ? 'done' : ''}" style="${done ? '' : `fill:rgba(163,198,60,${(0.12 + 0.33*k).toFixed(2)});stroke-width:${(3 + 3*k).toFixed(1)}`}" points="${pts}"/>`;
-  }
-  $('liveHint').textContent = !live.last ? t('camPoint') : !live.auto ? t('camTap') : !live.armed ? t('camNext') : live.empty ? t('camBlank') : t('camHold');
+  if(!camera().supported()){ openNativeCamera(live.replace); return; }
+  show('live'); renderLive(); camera().show(live.replace !== null);        // the screen opens at once, the picture follows
+  if(!Scan.mode){ const d = scan; Scan.ready(25000).then(ok => {               // weak signal: use the phone's own camera instead
+    if(ok || cur !== 'live' || scan !== d || d.pages.length) return;
+    d.simple = true; camera().unavailable = true; toast(t('camFallback'), 5000); if(d.pages.length) toPages(); else backToStep();
+  }); }
 }
 function renderLive(){
   const a = $('autoBtn'); a.textContent = t('auto') + (live.auto ? ' ✓' : ''); a.classList.toggle('on', live.auto);
-  const n = scan.pages.length, th = $('liveThumb'), last = scan.pages[n-1];
-  th.hidden = !n || live.replace !== null; $('liveDone').hidden = !n || live.replace !== null; $('liveDone').textContent = t('done');
-  th.innerHTML = (last && (last.thumb || last.preview) ? `<img src="${last.thumb || last.preview}" alt="">` : '') + (n ? `<span class="c">${n}</span>` : '');
-  drawLive();
-}
-async function capture(){
-  if(live.busy || !live.stream) return;
-  const v = $('vid'); if(!v.videoWidth){ liveLoop(); return; }
-  live.busy = true;
-  const f = $('flash'); f.classList.add('on'); setTimeout(() => f.classList.remove('on'), 60);
-  const vw = v.videoWidth, vh = v.videoHeight, s = Math.min(1, MAX_SRC / Math.max(vw, vh));
-  let c = null, best = -1;
-  for(let k = 0; k < 3; k++){                       // three frames, keep the sharpest
-    const ck = document.createElement('canvas'); ck.width = Math.round(vw*s); ck.height = Math.round(vh*s);
-    ck.getContext('2d').drawImage(v, 0, 0, ck.width, ck.height);
-    let sc = 0; try{ sc = sharpness(ck); }catch(e){}
-    if(sc > best){ best = sc; c = ck; }
-    if(k < 2) await sleep(40);
+  const n = scan.pages.length, th = $('liveThumb'), last = scan.pages[n-1], hide = !n || live.replace !== null, src = last ? (last.thumb || last.preview || '') : '', key = n + '|' + src;
+  th.hidden = hide; $('liveDone').hidden = hide; $('liveDone').textContent = t('done');
+  if(live.key !== key){
+    if(n > live.n && !hide){ th.classList.remove('pop'); void th.offsetWidth; th.classList.add('pop'); }
+    live.key = key; live.n = n; th.innerHTML = (src ? `<img src="${src}" alt="">` : '') + (n ? `<span class="c">${n}</span>` : '');
   }
-  live.snap = tinyGray(c); live.armed = false; live.stable = 0;
-  let q = null; try{ q = findQuad(c); }catch(e){}
-  if(!q && live.last) q = live.last.map(p => [p[0]*c.width, p[1]*c.height]);
-  if(!q) q = defaultQuad(c.width, c.height, 0);
-  const blob = await canvasToBlob(c, 0.92);
-  if(live.replace !== null && scan.pages[live.replace]){
-    const p = scan.pages[live.replace]; p.src = blob; p.quad = q; p.rot = 0; p.out = null;
-    live.busy = false; live.replace = null; show('pages'); changed(); return;
-  }
-  const pv = document.createElement('canvas'), ps = 120 / Math.max(c.width, c.height); pv.width = Math.round(c.width*ps); pv.height = Math.round(c.height*ps); pv.getContext('2d').drawImage(c, 0, 0, pv.width, pv.height);
-  scan.pages.push({id:uid++, src:blob, quad:q, rot:0, out:null, thumb:null, w:0, h:0, preview:pv.toDataURL('image/jpeg', 0.7)});
-  live.busy = false; changed(); renderLive(); liveLoop();
 }
-$('shutter').onclick = () => capture();
-$('autoBtn').onclick = () => { live.auto = !live.auto; ls('bpp_auto', live.auto ? '1' : '0'); live.stable = 0; renderLive(); };
-$('liveDone').onclick = $('liveThumb').onclick = () => { show('pages'); renderPages(); };
-$('liveClose').onclick = () => { live.replace = null; if(scan.pages.length){ show('pages'); renderPages(); } else { show('step'); renderStep(); } };
-document.addEventListener('visibilitychange', () => {
-  if(document.hidden){ if(live.stream) stopStream(); return; }
-  if(cur === 'live' && !live.stream) startStream().then(ok => { if(ok) liveLoop(); else { if(scan.pages.length){ show('pages'); renderPages(); } else { show('step'); renderStep(); } } });
-});
-window.addEventListener('resize', () => { if(cur === 'live') drawLive(); });
+function toPages(){ live.replace = null; show('pages'); renderPages(); pager().kick(); }
+$('shutter').onclick = () => camera().snap();
+$('autoBtn').onclick = () => { live.auto = !live.auto; ls('bpp_auto', live.auto ? '1' : '0'); renderLive(); camera().touch(); };
+$('liveDone').onclick = $('liveThumb').onclick = toPages;
+$('liveClose').onclick = () => { if(scan.pages.length) toPages(); else { live.replace = null; backToStep(); } };
 
 /* ---------- crop screen ---------- */
 let cropCtx = null, view = {s:1, ox:0, oy:0}, drag = null;
@@ -1450,12 +1181,13 @@ function moveLoupe(sp){
   g.strokeStyle = '#a3c63c'; g.lineWidth = 3; g.beginPath(); g.moveTo(120,96); g.lineTo(120,144); g.moveTo(96,120); g.lineTo(144,120); g.stroke();
 }
 window.addEventListener('resize', () => { if(cur === 'crop') layoutCrop(); });
-$('cropFull').onclick = () => { const c = cropCtx.canvas; cropCtx.quad = defaultQuad(c.width, c.height, 0); drawOverlay(); };
-$('cropRetake').onclick = () => { const r = cropCtx ? (cropCtx.editIndex !== null ? cropCtx.editIndex : cropCtx.replace) : null; cropCtx = null; openCamera(r); };
-$('cropClose').onclick = () => { cropCtx = null; if(scan.pages.length){ show('pages'); renderPages(); } else { show('step'); renderStep(); } };
+$('cropFull').onclick = () => { const c = cropCtx.canvas; cropCtx.quad = Scan.defaultQuad(c.width, c.height, 0); drawOverlay(); };
+$('cropRetake').onclick = () => { const r = cropCtx ? (cropCtx.editIndex !== null ? cropCtx.editIndex : cropCtx.replace) : null; openCamera(r); };
+function endCrop(){ if(cropCtx) Scan.drop(cropCtx.canvas); Scan.drop($('cropCanvas')); cropCtx = null; }      // gives the picture's memory back
+$('cropClose').onclick = () => { endCrop(); if(scan.pages.length){ show('pages'); renderPages(); } else { show('step'); renderStep(); } };
 $('cropNext').onclick = () => {
-  const c = cropCtx; cropCtx = null;
-  if(c.editIndex !== null){ const p = scan.pages[c.editIndex]; p.quad = c.quad; p.out = null; show('pages'); changed(); return; }
+  const c = cropCtx; if(!c) return; endCrop();
+  if(c.editIndex !== null){ const p = scan.pages[c.editIndex]; if(p){ p.quad = c.quad; Scan.dirty(p); } show('pages'); changed(); return; }
   replaceIdx = c.replace; addPage(c.blob, c.quad);
 };
 
@@ -1463,33 +1195,33 @@ $('cropNext').onclick = () => {
 function renderPages(){
   $('pagesTitle').textContent = t('pagesN', scan.pages.length);
   document.querySelectorAll('#filterSeg button').forEach(b => { b.classList.toggle('on', b.dataset.f === scan.filter); b.textContent = t(b.dataset.f); });
-  const g = $('grid'); g.innerHTML = '';
-  scan.pages.forEach((p, i) => g.appendChild(el('button', {class:'thumb', type:'button', onclick:() => pageMenu(i)},
-    p.out && p.thumb ? el('img', {src:p.thumb, alt:''}) : el('span', {class:'spin lg'}), el('span', {class:'n', text:String(i + 1)}))));
+  const g = $('grid'), n = scan.pages.length; while(g.children.length > n) g.lastChild.remove();
+  scan.pages.forEach((p, i) => {      // only the pages that changed are redrawn, so nothing flickers
+    let b = g.children[i]; const img = p.thumb || p.preview || '', key = img + (p.out ? '' : '|wait');
+    if(!b){ b = el('button', {class:'thumb', type:'button', onclick:() => pageMenu(i)}); g.appendChild(b); }
+    if(b._key === key) return; b._key = key; b.innerHTML = '';
+    if(img) b.appendChild(el('img', {src:img, alt:'', class:p.out ? '' : 'old'})); if(!p.out) b.appendChild(el('span', {class:'spin lg'})); b.appendChild(el('span', {class:'n', text:String(i + 1)}));
+  });
 }
 function pageMenu(i){
-  const p = scan.pages[i];
-  const acts = [{label:t('rotate'), fn:() => { p.rot = (p.rot + 1) % 4; p.out = null; changed(); }}];
-  if(!scan.simple) acts.push({label:t('adjust'), fn:async () => { const c = await blobToCanvas(p.src); cropCtx = {canvas:c, blob:p.src, quad:p.quad.map(q => q.slice()), replace:null, editIndex:i}; show('crop'); requestAnimationFrame(layoutCrop); }});
+  const p = scan.pages[i]; if(!p || !p.src) return;
+  const acts = [{label:t('rotate'), fn:() => { p.rot = (p.rot + 1) % 4; Scan.dirty(p); changed(); }}];
+  if(!scan.simple) acts.push({label:t('adjust'), fn:async () => { let c; try{ c = await Scan.toCanvas(p.src); }catch(e){ toast(t('noPhoto')); return; } cropCtx = {canvas:c, blob:p.src, quad:p.quad.map(q => q.slice()), replace:null, editIndex:i}; show('crop'); requestAnimationFrame(layoutCrop); }});
   acts.push({label:t('retakePage'), fn:() => openCamera(i)});
-  acts.push({label:t('deletePage'), kind:'danger', fn:() => { const [x] = scan.pages.splice(i, 1); if(x.thumb) URL.revokeObjectURL(x.thumb); if(!scan.pages.length){ scan = newScan(); show('step'); renderStep(); } else changed(); }});
+  acts.push({label:t('deletePage'), kind:'danger', fn:() => { const [x] = scan.pages.splice(i, 1); if(x.thumb) URL.revokeObjectURL(x.thumb); if(!scan.pages.length){ wipeScan(); backToStep(); } else changed(); }});
   sheet(t('pageN', i + 1), '', acts);
 }
-document.querySelectorAll('#filterSeg button').forEach(b => b.onclick = () => { if(scan.filter === b.dataset.f) return; scan.filter = b.dataset.f; scan.pages.forEach(p => p.out = null); changed(); });
+document.querySelectorAll('#filterSeg button').forEach(b => b.onclick = () => { if(scan.filter === b.dataset.f) return; scan.filter = b.dataset.f; scan.pages.forEach(Scan.dirty); changed(); });
 $('btnAddPage').onclick = () => openCamera(null);
-$('pagesClose').onclick = () => sheet(t('discardScan'), '', [{label:t('del'), kind:'danger', fn:() => { scan = newScan(); show('step'); renderStep(); }}]);
+$('pagesClose').onclick = () => sheet(t('discardScan'), '', [{label:t('del'), kind:'danger', fn:() => { wipeScan(); backToStep(); }}]);
 $('btnPagesDone').onclick = async () => {
   if(!scan.pages.length) return;
-  busy(true, t('preparing'));
-  if(!working) working = runQueue();
-  const start = Date.now();
-  while(!scan.pdf && Date.now() - start < 90000){ if(!working && !scan.pdf) working = runQueue(); await sleep(100); }
-  busy(false);
-  let blob = scan.pdf, pages = scan.pages.length;
-  if(!blob || blob === 'none'){ if(scan.pages[0] && scan.pages[0].out){ blob = scan.pages[0].out; pages = 1; } else { toast(t('serverErr')); return; } }
+  if(!scan.pdf) busy(true, t('preparing'));
+  const ok = await pager().wait(); busy(false); if(!ok) return;
+  const blob = scan.pdf, pages = scan.pages.length;
   let thumb = '';
-  try{ const c = await blobToCanvas(scan.pages[0].out, 160); thumb = c.toDataURL('image/jpeg', 0.6); }catch(e){}
-  const doc = capDoc; scan = newScan();
+  try{ const c = await Scan.toCanvas(scan.pages[0].tn || scan.pages[0].out, 160); thumb = c.toDataURL('image/jpeg', 0.6); Scan.drop(c); }catch(e){}
+  const doc = capDoc; wipeScan();
   await setDoc(doc, blob, {pages, thumb});
 };
 
