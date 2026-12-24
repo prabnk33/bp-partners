@@ -139,6 +139,7 @@ h3.dh{font-size:19px;margin:26px 0 4px;padding-top:18px;border-top:1px solid var
 .si .l{font-weight:650;font-size:16px;display:block}
 .si .s{font-size:13px;color:var(--muted);display:block}
 .si.need{border-color:#ecc98c;background:#fffaf0}
+.dt{background:var(--card);border:1.5px solid var(--green);border-radius:16px;padding:14px 16px 16px;margin:12px 0 6px}.dt h2{margin:0 0 4px;font-size:20px}.dt p{margin:0 0 6px;font-size:15px}.dt .btn{margin-top:14px;width:100%}
 .big-ok{font-size:64px;text-align:center;margin:20px 0 4px}
 /* crop + pages */
 #crop{background:#111;color:#fff}
@@ -280,7 +281,7 @@ input[type=file]{display:none}
    ========================================================= */
 // Same web app link as the BP Money app (BP Sheet script → Deploy → Manage deployments)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwDtKAcMgS8cnfoxIh0Lg1ernixxZJvID6vpswU-tpVlPIht-3noQYb4qjIwOu0xZrDsA/exec';
-const VERSION = '1.5';
+const VERSION = '1.6';
 const MAX_MB = 10;                 // per document (the script refuses bigger)
 const PHOTO_MAX = 2200;            // longest side of a plain photo page (px), when the scanner can't start
 const LANGS = ['en','es','uk','pl'];
@@ -359,7 +360,7 @@ en:{
   docNames:{coi:'Insurance certificate (COI)', coi_expired:'Current insurance certificate (COI)', w9:'W-9 form', license:'Contractor license'},
   hi:n=>n?'Hi, '+n+'!':'Hi!', stAllSet:'You’re all set. Thank you!', stNeeded:'Still needed', stOnFile:'On file', stUntil:d=>'good until '+d,
   stAdd:'Add', stNew:'Send new', stOptional:'Optional', stEin:'EIN (tax ID)', stNotYou:c=>'Not '+c+'? Start a new application', notYouQ:'Start a new application on this phone?',
-  sentOk:'Sent. Thank you!', offlineStatus:'No signal. This is what we knew last time.', expiredOn:d=>'expired on '+d
+  dtH:'Is this right?', dtSub:'This is what we have for you. Fix what is wrong and add what is missing.', dtOk:'Yes, this is right', dtSaved:'Saved. Thank you!', eName:'Type your name.', sentOk:'Sent. Thank you!', offlineStatus:'No signal. This is what we knew last time.', expiredOn:d=>'expired on '+d
 },
 es:{
   next:'Siguiente', send:'Enviar', cancel:'Cancelar', change:'Cambiar', remove:'Quitar', replace:'Reemplazar', retry:'Reintentar', optional:'opcional', langTitle:'Idioma', loading:'Cargando…',
@@ -412,7 +413,7 @@ es:{
   docNames:{coi:'Certificado de seguro (COI)', coi_expired:'Certificado de seguro vigente (COI)', w9:'Formulario W-9', license:'Licencia de contratista'},
   hi:n=>n?'¡Hola, '+n+'!':'¡Hola!', stAllSet:'Todo está en orden. ¡Gracias!', stNeeded:'Falta', stOnFile:'Ya lo tenemos', stUntil:d=>'vigente hasta el '+d,
   stAdd:'Agregar', stNew:'Enviar nuevo', stOptional:'Opcional', stEin:'EIN (número fiscal)', stNotYou:c=>'¿No es '+c+'? Empezar una nueva solicitud', notYouQ:'¿Empezar una nueva solicitud en este teléfono?',
-  sentOk:'Enviado. ¡Gracias!', offlineStatus:'Sin señal. Esto es lo último que sabíamos.', expiredOn:d=>'venció el '+d
+  dtH:'¿Está bien esto?', dtSub:'Esto es lo que tenemos de usted. Corrija lo que esté mal y agregue lo que falte.', dtOk:'Sí, está bien', dtSaved:'Guardado. ¡Gracias!', eName:'Escriba su nombre.', sentOk:'Enviado. ¡Gracias!', offlineStatus:'Sin señal. Esto es lo último que sabíamos.', expiredOn:d=>'venció el '+d
 },
 uk:{
   next:'Далі', send:'Надіслати', cancel:'Скасувати', change:'Змінити', remove:'Прибрати', replace:'Замінити', retry:'Спробувати ще раз', optional:'необов’язково', langTitle:'Мова', loading:'Завантаження…',
@@ -465,7 +466,7 @@ uk:{
   docNames:{coi:'Сертифікат страхування (COI)', coi_expired:'Чинний сертифікат страхування (COI)', w9:'Форма W-9', license:'Ліцензія підрядника'},
   hi:n=>n?'Вітаємо, '+n+'!':'Вітаємо!', stAllSet:'Усе гаразд. Дякуємо!', stNeeded:'Ще потрібно', stOnFile:'Уже є', stUntil:d=>'дійсний до '+d,
   stAdd:'Додати', stNew:'Оновити', stOptional:'Необов’язково', stEin:'EIN (податковий номер)', stNotYou:c=>'Не '+c+'? Почати нову заявку', notYouQ:'Почати нову заявку на цьому телефоні?',
-  sentOk:'Надіслано. Дякуємо!', offlineStatus:'Немає зв’язку. Ось що ми знали минулого разу.', expiredOn:d=>'закінчився '+d
+  dtH:'Чи все правильно?', dtSub:'Ось що ми маємо про вас. Виправте помилки та додайте, чого бракує.', dtOk:'Так, усе правильно', dtSaved:'Збережено. Дякуємо!', eName:'Напишіть своє ім’я.', sentOk:'Надіслано. Дякуємо!', offlineStatus:'Немає зв’язку. Ось що ми знали минулого разу.', expiredOn:d=>'закінчився '+d
 },
 pl:{
   next:'Dalej', send:'Wyślij', cancel:'Anuluj', change:'Zmień', remove:'Usuń', replace:'Zamień', retry:'Spróbuj ponownie', optional:'opcjonalnie', langTitle:'Język', loading:'Ładowanie…',
@@ -518,7 +519,7 @@ pl:{
   docNames:{coi:'Certyfikat ubezpieczenia (COI)', coi_expired:'Aktualny certyfikat ubezpieczenia (COI)', w9:'Formularz W-9', license:'Licencja wykonawcy'},
   hi:n=>n?'Witaj, '+n+'!':'Witaj!', stAllSet:'Wszystko gotowe. Dziękujemy!', stNeeded:'Jeszcze potrzebne', stOnFile:'Mamy już', stUntil:d=>'ważny do '+d,
   stAdd:'Dodaj', stNew:'Wyślij nowy', stOptional:'Opcjonalnie', stEin:'EIN (numer podatkowy)', stNotYou:c=>'To nie '+c+'? Zacznij nowe zgłoszenie', notYouQ:'Rozpocząć nowe zgłoszenie na tym telefonie?',
-  sentOk:'Wysłano. Dziękujemy!', offlineStatus:'Brak zasięgu. To stan z ostatniego razu.', expiredOn:d=>'wygasł '+d
+  dtH:'Czy wszystko się zgadza?', dtSub:'Oto dane, które mamy. Popraw błędy i uzupełnij, czego brakuje.', dtOk:'Tak, zgadza się', dtSaved:'Zapisano. Dziękujemy!', eName:'Wpisz imię i nazwisko.', sentOk:'Wysłano. Dziękujemy!', offlineStatus:'Brak zasięgu. To stan z ostatniego razu.', expiredOn:d=>'wygasł '+d
 }};
 
 /* =========================================================
@@ -1293,6 +1294,7 @@ async function showStatus(){
   show('status'); renderStatus(!S.status);
   try{
     const r = await api('p_status', {t:S.token}, 30000);
+    S.det = r.d || null; delete r.d;                      // his phone, email and address are shown, never kept on the phone
     S.status = r; ls('bpp_status', JSON.stringify(r)); S.statusOffline = false;
     if(!ls('bpp_lang') && LANGS.includes(r.lang) && r.lang !== lang){ lang = r.lang; applyText(); }
   }catch(e){
@@ -1314,7 +1316,8 @@ function renderStatus(loading){
   b.appendChild(el('p', {class:'lead muted', style:'margin-top:-6px', text:st.company}));
   if(S.statusOffline) b.appendChild(el('div', {class:'note', text:t('offlineStatus')}));
   const isC = st.type !== 'supplier', miss = st.missing || [], has = st.has || {};
-  if(!miss.length) b.appendChild(el('div', {class:'note', style:'font-weight:650;font-size:16px', text:'✓ ' + t('stAllSet')}));
+  if(S.det) detailsCard(b);
+  if(!miss.length && !S.det) b.appendChild(el('div', {class:'note', style:'font-weight:650;font-size:16px', text:'✓ ' + t('stAllSet')}));
   const item = (icon, label, sub, need, btnText, fn) => el('div', {class:'si' + (need ? ' need' : '')}, el('span', {class:'ic', text:icon}),
     el('span', {class:'tx'}, el('span', {class:'l', text:label}), sub ? el('span', {class:'s', text:sub}) : null),
     btnText ? el('button', {class:'mini', type:'button', text:btnText, onclick:fn}) : null);
@@ -1334,7 +1337,40 @@ function renderStatus(loading){
   }
   b.appendChild(el('button', {class:'link', style:'margin-top:26px', text:t('stNotYou', st.company), onclick:() => sheet(t('notYouQ'), '', [{label:t('start'), kind:'primary', fn:() => { forgetPartner(); showWelcome(); }}])}));
 }
-function forgetPartner(){ S.token = ''; S.status = null; ls('bpp_token', null); ls('bpp_status', null); ls('bpp_done', null); }
+// Taken from his proposal: he fixes it and confirms once, then the page never shows it again
+function detailsCard(b){
+  const d = S.det, card = el('div', {class:'dt'}, el('h2', {text:t('dtH')}), el('p', {class:'muted', text:t('dtSub')}));
+  const F = [
+    {k:'company', label:t('lCompany'), ac:'organization', cap:'words', max:120},
+    {k:'name', label:t('lContact'), ac:'name', cap:'words', max:100, err:'eName', ok:v => !!v},
+    {k:'phone', label:t('lPhone'), type:'tel', mode:'tel', ac:'tel', cap:'off', max:40, err:'ePhone', ok:v => v.replace(/\D/g, '').length >= 7},
+    {k:'email', label:t('lEmail'), type:'email', mode:'email', ac:'email', cap:'off', max:120, err:'eEmail', ok:v => EMAIL_RE.test(v)},
+    {k:'address', label:t('lAddress'), ac:'street-address', cap:'words', max:200, err:'eAddress', ok:v => v.length > 4}];
+  F.forEach(f => {
+    f.inp = el('input', {class:'field', id:'d_' + f.k, type:f.type || 'text', inputmode:f.mode, autocomplete:f.ac, autocapitalize:f.cap, maxlength:f.max, spellcheck:'false', enterkeyhint:'next'});
+    f.inp.value = d[f.k] || '';
+    f.er = el('div', {class:'err'});
+    f.w = el('div', {class:'fld'}, el('label', {for:'d_' + f.k, text:f.label}), f.inp, f.er);
+    f.inp.addEventListener('input', () => { d[f.k] = f.inp.value; f.w.classList.remove('bad'); f.er.textContent = ''; });
+    card.appendChild(f.w);
+  });
+  card.appendChild(el('button', {class:'btn primary', id:'dtGo', type:'button', text:t('dtOk'), onclick:async () => {
+    const bad = F.filter(f => f.ok && !f.ok(f.inp.value.trim()));
+    bad.forEach(f => { f.w.classList.add('bad'); f.er.textContent = t(f.err); });
+    if(bad.length){ bad[0].inp.focus(); return; }
+    if(S.sending) return; S.sending = true; busy(true, t('sending'));
+    const out = {}; F.forEach(f => { out[f.k] = f.inp.value.trim(); });
+    try{
+      const r = await api('p_details', {t:S.token, lang, d:out}, 60000);
+      S.det = null; delete r.d; S.status = r; ls('bpp_status', JSON.stringify(r)); renderStatus(); toast('✓ ' + t('dtSaved')); $('statusBody').scrollTop = 0;
+    }catch(e){
+      if(e.code === 'already_done'){ S.det = null; showStatus(); }
+      else toast(e.code === 'need_name' ? t('eName') : errText(e), 6000);
+    }finally{ S.sending = false; busy(false); }
+  }}));
+  b.appendChild(card);
+}
+function forgetPartner(){ S.token = ''; S.det = null; S.status = null; ls('bpp_token', null); ls('bpp_status', null); ls('bpp_done', null); }
 function startFinish(doc){
   S.mode = 'finish'; S.fdoc = doc; S.fdocs = {}; S.fsid = rid(); S.fcid = ''; S.ftaxClass = undefined; S.ftaxAuto = ''; S.step = doc;
   ['coi','license','w9'].forEach(k => { idbDel('fin:' + k); delete mem['fin:' + k]; });
