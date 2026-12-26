@@ -1,5 +1,5 @@
 // Keeps BreezePoint Partners working with no signal. Only the app's own files are kept here, never receipts or documents.
-const VERSION = 'bpp-v2', LIB = 'bpp-lib-1';           // the big scanner library (13 MB) has its own box, so updates stay small
+const VERSION = 'bpp-v3', LIB = 'bpp-lib-1';           // the big scanner library (13 MB) has its own box, so updates stay small
 const TITLE = '<title>BreezePoint Partners</title>', PAGE = './index.html', BIG = './lib/opencv.js';
 const CORE = [PAGE, './manifest.json', './scan.js?v=1', './icons/logo.png', './icons/icon-192.png'];
 // straight from the site, not a stale browser copy; a WiFi login page instead of the real file doesn't count

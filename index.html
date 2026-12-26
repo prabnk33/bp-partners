@@ -74,7 +74,7 @@ textarea.field{min-height:96px;resize:vertical;line-height:1.4}
 .fld{display:flex;flex-direction:column;gap:5px;margin-top:14px}
 .fld label{font-size:14px;font-weight:650;color:var(--muted);margin-left:2px}
 .fld label i{font-style:normal;font-weight:500}
-.fld .hint{font-size:13px;color:var(--muted);margin:0 2px}
+.fld .hint{font-size:14px;color:var(--muted);margin:0 2px}
 .fld.bad .field{border-color:var(--danger)}
 .err{color:var(--danger);font-size:14px;font-weight:600;margin:6px 2px 0;min-height:0}
 .search{margin:4px 0 2px}
@@ -82,11 +82,11 @@ textarea.field{min-height:96px;resize:vertical;line-height:1.4}
 /* documents */
 .holder{background:#fff;border:1.5px dashed var(--green);border-radius:14px;padding:12px 14px;font-weight:650;font-size:16px;line-height:1.35;margin:4px 0 6px}
 .doccard{display:flex;gap:12px;align-items:flex-start;margin-top:6px}
-.dthumb{width:64px;height:84px;border-radius:8px;border:1px solid var(--line);background:#fff;flex:none;display:grid;place-items:center;overflow:hidden;font-size:12px;font-weight:800;color:var(--danger)}
+.dthumb{width:64px;height:84px;border-radius:8px;border:1px solid var(--line);background:#fff;flex:none;display:grid;place-items:center;overflow:hidden;font-size:14px;font-weight:800;color:var(--danger)}
 .dthumb img{width:100%;height:100%;object-fit:cover}
 .dinfo{flex:1;min-width:0}
 .dname{font-weight:650;font-size:16px;word-break:break-word}
-.dmeta{font-size:13px;color:var(--muted)}
+.dmeta{font-size:14px;color:var(--muted)}
 .lines{display:flex;flex-direction:column;gap:6px;margin-top:10px}
 .ln{display:flex;gap:8px;font-size:15px;align-items:flex-start;line-height:1.35}
 .ln .b{flex:none;width:20px;text-align:center;font-weight:800}
@@ -124,9 +124,9 @@ textarea.field{min-height:96px;resize:vertical;line-height:1.4}
 h3.dh{font-size:19px;margin:26px 0 4px;padding-top:18px;border-top:1px solid var(--line)}
 /* review */
 .rv{display:flex;flex-direction:column;gap:2px;margin-top:8px}
-.rvh{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;margin:18px 2px 6px}
+.rvh{font-size:14px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;margin:18px 2px 6px}
 .rvr{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;margin-bottom:6px}
-.rvr .k{font-size:13px;color:var(--muted);display:block}
+.rvr .k{font-size:14px;color:var(--muted);display:block}
 .rvr .v{font-size:16px;font-weight:600;display:block;word-break:break-word;white-space:pre-line}
 .rvr .tx{flex:1;min-width:0}
 .rvr .ed{color:var(--green-dk);font-weight:650;font-size:14px;flex:none}
@@ -137,7 +137,7 @@ h3.dh{font-size:19px;margin:26px 0 4px;padding-top:18px;border-top:1px solid var
 .si .ic{font-size:22px;width:28px;text-align:center;flex:none}
 .si .tx{flex:1;min-width:0}
 .si .l{font-weight:650;font-size:16px;display:block}
-.si .s{font-size:13px;color:var(--muted);display:block}
+.si .s{font-size:14px;color:var(--muted);display:block}
 .si.need{border-color:#ecc98c;background:#fffaf0}
 .dt{background:var(--card);border:1.5px solid var(--green);border-radius:16px;padding:14px 16px 16px;margin:12px 0 6px}.dt h2{margin:0 0 4px;font-size:20px}.dt p{margin:0 0 6px;font-size:15px}.dt .btn{margin-top:14px;width:100%}
 .big-ok{font-size:64px;text-align:center;margin:20px 0 4px}
@@ -165,8 +165,40 @@ h3.dh{font-size:19px;margin:26px 0 4px;padding-top:18px;border-top:1px solid var
 .thumb img{position:absolute;left:6px;top:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}
 .thumb img.old{opacity:.35}
 .thumb .spin{position:absolute}
-.thumb .n{position:absolute;left:8px;top:8px;background:rgba(43,41,41,.78);color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px}
+.thumb .n{position:absolute;left:8px;top:8px;background:rgba(43,41,41,.78);color:#fff;font-size:14px;font-weight:700;border-radius:8px;padding:2px 8px}
 .ptop h3{flex:1;text-align:center;margin:0;font-size:17px}
+/* page 1.7 */
+.ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0 14px}
+.ask .a1{font-size:20px;font-weight:750;line-height:1.25;display:block}
+.ask .a2{font-size:16px;color:var(--muted);display:block;margin-top:2px}
+.ask .a3{display:block;margin-top:10px;font-weight:650;color:var(--green-dk)}
+.ask .a3.late{color:var(--warn)}
+ul.cnt{list-style:none;margin:0 0 10px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+ul.cnt li{padding:11px 16px;border-top:1px solid var(--line);font-size:16px;display:flex;gap:12px;justify-content:space-between;align-items:baseline}
+ul.cnt li:first-child{border-top:0}
+ul.cnt li b{flex:none;font-weight:650;font-variant-numeric:tabular-nums}
+.amt{display:flex;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:0 14px}
+.amt:focus-within{border-color:var(--green)}
+.amt span{font-size:26px;font-weight:700;color:var(--muted)}
+.amt input{font:inherit;font-size:28px;font-weight:750;border:0;background:none;width:100%;padding:12px 8px;outline:none;color:var(--ink);font-variant-numeric:tabular-nums}
+.fld.bad .amt{border-color:var(--danger)}
+.see{font-weight:650;color:var(--green-dk);font-size:16px;min-height:22px;margin:4px 2px 0}
+.pbig{font-size:40px;font-weight:800;letter-spacing:-.5px;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.vrow{display:flex;gap:8px;align-items:center;margin-top:10px}
+.vrow .field{flex:1;min-width:0}
+.stp{display:inline-flex;vertical-align:top;align-items:center;border:1.5px solid var(--line);border-radius:13px;background:#fff;flex:none;overflow:hidden}
+.stp button{width:46px;height:52px;font-size:24px;font-weight:700;color:var(--green-dk)}
+.stp button:active{background:var(--soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chips button{min-height:48px;padding:0 16px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);font-weight:650;font-size:16px}
+.chips button.on{border-color:var(--green);background:var(--soft);color:#3d4a12}
+.fcard{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}
+.fcard .dthumb{width:44px;height:56px;font-size:14px}
+.fcard .tx{flex:1;min-width:0}.fcard .tx b{display:block;font-size:16px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fcard .tx small{display:block;font-size:14px;color:var(--muted)}.fcard .tx small.ok{color:var(--green-dk)}.fcard .tx small.bad{color:var(--danger)}
+.fcard .x{width:44px;height:44px;font-size:20px;color:var(--muted);flex:none}
+.note.y{background:var(--warn-bg);color:var(--warn);font-weight:650}
+.ctr{text-align:center}
+.stp input{width:52px;height:52px;border:0;border-left:1.5px solid var(--line);border-right:1.5px solid var(--line);text-align:center;font:inherit;font-size:19px;font-weight:650;background:#fff;color:var(--ink);outline:none;border-radius:0;padding:0}
 /* overlays */
 #busy{position:fixed;inset:0;background:rgba(43,41,41,.55);display:none;align-items:center;justify-content:center;z-index:50}
 #busy.on{display:flex}
@@ -185,6 +217,7 @@ input[type=file]{display:none}
 <body>
 <input id="cam" type="file" accept="image/*" capture="environment">
 <input id="pick" type="file" accept="application/pdf,image/*">
+<input id="pics" type="file" accept="image/*" multiple>
 
 <!-- WELCOME -->
 <section id="welcome" class="screen">
@@ -263,6 +296,13 @@ input[type=file]{display:none}
   <div class="bottom" id="doneBottom"></div>
 </section>
 
+<!-- PAGES FROM A LINK: a price request, "I agree", or "sent" -->
+<section id="link" class="screen">
+  <div class="top"><div class="brand"><img src="icons/logo.png" alt=""><span>BreezePoint</span></div><button class="langbtn" data-lang></button></div>
+  <div class="body" id="linkBody"></div>
+  <div class="bottom" id="linkBottom"></div>
+</section>
+
 <!-- PERSONAL PAGE (returning partner) -->
 <section id="status" class="screen">
   <div class="top"><div class="brand"><img src="icons/logo.png" alt=""><span>BreezePoint</span></div><button class="langbtn" data-lang></button></div>
@@ -281,7 +321,7 @@ input[type=file]{display:none}
    ========================================================= */
 // Same web app link as the BP Money app (BP Sheet script → Deploy → Manage deployments)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwDtKAcMgS8cnfoxIh0Lg1ernixxZJvID6vpswU-tpVlPIht-3noQYb4qjIwOu0xZrDsA/exec';
-const VERSION = '1.6';
+const VERSION = '1.7';
 const MAX_MB = 10;                 // per document (the script refuses bigger)
 const PHOTO_MAX = 2200;            // longest side of a plain photo page (px), when the scanner can't start
 const LANGS = ['en','es','uk','pl'];
@@ -522,9 +562,88 @@ pl:{
   dtH:'Czy wszystko się zgadza?', dtSub:'Oto dane, które mamy. Popraw błędy i uzupełnij, czego brakuje.', dtOk:'Tak, zgadza się', dtSaved:'Zapisano. Dziękujemy!', eName:'Wpisz imię i nazwisko.', sentOk:'Wysłano. Dziękujemy!', offlineStatus:'Brak zasięgu. To stan z ostatniego razu.', expiredOn:d=>'wygasł '+d
 }};
 
+/* ---------- texts of page 1.7: the W-9 link, a price request, "I agree", extra work ---------- */
+Object.assign(STR.en, {
+  netPage:'No signal. Please try again when you have signal.', upApply:'Added. It goes out when you press Send at the end.', upSent:'Sent. We have it.', waitKeep:'No signal. It goes out by itself when you have signal. Please keep this page open.', ready:'Done', close:'Close',
+  w9For:y=>'We need a new W-9 for '+y+'.', w9Tip:'Fill it in and sign it. Then scan it here, or choose the file.', forYear:y=>'for '+y,
+  notW9:'This doesn’t look like a W-9. Is it the right file?', notCoiQ:'This doesn’t look like an insurance certificate. Is it the right file?', otherFile:'Choose another file', sendAnyway:'Send it anyway', taxMore:'Your W-9 is sent. One more question:', yourPhoto:n=>'Photo '+n, yourPage:n=>'Paper '+n,
+  askT:'Price request', askBy:d=>'Please answer by '+d, askCount:'Our own count', askListT:'What we need', askListN:'Please price it line by line, with the same sizes and quality.', supNote:'How many days until delivery, and how long is the price good?', askCountN:'The count is only to help you. Your price covers the whole job on the plans.', askPlansN:'Your price covers the whole job on the plans.',
+  askGo:'Send my price', askNoGo:'I can’t do this one', askNoQ:'You can’t do this one?', askNoWhy:'Tell us why, if you like', askNoSend:'Send', askNoDone:'Thank you for telling us.', askSent:d=>'You sent your price on '+d+'. You can send a new one.', askClosed:'This job is taken already. Thank you for your time.', askLate:'The day has passed, but you can still send your price.',
+  q1T:'Your price', lPrice:'Price for the whole job', q1Mat:'Is the material in your price?', matYes:'Yes, material and work', matNo:'No, only the work', addPaper:'Your proposal', addPaperS:'A photo or a PDF. If it is all in your proposal, you can leave the price empty.', addPaper2:'Add another page', ePrice:'Type your price, or add your proposal.', eMat:'Is the material in your price? Pick one.', ePriceBad:'We can’t read this price. Please type only the number.',
+  q2T:'What is not in your price?', q2Sub:'For example: permit, trash, delivery. Leave it empty if everything is in it.', lOut:'Not in my price', q2Miss:'Did we miss something in our count?',
+  q3T:'How long does it take?', q3Sub:'Work days for each visit.', visit:n=>'Visit '+n, vN:{rough:'Rough', finish:'Finish', under:'Underground', whole:'The whole job', hang:'Hanging', tape:'Taping and sanding', dig:'Digging', back:'Filling back', pour:'Pouring'}, daysW:'days', addVisit:'Add a visit', q3Call:'How many days ahead should we call you?', q3Note:'Anything else?',
+  askDone:'Thank you! We got your price.', askDone2:'We will look at it and call you if something is not clear.', askAgain:'Change my price',
+  agT:'Extra work', agOrder:'Order', agDays:n=>n===1?'1 more work day':n+' more work days', agText:'If this is right, type your name and press I AGREE. Then it is added to your job price.', agTextO:'If this is right, type your name and press I AGREE.', agName:'Your full name', agBtn:'I AGREE', agNo:'No, this is not right', agNoQ:'What is not right?', agDone:d=>'You agreed on '+d+'.', agCopy:'A copy is in your email.', agNoDone:'We got your answer. We will call you.', agClosed:'This page is closed. Please call us.', agChanged:'The price was changed just now. Please look again.', eAgName:'Type your full name.',
+  oShip:'Delivery', oTax:'Tax', oTotal:'Total', oDay:'Delivery day', oPay:'Last day to pay', oLate:'If we pay late', oRet:'Returns', oWar:'Warranty', oNote:'Note',
+  xJobs:'Your jobs with us', xBtn:'Extra work', xT:'Ask for extra work', xSub:'Write what is extra and your price. Please wait for our answer in writing before you start.', xWhat:'What is extra?', xWhatPh:'For example: 2 more outlets in the garage', xDays:'How many more work days?', xPhotos:'Photos', xAddPhoto:'Add photos', eWhat:'Write what is extra.', eXPrice:'Type your price.', xDone:'Sent. Please wait for our answer in writing before you start.',
+  maxFiles:n=>'You can add up to '+n+'.', goneFile:'Please add this file again.'
+});
+Object.assign(STR.es, {
+  netPage:'Sin señal. Inténtelo otra vez cuando tenga señal.', upApply:'Agregado. Se envía cuando toque Enviar al final.', upSent:'Enviado. Ya lo tenemos.', waitKeep:'Sin señal. Se enviará solo cuando tenga señal. Deje esta página abierta.', ready:'Listo', close:'Cerrar',
+  w9For:y=>'Necesitamos un W-9 nuevo para '+y+'.', w9Tip:'Llénelo y fírmelo. Después escanéelo aquí o elija el archivo.', forYear:y=>'para '+y,
+  notW9:'No parece un W-9. ¿Es el archivo correcto?', notCoiQ:'No parece un certificado de seguro. ¿Es el archivo correcto?', otherFile:'Elegir otro archivo', sendAnyway:'Enviarlo así', taxMore:'Su W-9 está enviado. Una pregunta más:', yourPhoto:n=>'Foto '+n, yourPage:n=>'Papel '+n,
+  askT:'Solicitud de precio', askBy:d=>'Responda antes del '+d, askCount:'Nuestro propio conteo', askListT:'Lo que necesitamos', askListN:'Ponga el precio línea por línea, con las mismas medidas y calidad.', supNote:'¿Cuántos días hasta la entrega y hasta cuándo vale el precio?', askCountN:'El conteo es solo para ayudarle. Su precio cubre todo el trabajo según los planos.', askPlansN:'Su precio cubre todo el trabajo según los planos.',
+  askGo:'Enviar mi precio', askNoGo:'No puedo hacer este', askNoQ:'¿No puede hacer este?', askNoWhy:'Díganos por qué, si quiere', askNoSend:'Enviar', askNoDone:'Gracias por avisarnos.', askSent:d=>'Envió su precio el '+d+'. Puede enviar uno nuevo.', askClosed:'Este trabajo ya está dado. Gracias por su tiempo.', askLate:'La fecha ya pasó, pero todavía puede enviar su precio.',
+  q1T:'Su precio', lPrice:'Precio por todo el trabajo', q1Mat:'¿El material está en su precio?', matYes:'Sí, material y trabajo', matNo:'No, solo el trabajo', addPaper:'Su propuesta', addPaperS:'Una foto o un PDF. Si todo está en su propuesta, puede dejar el precio vacío.', addPaper2:'Agregar otra página', ePrice:'Escriba su precio o agregue su propuesta.', eMat:'¿El material está en su precio? Elija una opción.', ePriceBad:'No podemos leer este precio. Escriba solo el número.',
+  q2T:'¿Qué no está en su precio?', q2Sub:'Por ejemplo: permiso, basura, entrega. Déjelo vacío si todo está incluido.', lOut:'No está en mi precio', q2Miss:'¿Nos faltó algo en el conteo?',
+  q3T:'¿Cuánto tiempo toma?', q3Sub:'Días de trabajo de cada visita.', visit:n=>'Visita '+n, vN:{rough:'Instalación básica (rough)', finish:'Terminación (finish)', under:'Bajo tierra', whole:'Todo el trabajo', hang:'Colgar', tape:'Encintar y lijar', dig:'Excavar', back:'Rellenar', pour:'Vaciar concreto'}, daysW:'días', addVisit:'Agregar una visita', q3Call:'¿Con cuántos días de anticipación le llamamos?', q3Note:'¿Algo más?',
+  askDone:'¡Gracias! Recibimos su precio.', askDone2:'Lo revisaremos y le llamaremos si algo no está claro.', askAgain:'Cambiar mi precio',
+  agT:'Trabajo extra', agOrder:'Pedido', agDays:n=>n===1?'1 día de trabajo más':n+' días de trabajo más', agText:'Si está bien, escriba su nombre y toque ESTOY DE ACUERDO. Después se suma al precio de su trabajo.', agTextO:'Si está bien, escriba su nombre y toque ESTOY DE ACUERDO.', agName:'Su nombre completo', agBtn:'ESTOY DE ACUERDO', agNo:'No, esto no está bien', agNoQ:'¿Qué no está bien?', agDone:d=>'Usted aceptó el '+d+'.', agCopy:'Hay una copia en su correo.', agNoDone:'Recibimos su respuesta. Le llamaremos.', agClosed:'Esta página está cerrada. Llámenos, por favor.', agChanged:'El precio se acaba de cambiar. Mírelo otra vez.', eAgName:'Escriba su nombre completo.',
+  oShip:'Entrega', oTax:'Impuesto', oTotal:'Total', oDay:'Día de entrega', oPay:'Último día para pagar', oLate:'Si pagamos tarde', oRet:'Devoluciones', oWar:'Garantía', oNote:'Nota',
+  xJobs:'Sus trabajos con nosotros', xBtn:'Trabajo extra', xT:'Pedir trabajo extra', xSub:'Escriba qué es extra y su precio. Espere nuestra respuesta por escrito antes de empezar.', xWhat:'¿Qué es extra?', xWhatPh:'Por ejemplo: 2 enchufes más en el garaje', xDays:'¿Cuántos días de trabajo más?', xPhotos:'Fotos', xAddPhoto:'Agregar fotos', eWhat:'Escriba qué es extra.', eXPrice:'Escriba su precio.', xDone:'Enviado. Espere nuestra respuesta por escrito antes de empezar.',
+  maxFiles:n=>'Puede agregar hasta '+n+'.', goneFile:'Agregue este archivo otra vez, por favor.'
+});
+Object.assign(STR.uk, {
+  netPage:'Немає зв’язку. Спробуйте ще раз, коли з’явиться зв’язок.', upApply:'Додано. Надішлеться, коли в кінці натиснете «Надіслати».', upSent:'Надіслано. Ми отримали.', waitKeep:'Немає зв’язку. Надішлеться саме, коли з’явиться зв’язок. Не закривайте цю сторінку.', ready:'Готово', close:'Закрити',
+  w9For:y=>'Нам потрібна нова форма W-9 на '+y+' рік.', w9Tip:'Заповніть її та підпишіть. Потім відскануйте тут або виберіть файл.', forYear:y=>'на '+y+' рік',
+  notW9:'Це не схоже на W-9. Це правильний файл?', notCoiQ:'Це не схоже на сертифікат страхування. Це правильний файл?', otherFile:'Вибрати інший файл', sendAnyway:'Усе одно надіслати', taxMore:'Вашу W-9 надіслано. Ще одне питання:', yourPhoto:n=>'Фото '+n, yourPage:n=>'Документ '+n,
+  askT:'Запит ціни', askBy:d=>'Дайте відповідь до '+d, askCount:'Наш власний підрахунок', askListT:'Що нам потрібно', askListN:'Дайте ціну на кожен рядок, з тими самими розмірами та якістю.', supNote:'За скільки днів доставка і до якого числа діє ціна?', askCountN:'Підрахунок лише для допомоги. Ваша ціна — за всю роботу за кресленнями.', askPlansN:'Ваша ціна — за всю роботу за кресленнями.',
+  askGo:'Надіслати мою ціну', askNoGo:'Не можу взятися', askNoQ:'Не можете взятися?', askNoWhy:'Напишіть чому, якщо хочете', askNoSend:'Надіслати', askNoDone:'Дякуємо, що повідомили.', askSent:d=>'Ви надіслали ціну '+d+'. Можна надіслати нову.', askClosed:'Цю роботу вже віддано. Дякуємо за ваш час.', askLate:'Термін минув, але ціну ще можна надіслати.',
+  q1T:'Ваша ціна', lPrice:'Ціна за всю роботу', q1Mat:'Матеріал входить у вашу ціну?', matYes:'Так, матеріал і робота', matNo:'Ні, тільки робота', addPaper:'Ваша пропозиція', addPaperS:'Фото або PDF. Якщо все є в пропозиції, ціну можна не писати.', addPaper2:'Додати ще сторінку', ePrice:'Напишіть ціну або додайте свою пропозицію.', eMat:'Матеріал входить у ціну? Виберіть варіант.', ePriceBad:'Не можемо прочитати цю ціну. Напишіть лише число.',
+  q2T:'Що не входить у вашу ціну?', q2Sub:'Наприклад: дозвіл, вивіз сміття, доставка. Залиште порожнім, якщо входить усе.', lOut:'Не входить у мою ціну', q2Miss:'Чи ми щось пропустили в підрахунку?',
+  q3T:'Скільки часу це займе?', q3Sub:'Робочі дні на кожен приїзд.', visit:n=>'Приїзд '+n, vN:{rough:'Чорнова робота (rough)', finish:'Чистова робота (finish)', under:'Під землею', whole:'Уся робота', hang:'Монтаж листів', tape:'Шпаклювання', dig:'Копання', back:'Засипка', pour:'Заливка'}, daysW:'днів', addVisit:'Додати приїзд', q3Call:'За скільки днів вам подзвонити?', q3Note:'Щось іще?',
+  askDone:'Дякуємо! Ми отримали вашу ціну.', askDone2:'Ми її переглянемо й зателефонуємо, якщо щось буде незрозуміло.', askAgain:'Змінити мою ціну',
+  agT:'Додаткова робота', agOrder:'Замовлення', agDays:n=>'ще '+n+' '+plUk(n,'робочий день','робочі дні','робочих днів'), agText:'Якщо все правильно, напишіть своє ім’я та натисніть ПОГОДЖУЮСЬ. Тоді це додасться до ціни вашої роботи.', agTextO:'Якщо все правильно, напишіть своє ім’я та натисніть ПОГОДЖУЮСЬ.', agName:'Ваше ім’я та прізвище', agBtn:'ПОГОДЖУЮСЬ', agNo:'Ні, тут щось не так', agNoQ:'Що не так?', agDone:d=>'Ви погодилися '+d+'.', agCopy:'Копія є у вашій пошті.', agNoDone:'Ми отримали вашу відповідь. Ми вам зателефонуємо.', agClosed:'Цю сторінку закрито. Зателефонуйте нам.', agChanged:'Ціну щойно змінили. Подивіться ще раз.', eAgName:'Напишіть ім’я та прізвище.',
+  oShip:'Доставка', oTax:'Податок', oTotal:'Разом', oDay:'День доставки', oPay:'Останній день оплати', oLate:'Якщо ми заплатимо пізніше', oRet:'Повернення', oWar:'Гарантія', oNote:'Примітка',
+  xJobs:'Ваші роботи з нами', xBtn:'Додаткова робота', xT:'Попросити додаткову роботу', xSub:'Напишіть, що додатково, і свою ціну. Дочекайтеся нашої письмової відповіді, перш ніж починати.', xWhat:'Що додатково?', xWhatPh:'Наприклад: ще 2 розетки в гаражі', xDays:'Скільки ще робочих днів?', xPhotos:'Фото', xAddPhoto:'Додати фото', eWhat:'Напишіть, що додатково.', eXPrice:'Напишіть свою ціну.', xDone:'Надіслано. Дочекайтеся нашої письмової відповіді, перш ніж починати.',
+  maxFiles:n=>'Можна додати до '+n+'.', goneFile:'Додайте цей файл ще раз.'
+});
+Object.assign(STR.pl, {
+  netPage:'Brak zasięgu. Spróbuj ponownie, gdy wróci zasięg.', upApply:'Dodano. Zostanie wysłane, gdy na końcu naciśniesz „Wyślij”.', upSent:'Wysłano. Mamy to.', waitKeep:'Brak zasięgu. Wyśle się samo, gdy wróci zasięg. Nie zamykaj tej strony.', ready:'Gotowe', close:'Zamknij',
+  w9For:y=>'Potrzebujemy nowego W-9 na rok '+y+'.', w9Tip:'Wypełnij i podpisz. Potem zeskanuj tutaj albo wybierz plik.', forYear:y=>'na rok '+y,
+  notW9:'To nie wygląda na W-9. Czy to właściwy plik?', notCoiQ:'To nie wygląda na certyfikat ubezpieczenia. Czy to właściwy plik?', otherFile:'Wybierz inny plik', sendAnyway:'Wyślij mimo to', taxMore:'Twój W-9 jest wysłany. Jeszcze jedno pytanie:', yourPhoto:n=>'Zdjęcie '+n, yourPage:n=>'Dokument '+n,
+  askT:'Prośba o cenę', askBy:d=>'Prosimy o odpowiedź do '+d, askCount:'Nasze własne wyliczenie', askListT:'Czego potrzebujemy', askListN:'Prosimy o cenę dla każdej pozycji, te same wymiary i jakość.', supNote:'Za ile dni dostawa i do kiedy cena jest ważna?', askCountN:'Wyliczenie ma tylko pomóc. Twoja cena obejmuje całą pracę według planów.', askPlansN:'Twoja cena obejmuje całą pracę według planów.',
+  askGo:'Wyślij moją cenę', askNoGo:'Nie mogę się tego podjąć', askNoQ:'Nie możesz się tego podjąć?', askNoWhy:'Napisz dlaczego, jeśli chcesz', askNoSend:'Wyślij', askNoDone:'Dziękujemy za informację.', askSent:d=>'Cena wysłana '+d+'. Możesz wysłać nową.', askClosed:'Ta praca jest już zlecona. Dziękujemy za Twój czas.', askLate:'Termin minął, ale nadal możesz wysłać cenę.',
+  q1T:'Twoja cena', lPrice:'Cena za całą pracę', q1Mat:'Czy materiał jest w cenie?', matYes:'Tak, materiał i robocizna', matNo:'Nie, tylko robocizna', addPaper:'Twoja oferta', addPaperS:'Zdjęcie albo PDF. Jeśli wszystko jest w ofercie, możesz zostawić cenę pustą.', addPaper2:'Dodaj kolejną stronę', ePrice:'Wpisz cenę albo dodaj swoją ofertę.', eMat:'Czy materiał jest w cenie? Wybierz jedną odpowiedź.', ePriceBad:'Nie możemy odczytać tej ceny. Wpisz samą liczbę.',
+  q2T:'Czego nie ma w Twojej cenie?', q2Sub:'Na przykład: pozwolenie, wywóz śmieci, dostawa. Zostaw puste, jeśli wszystko jest w cenie.', lOut:'Nie ma w mojej cenie', q2Miss:'Czy czegoś brakuje w naszym wyliczeniu?',
+  q3T:'Ile to potrwa?', q3Sub:'Dni robocze na każdy przyjazd.', visit:n=>'Przyjazd '+n, vN:{rough:'Stan surowy (rough)', finish:'Wykończenie (finish)', under:'Pod ziemią', whole:'Cała praca', hang:'Montaż płyt', tape:'Szpachlowanie', dig:'Wykop', back:'Zasypka', pour:'Zalewanie'}, daysW:'dni', addVisit:'Dodaj przyjazd', q3Call:'Ile dni wcześniej mamy zadzwonić?', q3Note:'Coś jeszcze?',
+  askDone:'Dziękujemy! Mamy Twoją cenę.', askDone2:'Przejrzymy ją i zadzwonimy, jeśli coś będzie niejasne.', askAgain:'Zmień moją cenę',
+  agT:'Dodatkowa praca', agOrder:'Zamówienie', agDays:n=>n===1?'1 dzień roboczy więcej':n+' dni roboczych więcej', agText:'Jeśli wszystko się zgadza, wpisz imię i nazwisko i naciśnij ZGADZAM SIĘ. Wtedy dodamy to do ceny Twojej pracy.', agTextO:'Jeśli wszystko się zgadza, wpisz imię i nazwisko i naciśnij ZGADZAM SIĘ.', agName:'Imię i nazwisko', agBtn:'ZGADZAM SIĘ', agNo:'Nie, coś się nie zgadza', agNoQ:'Co się nie zgadza?', agDone:d=>'Zgoda z dnia '+d+'.', agCopy:'Kopia jest w Twoim e-mailu.', agNoDone:'Mamy Twoją odpowiedź. Zadzwonimy.', agClosed:'Ta strona jest zamknięta. Zadzwoń do nas.', agChanged:'Cena właśnie się zmieniła. Spójrz jeszcze raz.', eAgName:'Wpisz imię i nazwisko.',
+  oShip:'Dostawa', oTax:'Podatek', oTotal:'Razem', oDay:'Dzień dostawy', oPay:'Ostatni dzień płatności', oLate:'Jeśli zapłacimy później', oRet:'Zwroty', oWar:'Gwarancja', oNote:'Uwaga',
+  xJobs:'Twoje prace u nas', xBtn:'Dodatkowa praca', xT:'Poproś o dodatkową pracę', xSub:'Napisz, co jest dodatkowe, i podaj cenę. Poczekaj na naszą odpowiedź na piśmie, zanim zaczniesz.', xWhat:'Co jest dodatkowe?', xWhatPh:'Na przykład: 2 dodatkowe gniazdka w garażu', xDays:'Ile dni roboczych więcej?', xPhotos:'Zdjęcia', xAddPhoto:'Dodaj zdjęcia', eWhat:'Napisz, co jest dodatkowe.', eXPrice:'Wpisz swoją cenę.', xDone:'Wysłano. Poczekaj na naszą odpowiedź na piśmie, zanim zaczniesz.',
+  maxFiles:n=>'Możesz dodać do '+n+'.', goneFile:'Dodaj ten plik jeszcze raz.'
+});
+
 /* =========================================================
    HELPERS
    ========================================================= */
+function money(v) {
+  if (v === '' || v == null) return null;
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  const s = String(v).replace(/[\u2212\u2013]/g, '-').trim(), parts = s.match(/\d[\d.,'’\s\u00a0\u202f]*\d|\d/g) || [];
+  if (parts.length !== 1) return null;                     // "12-5" is not an amount
+  let t = parts[0].replace(/['’\s\u00a0\u202f]/g, '');
+  const c = t.lastIndexOf(','), d = t.lastIndexOf('.');
+  if (c >= 0 && d >= 0) t = c > d ? t.replace(/\./g, '').replace(',', '.') : t.replace(/,/g, '');
+  else if (c >= 0) t = /^\d{1,3}(,\d{3})+$/.test(t) ? t.replace(/,/g, '') : (t.match(/,/g).length === 1 && t.length - c <= 3) ? t.replace(',', '.') : t.replace(/,/g, '');
+  else if ((t.match(/\./g) || []).length > 1) t = /^\d{1,3}(\.\d{3})+$/.test(t) ? t.replace(/\./g, '') : '';
+  if (t === '' || isNaN(Number(t))) return null;
+  const n = Number(t), at = s.indexOf(parts[0]), pre = s.slice(0, at);
+  return /-\s*[$]?\s*$/.test(pre) || /^\s*[(-]/.test(pre) || (/\(\s*[$]?\s*$/.test(pre) && /^\s*\)/.test(s.slice(at + parts[0].length))) ? -n : n;
+}
+function moneyJob(v) { if (typeof v === 'number') return money(v); const m = String(v == null ? '' : v).trim().match(/^\$?\s*(\d{1,3}(?:\.\d{3})+)\s*\$?$/); return m ? Number(m[1].replace(/\./g, '')) : money(v); }
+const r2 = v => Math.round((Number(v) || 0) * 100) / 100;
+function usd(n, short) { if (n == null || n === '' || isNaN(n)) return ''; const v = r2(n), cents = !short || Math.abs(v % 1) > 0.004; return (v < 0 ? '−$' : '$') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 }); }
 const $ = id => document.getElementById(id);
 function ls(k, v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){ return null; } }
 function lj(k){ try{ return JSON.parse(ls(k) || 'null'); }catch(e){ return null; } }
@@ -584,7 +703,7 @@ async function api(action, payload, timeout){
 function errText(e){
   if(!e) return t('serverErr');
   if(e.net) return t('noNet');
-  return ({busy:t('busyErr'), too_big:t('tooBig'), bad_type:t('badType'), bad_link:t('badLink'), need_email:t('eEmail'), need_phone:t('ePhone'), need_trade:t('eTrade'), need_name:t('eCompany')})[e.code] || t('serverErr');
+  return ({busy:t('busyErr'), too_big:t('tooBig'), bad_type:t('badType'), bad_link:t('badLink'), gone:t('goneFile'), no_price:t('ePrice'), file_missing:t('goneFile'), need_email:t('eEmail'), need_phone:t('ePhone'), need_trade:t('eTrade'), need_name:t('eCompany')})[e.code] || t('serverErr');
 }
 
 /* ---------- files kept on the phone until sent (IndexedDB) ---------- */
@@ -617,18 +736,20 @@ const S = {
   A:{refs:['','',''], trades:[]}, docs:{}, sid:'', cid:'', step:'type', returnTo:'', hp:'',
   mode:'apply',                       // apply = new application · finish = sending missing documents later
   fdocs:{}, fsid:'', fcid:'', fdoc:'', ftaxClass:'', fstep:'',
+  Q:{t:''}, qdocs:{}, G:{t:''}, X:null, xdocs:{}, openDoc:'', redraw:null,          // ask = a price request · agree = "I agree" · extra = extra work
   token:ls('bpp_token') || '', status:lj('bpp_status'), lists:null, sending:false
 };
-function docs(){ return S.mode === 'finish' ? S.fdocs : S.docs; }
-function dkey(doc){ return (S.mode === 'finish' ? 'fin:' : 'app:') + doc; }
-function sidNow(){ return S.mode === 'finish' ? S.fsid : S.sid; }
+function docs(){ return S.mode === 'finish' ? S.fdocs : S.mode === 'ask' ? S.qdocs : S.mode === 'extra' ? S.xdocs : S.docs; }
+function dkey(doc){ return (MODE[S.mode] || 'app:') + doc; }
+function sidNow(){ return S.mode === 'finish' ? S.fsid : S.mode === 'ask' ? S.Q.sid : S.mode === 'extra' ? S.X.sid : S.sid; }
 function saveDraft(){
+  if(S.mode === 'ask') return askDraft();
   if(S.mode !== 'apply') return;
   const d = {}; for(const k in S.docs){ const x = S.docs[k]; if(x) d[k] = {name:x.name, size:x.size, pages:x.pages, mime:x.mime, thumb:x.thumb||'', fileId:x.fileId||'', read:x.read||null, status:x.status === 'ok' ? 'ok' : 'wait'}; }
-  ls('bpp_draft', JSON.stringify({A:S.A, docs:d, sid:S.sid, cid:S.cid, step:S.step, at:Date.now()}));
+  ls('bpp_draft', JSON.stringify({A:Object.assign({}, S.A, {ein:''}), docs:d, sid:S.sid, cid:S.cid, step:S.step, at:Date.now()}));
 }
 function loadDraft(){
-  const d = lj('bpp_draft'); if(!d || !d.A) return false;
+  const d = lj('bpp_draft'); if(!d || !d.A) return false; delete d.A.ein;
   S.A = Object.assign({refs:['','',''], trades:[]}, d.A); S.docs = d.docs || {}; S.sid = d.sid || rid(); S.cid = d.cid || ''; S.step = d.step || 'type';
   if(S.step === 'w9') S.step = 'ein';                // W-9 now sits on the EIN screen (page 1.3)
   if(d.A.trade && !d.A.trades){ if(d.A.trade === '__other') S.A.otherOn = true; else S.A.trades = [d.A.trade]; delete S.A.trade; }   // drafts from page 1.1
@@ -660,13 +781,15 @@ function applyText(){
 document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => sheet(t('langTitle'), '', LANGS.map(l => ({label:LANG_NAME[l], kind:l === lang ? 'primary' : '', fn:() => setLang(l)}))));
 function setLang(l){
   lang = l; ls('bpp_lang', l); applyText(); loadLists();
-  if(cur === 'step') renderStep(); else if(cur === 'done') renderDone(); else if(cur === 'status') renderStatus(); else if(cur === 'pages') renderPages();
+  if(cur === 'step') renderStep(); else if(cur === 'link' && S.redraw) S.redraw(); else if(cur === 'done') renderDone(); else if(cur === 'status') renderStatus(); else if(cur === 'pages') renderPages();
 }
 
 /* =========================================================
    QUESTIONS — one per screen
    ========================================================= */
 function stepList(){
+  if(S.mode === 'ask') return S.Q && S.Q.r && S.Q.r.sup ? ['q1','q2'] : ['q1','q2','q3'];
+  if(S.mode === 'extra') return ['x1'];
   if(S.mode === 'finish') return S.fdoc === 'w9' ? ['w9','taxclass'] : [S.fdoc];
   const a = S.A, s = ['type','trade'];
   if(a.type === 'supplier') s.push('materials');
@@ -824,6 +947,7 @@ const STEPS = {
   w9:{ q:'qW9', sub:'subW9', doc:'w9', render(b){ docStep(b, 'w9'); }, check:() => '' },
 
   taxclass:{ q:'qTaxClass', render(b){
+    if(S.mode === 'finish') b.insertBefore(el('p', {class:'sub', style:'margin-bottom:2px;color:var(--green-dk);font-weight:650', text:'✓ ' + t('taxMore')}), b.firstChild);
     const cur_ = S.mode === 'finish' ? S.ftaxClass : S.A.taxClass;
     const auto = S.mode === 'finish' ? S.ftaxAuto : S.A.taxAuto;
     const rd = (docs().w9 || {}).read;
@@ -850,7 +974,7 @@ function renderStep(){
   const list = stepList();
   if(!list.includes(S.step)) S.step = list[0];
   const i = list.indexOf(S.step), def = STEPS[S.step];
-  $('prog').style.width = (S.mode === 'finish' ? 100 * (i + 1) / list.length : 100 * (i + 1) / Math.max(list.length, 14)) + '%';
+  $('prog').style.width = (S.mode !== 'apply' ? 100 * (i + 1) / list.length : 100 * (i + 1) / Math.max(list.length, 14)) + '%';
   const b = $('stepBody'); b.innerHTML = '';
   b.appendChild(el('h2', {class:'q', text:t(typeof def.q === 'function' ? def.q() : def.q)}));
   if(def.sub) b.appendChild(el('p', {class:'sub', text:t(typeof def.sub === 'function' ? def.sub() : def.sub)}));
@@ -858,11 +982,12 @@ function renderStep(){
   // bottom buttons
   const nb = $('btnNext'), sk = $('btnSkip');
   const last = i === list.length - 1;
-  nb.textContent = (S.step === 'review' || (S.mode === 'finish' && last)) ? t('send') : t('next');
+  nb.textContent = S.mode === 'finish' ? (last && S.step !== 'taxclass' ? t('ready') : t('next')) : (S.step === 'review' || (S.mode !== 'apply' && last)) ? t('send') : t('next');
   let showNext = true, skip = '';
   if(def.choice && !def.choice()) showNext = false;
   if(def.doc){
     const d = docs()[def.doc];
+    if(S.mode === 'finish') showNext = !!d && d.status === 'sent';
     if(!d){ showNext = false; if(S.mode === 'apply') skip = def.doc === 'license' ? t('skip') : t('skipLater'); }
   }
   if(S.step === 'taxclass' && S.mode === 'finish') showNext = true;
@@ -877,12 +1002,15 @@ function go(dir){
   if(dir > 0){
     const def = STEPS[S.step], err = def.check();
     if(err){ if(Array.isArray(err)) fieldErr(err[0], t(err[1])); else toast(t(err)); return; }
-    if(S.mode === 'finish' && i === list.length - 1){ finishSend(); return; }
+    if(S.mode === 'finish' && i === list.length - 1){ if(S.step === 'taxclass') finishTax(); else showStatus(); return; }
+    if(S.mode === 'ask' && i === list.length - 1){ askSend(); return; }
+    if(S.mode === 'extra'){ extraSend(); return; }
     if(S.step === 'review'){ submit(); return; }
     if(S.returnTo === 'review' && S.step !== 'type'){ S.returnTo = ''; S.step = 'review'; saveDraft(); renderStep(); return; }
     S.step = stepList()[i + 1];
   } else {
-    if(S.mode === 'finish'){ if(i <= 0){ showStatus(); return; } S.step = list[i - 1]; renderStep(); return; }
+    if(S.mode === 'finish' || S.mode === 'extra'){ showStatus(); return; }
+    if(S.mode === 'ask' && i <= 0){ renderAsk(); return; }
     if(i <= 0){ showWelcome(); return; }
     S.step = list[i - 1];
   }
@@ -936,7 +1064,9 @@ function docStep(b, doc){
     b.appendChild(el('p', {class:'sub', style:'margin-bottom:8px', text:t('coiRoles')}));
     b.appendChild(el('button', {class:'mini', type:'button', style:'margin-bottom:14px', text:'✉️ ' + t('sendAgent'), onclick:sendToAgent}));
   }
-  if(doc === 'w9') b.appendChild(el('p', {class:'sub', style:'margin-top:-6px'}, el('a', {href:W9_URL, target:'_blank', rel:'noopener', text:t('getW9')})));
+  if(doc === 'w9' && S.mode === 'finish' && S.status){ if(S.status.company) b.appendChild(el('p', {class:'sub', style:'margin-top:-6px;font-weight:650;color:var(--ink)', text:S.status.company})); if(S.status.w9y && !(S.fdocs.w9 && S.fdocs.w9.status === 'sent')) b.appendChild(el('div', {class:'note', text:t('w9For', S.status.w9y)})); }
+  if(doc === 'w9' && !docs().w9) b.appendChild(el('p', {class:'sub', style:'margin-top:-6px', text:t('w9Tip')}));
+  if(doc === 'w9' && !docs().w9) b.appendChild(el('p', {class:'sub', style:'margin-top:-6px'}, el('a', {href:W9_URL, target:'_blank', rel:'noopener', text:t('getW9')})));
   const d = docs()[doc];
   if(!d){
     b.appendChild(el('div', {class:'opts'},
@@ -949,7 +1079,8 @@ function docStep(b, doc){
   const lines = el('div', {class:'lines'});
   docLines(doc, d).forEach(([k, txt]) => lines.appendChild(el('div', {class:'ln ' + k},
     k === 'busy' ? el('span', {class:'spin'}) : el('span', {class:'b', text:k === 'ok' ? '✓' : k === 'bad' ? '✕' : '!'}), el('span', {text:txt}))));
-  const btns = el('div', {class:'minirow'},
+  const sent = d.status === 'sent', ask = d.status === 'ask';
+  const btns = sent ? null : ask ? el('div', {class:'minirow'}, el('button', {class:'mini', type:'button', text:t('otherFile'), onclick:() => sheet(t('otherFile'), '', [{label:t('takePhoto'), fn:() => startCapture(doc, 'camera')}, {label:t('chooseFile'), fn:() => startCapture(doc, 'file')}])}), el('button', {class:'mini', type:'button', style:'background:var(--card);border:1px solid var(--line)', text:t('sendAnyway'), onclick:() => finishNow(doc)})) : d.status === 'uploading' && S.mode === 'finish' ? null : el('div', {class:'minirow'},
     (d.status === 'wait' || d.status === 'error') ? el('button', {class:'mini', type:'button', text:t('retry'), onclick:() => upload(doc)}) : null,
     el('button', {class:'mini', type:'button', text:t('replace'), onclick:() => sheet(t('replace'), '', [{label:t('takePhoto'), fn:() => startCapture(doc, 'camera')}, {label:t('chooseFile'), fn:() => startCapture(doc, 'file')}])}),
     el('button', {class:'mini', type:'button', style:'color:var(--danger);background:#fbecec', text:t('remove'), onclick:() => removeDoc(doc)}));
@@ -959,12 +1090,14 @@ function docStep(b, doc){
 }
 function docLines(doc, d){
   const out = [];
-  if(d.status === 'uploading') out.push(['busy', doc === 'coi' ? t('checking') : t('uploading')]);
-  else if(d.status === 'wait') out.push(['warn', t('waitSignal')]);
+  if(d.status === 'uploading') out.push(['busy', S.mode === 'finish' ? t('sending') : doc === 'coi' ? t('checking') : t('uploading')]);
+  else if(d.status === 'ask') out.push(['warn', t(doc === 'coi' ? 'notCoiQ' : 'notW9')]);
+  else if(d.status === 'wait') out.push(['warn', S.mode === 'finish' ? t('waitKeep') : t('waitSignal')]);
   else if(d.status === 'error') out.push(['bad', d.err || t('serverErr')]);
   else {
-    out.push(['ok', t('uploaded')]);
+    out.push(['ok', d.status === 'sent' ? t('upSent') : t('upApply')]);
     const r = d.read;
+    if(doc === 'w9' && S.mode === 'apply' && r && r.status === 'ok' && r.isW9 === false) out.push(['warn', t('notW9')]);
     if(doc === 'w9' && r && r.status === 'ok' && r.tinFound) out.push(['ok', t('tinOk')]);
     if(doc === 'coi' && r && r.status === 'ok'){
       if(!r.isCoi) out.push(['warn', t('coiNotCoi')]);
@@ -991,22 +1124,28 @@ async function removeDoc(doc){
 }
 async function setDoc(doc, blob, meta){
   if(blob.size > MAX_MB * 1048576){ toast(t('tooBig'), 5000); show('step'); renderStep(); return; }
-  const d = {name:meta.name || ({coi:'COI', license:'License', w9:'W-9'}[doc] + '.pdf'), size:blob.size, pages:meta.pages || 0, mime:blob.type || 'application/pdf',
+  if(S.mode === 'finish'){ S.fsid = rid(); S.fcid = rid(); S.ftaxClass = undefined; S.ftaxAuto = ''; }      // another file is another sending
+  const d = {name:meta.name || (({coi:'COI', license:'License', w9:'W-9'}[doc] || 'Paper') + '.pdf'), size:blob.size, pages:meta.pages || 0, mime:blob.type || 'application/pdf',
              thumb:meta.thumb || '', status:'uploading', fileId:'', read:null};
   docs()[doc] = d; mem[dkey(doc)] = blob; await idbPut(dkey(doc), blob);
   saveDraft(); show('step'); renderStep();
   upload(doc);
 }
 async function upload(doc){
-  const ds = docs(), d = ds[doc]; if(!d) return;
+  let later = false;
+  const ds = docs(), d = ds[doc], mode = S.mode, key = dkey(doc); if(!d) return;
+  if(mode === 'finish' && d.fileId) return finishNow(doc);
   d.status = 'uploading'; d.err = ''; refreshDoc(doc);
   try{
-    const blob = mem[dkey(doc)] || await idbGet(dkey(doc));
+    const blob = mem[key] || await idbGet(key);
     if(!blob) throw {code:'gone'};
     const data = await blobToB64(blob);
-    const r = await api('p_upload', {sid:sidNow(), doc, mime:blob.type || 'application/pdf', data}, 150000);
+    const link = mode === 'ask' ? {q:S.Q.t} : mode === 'finish' ? {t:S.token, fin:1, cid:S.fcid, lang} : mode === 'extra' ? {t:S.token} : {};
+    const r = await api('p_upload', Object.assign({sid:sidNow(), doc:kindOf(doc), mime:blob.type || 'application/pdf', data}, link), 180000);
     if(ds[doc] !== d) return;
     d.fileId = r.fileId; d.read = r.read || null; d.status = 'ok';
+    if(kindOf(doc) === 'w9' && mode === 'apply') idbDel(key);            // it is with us now: the form with the tax number doesn't stay on his phone
+    if(mode === 'finish'){ if(r.sent) finGot(d, r); else if(wrongPaper(doc, d.read)) d.status = 'ask'; else later = true; }
     if(doc === 'w9' && d.read && d.read.taxClass){            // W-9 read: tax type pre-selected, they just confirm
       if(S.mode === 'finish'){ if(!S.ftaxClass){ S.ftaxClass = d.read.taxClass; S.ftaxAuto = d.read.taxClass; } }
       else if(!S.A.taxClass){ S.A.taxClass = d.read.taxClass; S.A.taxAuto = d.read.taxClass; }
@@ -1017,10 +1156,12 @@ async function upload(doc){
     else if(e && e.code === 'gone'){ delete ds[doc]; }
     else { d.status = 'error'; d.err = errText(e); }
   }
+  if(later && S.mode === 'finish') return finishNow(doc);
   saveDraft(); refreshDoc(doc);
 }
 function refreshDoc(doc){
   if(cur !== 'step') return;
+  const fl = $('filelist'); if(fl && (S.mode === 'ask' || S.mode === 'extra')){ fl._draw(); return; }
   const box = $('docbox_' + doc);
   if(box && S.step === 'ein'){ box.innerHTML = ''; docStep(box, doc); const eb = $('einbox'); if(eb) einBox(eb); return; }
   if(S.step === doc || S.step === 'review' || (doc === 'w9' && S.step === 'taxclass')) renderStep();
@@ -1254,7 +1395,7 @@ async function submit(){
     for(let tries = 0; tries < 2 && !r; tries++){
       try{ r = await api('p_submit', payload(), 120000); }
       catch(e){
-        if(e.code === 'file_missing' && e.doc && S.docs[e.doc] && tries === 0){ S.docs[e.doc].fileId = ''; S.docs[e.doc].status = 'wait'; await upload(e.doc); if(S.docs[e.doc].status !== 'ok') throw {net:true}; continue; }
+        if(e.code === 'file_missing' && e.doc && S.docs[e.doc] && tries === 0){ S.docs[e.doc].fileId = ''; S.docs[e.doc].status = 'wait'; await upload(e.doc); if(!S.docs[e.doc]){ S.step = e.doc === 'w9' ? 'ein' : e.doc; renderStep(); throw {code:'gone'}; } if(S.docs[e.doc].status !== 'ok') throw {net:true}; continue; }
         throw e;
       }
     }
@@ -1301,11 +1442,14 @@ async function showStatus(){
     if(e.code === 'bad_link'){ S.status = {bad:true}; ls('bpp_status', null); }
     else S.statusOffline = true;
   }
-  if(cur === 'status') renderStatus();
+  if(cur !== 'status') return;
+  if(S.openDoc && S.status && !S.status.bad && !S.statusOffline){ const d = S.openDoc; S.openDoc = ''; startFinish(d); return; }      // the link in the email opens right on the W-9
+  renderStatus();
 }
 function renderStatus(loading){
   const b = $('statusBody'); b.innerHTML = '';
   const st = S.status;
+  if(!loading && !st && S.statusOffline){ b.append(el('p', {class:'lead', style:'margin-top:30px', text:t('netPage')}), el('button', {class:'btn primary', type:'button', text:t('retry'), onclick:() => showStatus()})); return; }
   if(loading || !st){ b.appendChild(el('div', {style:'display:flex;justify-content:center;margin-top:60px'}, el('span', {class:'spin lg'}))); return; }
   if(st.bad){
     b.appendChild(el('p', {class:'lead', style:'margin-top:30px', text:t('badLink')}));
@@ -1322,10 +1466,12 @@ function renderStatus(loading){
     el('span', {class:'tx'}, el('span', {class:'l', text:label}), sub ? el('span', {class:'s', text:sub}) : null),
     btnText ? el('button', {class:'mini', type:'button', text:btnText, onclick:fn}) : null);
   if(isC){
+    if(!miss.length) jobsCard(b);
     if(miss.length){
       b.appendChild(el('div', {class:'rvh', text:t('stNeeded')}));
-      b.appendChild(el('div', {class:'sl'}, miss.map(k => item('📄', t('docNames')[k], k === 'coi_expired' && st.coiExp ? t('expiredOn', fmtDate(st.coiExp)) : '', true, t('stAdd'), () => startFinish(k === 'w9' ? 'w9' : 'coi')))));
+      b.appendChild(el('div', {class:'sl'}, miss.map(k => item('📄', t('docNames')[k], k === 'coi_expired' && st.coiExp ? t('expiredOn', fmtDate(st.coiExp)) : k === 'w9' && st.w9y ? t('forYear', st.w9y) : '', true, t('stAdd'), () => startFinish(k === 'w9' ? 'w9' : 'coi')))));
     }
+    if(miss.length) jobsCard(b);
     const onfile = [], extra = [];
     if(!miss.some(k => /^coi/.test(k)) && !st.coiNA) onfile.push(item('✅', t('docNames').coi, st.coiExp ? t('stUntil', fmtDate(st.coiExp)) : '', false, t('stNew'), () => startFinish('coi')));
     if(!miss.includes('w9')) onfile.push(item('✅', t('docNames').w9, '', false, t('stNew'), () => startFinish('w9')));
@@ -1372,23 +1518,9 @@ function detailsCard(b){
 }
 function forgetPartner(){ S.token = ''; S.det = null; S.status = null; ls('bpp_token', null); ls('bpp_status', null); ls('bpp_done', null); }
 function startFinish(doc){
-  S.mode = 'finish'; S.fdoc = doc; S.fdocs = {}; S.fsid = rid(); S.fcid = ''; S.ftaxClass = undefined; S.ftaxAuto = ''; S.step = doc;
+  S.mode = 'finish'; S.fdoc = doc; S.fdocs = {}; S.fsid = rid(); S.fcid = rid(); S.ftaxClass = undefined; S.ftaxAuto = ''; S.step = doc;
   ['coi','license','w9'].forEach(k => { idbDel('fin:' + k); delete mem['fin:' + k]; });
   renderStep();
-}
-async function finishSend(){
-  const d = S.fdocs[S.fdoc];
-  if(!d){ toast(t('eChoice')); return; }
-  if(S.sending) return; S.sending = true; busy(true, t('sending'));
-  try{
-    if(d.status !== 'ok'){ await upload(S.fdoc); if(S.fdocs[S.fdoc].status !== 'ok') throw S.fdocs[S.fdoc].status === 'wait' ? {net:true} : {code:'upload'}; }
-    if(!S.fcid) S.fcid = rid();
-    const r = await api('p_finish', {t:S.token, sid:S.fsid, cid:S.fcid, lang, files:{[S.fdoc]:[S.fdocs[S.fdoc].fileId]}, taxClass:S.fdoc === 'w9' ? (S.ftaxClass || '') : ''}, 120000);
-    Object.assign(S.status || (S.status = {}), {missing:r.missing, has:r.has, coiExp:r.coiExp}); ls('bpp_status', JSON.stringify(S.status));
-    ['coi','license','w9'].forEach(k => { idbDel('fin:' + k); delete mem['fin:' + k]; }); S.fdocs = {};
-    busy(false); S.mode = 'apply'; show('status'); renderStatus(); toast('✓ ' + t('sentOk'));
-  }catch(e){ busy(false); toast(errText(e), 6000); }
-  finally{ S.sending = false; busy(false); }
 }
 function askEin(){
   const s = $('sheet'); s.innerHTML = '';
@@ -1402,6 +1534,181 @@ function askEin(){
       catch(e){ toast(errText(e), 6000); } finally{ busy(false); }
     }}), el('button', {class:'btn secondary', text:t('cancel'), onclick:closeSheet}));
   $('sheetWrap').classList.add('on'); setTimeout(() => inp.focus(), 100);
+}
+
+/* =========================================================
+   PAGE 1.7 — a price request (#q=…), "I agree" (#a=…), extra work from his own page
+   ========================================================= */
+const kindOf = doc => String(doc).replace(/^(bid|photo)\d$/, '$1'), MODE = {ask:'q:', extra:'x:', finish:'fin:', apply:'app:'};
+// "45k" · "18.500" · "45 700,50"
+function priceOf(v){ const m = String(v || '').trim().match(/^\$?\s*(\d+(?:[.,]\d)?)\s*[kK]$/); return m ? Math.round(Number(m[1].replace(',', '.')) * 1000) : moneyJob(v); }
+function tradeIn(v){ const x = ['contractor','supplier'].reduce((r, k) => r || tradeList(k).find(o => o.v === v), null); return x ? x.l : v; }
+function amount(b, o){                                   // a big money box with what we understood under it
+  const inp = el('input', {id:'f_' + o.key, inputmode:'decimal', autocomplete:'off', maxlength:'20', enterkeyhint:'done'}), see = el('div', {class:'see'}), er = el('div', {class:'err'});
+  inp.value = o.get() || ''; const tell = () => { const n = priceOf(inp.value); see.textContent = n > 0 && String(n) !== inp.value.trim() && usd(n, 1).slice(1) !== inp.value.trim() ? '= ' + usd(n, 1) : ''; };
+  inp.addEventListener('input', () => { o.set(inp.value); saveDraft(); w.classList.remove('bad'); er.textContent = ''; tell(); });
+  const w = el('div', {class:'fld', 'data-key':o.key}, el('label', {for:'f_' + o.key, text:o.label}), el('div', {class:'amt'}, el('span', {text:'$'}), inp), see, er);
+  b.appendChild(w); tell(); return inp;
+}
+function pickOne(b, items, get, set){                    // two or three big choices, without jumping to the top
+  const wrap = el('div', {class:'opts'}), draw = () => wrap.querySelectorAll('.opt').forEach((x, i) => { const on = items[i].v === get(); x.classList.toggle('on', on); x.querySelector('.ck').textContent = on ? '✓' : ''; });
+  items.forEach(it => wrap.appendChild(el('button', {class:'opt', type:'button', onclick:() => { set(it.v); saveDraft(); draw(); }}, el('span', {class:'ic', text:it.icon}), el('span', {class:'tx'}, el('span', {class:'l', text:it.l})), el('span', {class:'ck'}))));
+  b.appendChild(wrap); draw();
+}
+function stepper(get, set, max, label){                 // − 5 +  and the number can be typed
+  const n = el('input', {inputmode:'numeric', class:'stpn', maxlength:'3', 'aria-label':label || t('daysW')}), put = v => { v = Math.max(0, Math.min(max, Math.round(Number(v) || 0))); set(v); n.value = v ? String(v) : ''; saveDraft(); };
+  n.value = get() ? String(get()) : ''; n.placeholder = '0'; n.addEventListener('input', () => { set(Math.min(max, Number(n.value.replace(/\D/g, '')) || 0)); saveDraft(); }); n.addEventListener('blur', () => put(n.value.replace(/\D/g, '')));
+  return el('div', {class:'stp'}, el('button', {type:'button', text:'−', 'aria-label':'−', onclick:() => put((get() || 0) - 1)}), n, el('button', {type:'button', text:'+', 'aria-label':'+', onclick:() => put((get() || 0) + 1)}));
+}
+const nextKey = (kind, max) => { const D = docs(); for(let i = 1; i <= max; i++) if(!D[kind + i]) return kind + i; return ''; };
+function fileList(b, kind, max){                        // several papers or photos, each with its own state
+  const box = el('div', {id:'filelist'}); b.appendChild(box);
+  const draw = () => {
+    box.innerHTML = ''; const D = docs(), ks = Object.keys(D).sort();
+    ks.forEach((k, i) => { const d = D[k], th = el('div', {class:'dthumb'}); if(d.thumb) th.appendChild(el('img', {src:d.thumb, alt:''})); else th.textContent = 'PDF';
+      const st = d.status === 'uploading' ? ['', t('uploading')] : d.status === 'wait' ? ['', t('waitSignal')] : d.status === 'error' ? ['bad', d.err || t('serverErr')] : ['ok', '✓ ' + t('uploaded')];
+      box.appendChild(el('div', {class:'fcard'}, th, el('span', {class:'tx'}, el('b', {text:kind === 'photo' ? t('yourPhoto', i + 1) : d.pages ? t('yourPage', i + 1) + ' · ' + t('pagesN', d.pages) : d.name}), el('small', {class:st[0], text:st[1]})),
+        d.status === 'error' ? el('button', {class:'mini', type:'button', text:t('retry'), onclick:() => upload(k)}) : null, el('button', {class:'x', type:'button', 'aria-label':t('remove'), text:'✕', onclick:() => { delete D[k]; idbDel(dkey(k)); delete mem[dkey(k)]; saveDraft(); draw(); }}))); });
+    const full = ks.length >= max;
+    if(kind === 'photo'){ if(!full) box.appendChild(el('button', {class:'btn secondary', type:'button', style:'margin-top:8px', onclick:() => { $('pics').value = ''; $('pics').click(); }}, '📷 ' + t('xAddPhoto'))); }
+    else if(!ks.length) box.appendChild(el('div', {class:'row2', style:'margin-top:8px'}, el('button', {class:'btn secondary', type:'button', style:'padding:8px 10px;font-size:16px', onclick:() => startCapture(nextKey(kind, max), 'camera')}, '📷 ' + t('takePhoto')), el('button', {class:'btn secondary', type:'button', style:'padding:8px 10px;font-size:16px', onclick:() => startCapture(nextKey(kind, max), 'file')}, '📄 ' + t('chooseFile'))));
+    else if(!full) box.appendChild(el('button', {class:'link', type:'button', text:'+ ' + t('addPaper2'), onclick:() => sheet(t('addPaper2'), '', [{label:t('takePhoto'), kind:'primary', fn:() => startCapture(nextKey(kind, max), 'camera')}, {label:t('chooseFile'), fn:() => startCapture(nextKey(kind, max), 'file')}])}));
+  };
+  box._draw = draw; draw();
+}
+$('pics').addEventListener('change', async e => {        // photos of the extra work: made smaller, sent one after the other
+  const fs = [...e.target.files];
+  for(const f of fs){ const k = nextKey('photo', 5); if(!k){ toast(t('maxFiles', 5)); break; }
+    try{ const s = await smallPhoto(f); await setDoc(k, s.blob, {thumb:s.thumb, name:'Photo.jpg'}); }catch(x){ toast(t('noPhoto')); } }
+});
+async function smallPhoto(file){
+  let src; try{ src = await createImageBitmap(file, {imageOrientation:'from-image'}); }catch(e){ const u = URL.createObjectURL(file); try{ src = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; }); }finally{ setTimeout(() => URL.revokeObjectURL(u), 5000); } }
+  const W = src.width || src.naturalWidth, H = src.height || src.naturalHeight, put = (m, q) => { const s = Math.min(1, m / Math.max(W, H)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W*s)); c.height = Math.max(1, Math.round(H*s)); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); return [c, q]; };
+  const [a, q] = put(1800, .8), blob = await new Promise((ok, no) => a.toBlob(x => x ? ok(x) : no(new Error('photo')), 'image/jpeg', q)), [b] = put(140, .6), thumb = b.toDataURL('image/jpeg', .6); a.width = b.width = 0; if(src.close) src.close(); return {blob, thumb};
+}
+
+/* ---------- one screen for the pages from a link: what it is about, buttons at the bottom ---------- */
+function linkPage(draw){ const b = $('linkBody'), f = $('linkBottom'); b.innerHTML = ''; f.innerHTML = ''; S.redraw = () => linkPage(draw); draw(b, f); show('link'); b.scrollTop = 0; }
+function linkWait(){ linkPage(b => b.appendChild(el('div', {style:'display:flex;justify-content:center;margin-top:60px'}, el('span', {class:'spin lg'})))); }
+function linkFail(e, again){ linkPage((b, f) => { const bad = e && e.code === 'bad_link'; b.appendChild(el('p', {class:'lead', style:'margin-top:30px', text:bad ? t('badLink') : e && e.net ? t('netPage') : errText(e)})); if(!bad) f.appendChild(el('button', {class:'btn primary', type:'button', text:t('retry'), onclick:again})); }); }
+function linkSay(icon, title, text, btn, fn){ linkPage((b, f) => { b.append(el('div', {class:'big-ok', text:icon}), el('h1', {class:'hero ctr', text:title()})); if(text) b.appendChild(el('p', {class:'lead ctr', text:text()})); if(btn) f.appendChild(el('button', {class:'btn secondary', type:'button', text:btn(), onclick:fn})); }); }
+const usCard = (a1, a2, a3, late) => el('div', {class:'ask'}, el('span', {class:'a1', text:a1}), a2 ? el('span', {class:'a2', text:a2}) : null, a3 ? el('span', {class:'a3' + (late ? ' late' : ''), text:a3}) : null);
+const todayIso = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+
+/* ---------- a price request ---------- */
+const VISITS = [[/plumb/i, ['under','rough','finish']], [/electric|hvac|heating|low volt|smart home/i, ['rough','finish']], [/drywall/i, ['hang','tape']], [/excavat|grading/i, ['dig','back']]];
+function askDraft(){ const d = {}; for(const k in S.qdocs){ const x = S.qdocs[k]; if(x && x.status === 'ok') d[k] = {name:x.name, size:x.size, pages:x.pages, thumb:x.thumb, fileId:x.fileId, status:'ok'}; } ls('bpp_q', JSON.stringify({t:S.Q.t, f:S.Q.f, sid:S.Q.sid, cid:S.Q.cid, docs:d, at:Date.now()})); }
+async function showAsk(){
+  S.mode = 'ask'; linkWait();
+  try{ S.Q.r = await api('p_ask', {t:S.Q.t}, 40000); }catch(e){ if(S.mode === 'ask') linkFail(e, showAsk); return; }
+  if(!S.Q.f){ const d = lj('bpp_q'), mine = d && d.t === S.Q.t && Date.now() - d.at < 7*864e5; S.Q.f = mine ? d.f : {}; S.qdocs = mine ? d.docs || {} : {}; S.Q.sid = mine ? d.sid : rid(); S.Q.cid = mine ? d.cid : rid(); }
+  if(!S.Q.f.v){ const v = VISITS.find(x => x[0].test(S.Q.r.trade)); S.Q.f.v = (v ? v[1] : ['whole']).map(k => ({k, n:'', d:0})); }
+  if(S.mode === 'ask' && (cur === 'link' || cur === 'status' || cur === 'welcome')) renderAsk();
+}
+function renderAsk(){
+  linkPage((b, f) => { const r = S.Q.r, late = r.due && r.due < todayIso();
+    b.append(el('h1', {class:'hero', text:t('askT')}), usCard(r.house, tradeIn(r.trade), r.closed ? '' : late ? t('askLate') : r.due ? t('askBy', fmtDate(r.due)) : '', late));
+    if(r.closed){ b.appendChild(el('div', {class:'note', text:t('askClosed')})); return; }
+    if(r.sent) b.appendChild(el('div', {class:'note', text:'✓ ' + t('askSent', fmtDate(r.sent))}));
+    if((r.lines || []).length){ b.append(el('div', {class:'rvh', text:t(r.sup ? 'askListT' : 'askCount')}), el('ul', {class:'cnt'}, r.lines.map(l => { const i = l.lastIndexOf(': '); return el('li', null, el('span', {text:i > 0 ? l.slice(0, i) : l}), i > 0 ? el('b', {text:l.slice(i + 2)}) : null); })), el('p', {class:'sub', text:t(r.sup ? 'askListN' : 'askCountN')})); }
+    else b.appendChild(el('p', {class:'sub', text:t(r.sup ? 'askListN' : 'askPlansN')}));
+    f.append(el('button', {class:'btn primary big', type:'button', text:r.sent ? t('askAgain') : t('askGo'), onclick:() => { S.mode = 'ask'; S.step = 'q1'; renderStep(); }}), el('button', {class:'link', type:'button', text:t('askNoGo'), onclick:askNo}));
+  });
+}
+function askBox(title, ph, btn, send){                   // a small question with a text box
+  const s = $('sheet'), inp = el('textarea', {class:'field', maxlength:'500', placeholder:ph}); s.innerHTML = '';
+  s.append(el('h3', {text:title}), inp, el('button', {class:'btn primary', type:'button', text:btn, onclick:async () => { if(S.sending) return; S.sending = true; closeSheet(); busy(true, t('sending')); try{ await send(inp.value.trim()); }catch(e){ toast(errText(e), 6000); }finally{ S.sending = false; busy(false); } }}), el('button', {class:'btn secondary', type:'button', text:t('cancel'), onclick:closeSheet}));
+  $('sheetWrap').classList.add('on');
+}
+function askNo(){ askBox(t('askNoQ'), t('askNoWhy'), t('askNoSend'), async note => { await api('p_price', {t:S.Q.t, sid:rid(), cid:rid(), lang, no:1, note}, 60000); linkSay('👍', () => t('askNoDone')); }); }
+STEPS.q1 = { q:'q1T', render(b){
+  const f = S.Q.f; amount(b, {key:'price', label:t('lPrice'), get:() => f.p, set:v => f.p = v});
+  if(!S.Q.r.sup){ b.appendChild(el('div', {class:'rvh', text:t('q1Mat')})); pickOne(b, [{v:1, l:t('matYes'), icon:'📦'}, {v:0, l:t('matNo'), icon:'🔨'}], () => f.m, v => f.m = v); }
+  b.append(el('div', {class:'rvh', text:t('addPaper') + ' (' + t('optional') + ')'}), el('p', {class:'sub', style:'margin:0', text:t('addPaperS')})); fileList(b, 'bid', 4);
+}, check(){ const f = S.Q.f, has = Object.keys(S.qdocs).length, n = priceOf(f.p); if((f.p || '').trim() && !(n > 0)) return ['price','ePriceBad']; if(!(n > 0) && !has) return ['price','ePrice']; if(n > 0 && !S.Q.r.sup && f.m !== 0 && f.m !== 1) return 'eMat'; return ''; } };
+STEPS.q2 = { q:'q2T', sub:'q2Sub', render(b){
+  const f = S.Q.f; field(b, {key:'out', label:t('lOut'), area:true, max:1500, opt:true, get:() => f.o, set:v => f.o = v});
+  if((S.Q.r.lines || []).length) field(b, {key:'missed', label:t('q2Miss'), area:true, max:1500, opt:true, get:() => f.x, set:v => f.x = v});
+  if(S.Q.r.sup) field(b, {key:'note', label:t('supNote'), area:true, max:1500, opt:true, get:() => f.n, set:v => f.n = v});
+}, check:() => '' };
+STEPS.q3 = { q:'q3T', sub:'q3Sub', render(b){
+  const f = S.Q.f, box = el('div'); b.appendChild(box);
+  const draw = () => { box.innerHTML = ''; f.v.forEach((v, i) => { const n = el('input', {class:'field', maxlength:'60', 'aria-label':t('visit', i + 1)}); n.value = v.n || (v.k ? t('vN')[v.k] : ''); n.placeholder = t('visit', i + 1); n.addEventListener('input', () => { v.n = n.value; if(!n.value) v.k = ''; saveDraft(); });
+      box.appendChild(el('div', {class:'vrow'}, n, stepper(() => v.d, x => v.d = x, 250))); });
+    if(f.v.length < 6) box.appendChild(el('button', {class:'link', type:'button', style:'text-align:left;padding-left:2px', text:'+ ' + t('addVisit'), onclick:() => { f.v.push({k:'', n:'', d:0}); saveDraft(); draw(); }})); };
+  draw(); b.appendChild(el('div', {class:'rvh', text:t('q3Call')}));
+  const ch = el('div', {class:'chips'}), dr = () => { ch.innerHTML = ''; [3,7,14,21,30].forEach(n => ch.appendChild(el('button', {type:'button', class:f.c === n ? 'on' : '', text:n + ' ' + t('daysW'), onclick:() => { f.c = f.c === n ? 0 : n; saveDraft(); dr(); }}))); }; dr(); b.appendChild(ch);
+  field(b, {key:'note', label:t('q3Note'), area:true, max:1500, opt:true, get:() => f.n, set:v => f.n = v});
+}, check:() => '' };
+async function sendFiles(){                              // everything that isn't up yet goes up now
+  const D = docs(); for(const k in D) if(D[k] && D[k].status !== 'ok'){ await upload(k); if(D[k] && D[k].status !== 'ok') throw D[k].status === 'wait' ? {net:true} : {code:'upload'}; }
+  return Object.keys(D).sort().map(k => D[k].fileId).filter(Boolean);
+}
+async function withFiles(go){                            // a file that is no longer there goes up once more
+  try{ return await go(await sendFiles()); }catch(e){ if(e.code !== 'file_missing') throw e; const D = docs(); for(const k in D){ D[k].status = 'wait'; D[k].fileId = ''; } return await go(await sendFiles()); }
+}
+async function askSend(){
+  if(S.sending) return; S.sending = true; busy(true, t('sending')); const f = S.Q.f, n = priceOf(f.p);
+  try{
+    await withFiles(files => api('p_price', {t:S.Q.t, sid:S.Q.sid, cid:S.Q.cid, lang, price:n > 0 ? n : '', mat:f.m, out:f.o || '', missed:f.x || '', call:f.c || 0, note:f.n || '', files, visits:f.v.filter(v => v.d > 0).map((v, i) => ({n:v.n || (v.k ? STR.en.vN[v.k] : 'Visit ' + (i + 1)), d:v.d}))}, 120000));
+    Object.keys(S.qdocs).forEach(k => { idbDel('q:' + k); delete mem['q:' + k]; }); ls('bpp_q', null); S.qdocs = {}; S.Q.f = null; busy(false);
+    linkSay('✅', () => t('askDone'), () => t('askDone2'), () => t('askAgain'), showAsk);
+  }catch(e){ busy(false); toast(errText(e), 6000); }finally{ S.sending = false; busy(false); }
+}
+
+/* ---------- "I agree": extra work, or an order with a supplier ---------- */
+async function showAgree(){ S.mode = 'agree'; linkWait(); try{ S.G.r = await api('p_agree', {t:S.G.t}, 40000); }catch(e){ if(S.mode === 'agree') linkFail(e, showAgree); return; } if(S.mode === 'agree') renderAgree(); }
+function renderAgree(){
+  linkPage((b, f) => { const r = S.G.r, ord = r.kind === 'order', kv = (k, v) => v ? el('li', null, el('span', {text:k}), el('b', {style:'text-align:right;flex:0 1 auto', text:v})) : null;
+    b.append(el('h1', {class:'hero', text:t(ord ? 'agOrder' : 'agT')}), usCard(r.house, r.company));
+    if(!ord) b.append(el('div', {class:'card', style:'white-space:pre-line;font-size:18px', text:r.what}), el('div', {class:'pbig', text:usd(r.price, 1)}), r.days ? el('p', {class:'sub', style:'font-size:18px', text:'+ ' + t('agDays', r.days)}) : '');
+    else { b.appendChild(el('ul', {class:'cnt'}, (r.lines || []).map(l => kv([l.q, l.t].filter(Boolean).join(' × '), l.p ? usd(l.p, 1) : '') || el('li', null, el('span', {text:[l.q, l.t].filter(Boolean).join(' × ')}))), kv(t('oShip'), r.ship ? usd(r.ship, 1) : ''), kv(t('oTax'), r.tax ? usd(r.tax, 1) : ''), kv(t('oTotal'), usd(r.price, 1))));
+      const more = [kv(t('oDay'), r.day ? fmtDate(r.day) : ''), kv(t('oPay'), r.pay ? fmtDate(r.pay) : ''), kv(t('oLate'), r.late), kv(t('oRet'), r.ret), kv(t('oWar'), r.war), kv(t('oNote'), r.note)].filter(Boolean); if(more.length) b.appendChild(el('ul', {class:'cnt'}, more)); }
+    if(r.st === 'agreed'){ b.append(el('div', {class:'note', style:'font-size:17px;font-weight:650', text:'✓ ' + t('agDone', fmtDate(r.at)) + ' ' + t('agCopy')})); return; }
+    if(r.st === 'no'){ b.appendChild(el('div', {class:'note', text:t('agNoDone')})); return; }
+    if(r.st !== 'open'){ b.appendChild(el('div', {class:'note y', text:t('agClosed')})); return; }
+    b.appendChild(el('p', {class:'sub', style:'margin-top:14px', text:t(ord ? 'agTextO' : 'agText')}));
+    const inp = field(b, {key:'agname', label:t('agName'), ac:'name', cap:'words', max:80, get:() => S.G.name, set:v => S.G.name = v});
+    void inp; f.append(el('button', {class:'btn primary big', type:'button', text:t('agBtn'), onclick:() => agree(1)}), el('button', {class:'link', type:'button', text:t('agNo'), onclick:() => askBox(t('agNoQ'), '', t('send'), note => agree(0, note))}));
+  });
+}
+async function agree(yes, note){
+  if(yes){ const w = $('linkBody').querySelector('.fld[data-key="agname"]'); if((S.G.name || '').trim().length < 3){ w.classList.add('bad'); w.querySelector('.err').textContent = t('eAgName'); w.querySelector('input').focus(); return; } if(S.sending) return; S.sending = true; busy(true, t('sending')); }
+  try{ const r = await api('p_agreed', {t:S.G.t, yes:yes ? 1 : 0, name:(S.G.name || '').trim(), note:note || '', price:S.G.r.price, lang}, 90000); S.G.r = Object.assign({}, S.G.r, {st:r.st, at:r.at || todayIso()}); renderAgree(); if(r.st === 'agreed') toast('✓ ' + t('dtSaved')); }
+  catch(e){ if(e.code === 'changed' || e.code === 'closed'){ if(e.code === 'changed') toast(t('agChanged'), 6000); showAgree(); } else if(yes) toast(errText(e), 6000); else throw e; }
+  finally{ if(yes){ S.sending = false; busy(false); } }
+}
+
+/* ---------- extra work: only for someone who works on a house now ---------- */
+function startExtra(job){ S.mode = 'extra'; S.X = {job, f:{}, sid:rid(), cid:rid()}; S.xdocs = {}; S.step = 'x1'; renderStep(); }
+STEPS.x1 = { q:'xT', sub:'xSub', render(b){
+  const X = S.X, f = X.f; b.appendChild(usCard(X.job.h, tradeIn(X.job.t)));
+  field(b, {key:'what', label:t('xWhat'), area:true, max:1000, ph:t('xWhatPh'), get:() => f.w, set:v => f.w = v}); amount(b, {key:'xprice', label:t('q1T'), get:() => f.p, set:v => f.p = v});
+  b.append(el('div', {class:'rvh', text:t('xDays')}), stepper(() => f.d, v => f.d = v, 200), el('div', {class:'rvh', text:t('xPhotos') + ' (' + t('optional') + ')'})); fileList(b, 'photo', 5);
+}, check(){ const f = S.X.f; if(!(f.w || '').trim()) return ['what','eWhat']; if(!(priceOf(f.p) > 0)) return ['xprice', (f.p || '').trim() ? 'ePriceBad' : 'eXPrice']; return ''; } };
+async function extraSend(){
+  if(S.sending) return; S.sending = true; busy(true, t('sending')); const X = S.X, f = X.f;
+  try{ await withFiles(files => api('p_extra', {t:S.token, sid:X.sid, cid:X.cid, lang, j:X.job.j, what:f.w.trim(), price:priceOf(f.p), days:f.d || 0, files}, 120000)); Object.keys(S.xdocs).forEach(k => { idbDel('x:' + k); delete mem['x:' + k]; }); S.xdocs = {}; busy(false); linkSay('✅', () => t('dtSaved'), () => t('xDone'), () => t('ready'), () => showStatus()); }
+  catch(e){ busy(false); toast(errText(e), 6000); }finally{ S.sending = false; busy(false); }
+}
+function jobsCard(b){
+  const J = S.status.jobs || []; if(!J.length) return;
+  b.append(el('div', {class:'rvh', text:t('xJobs')}), el('div', {class:'sl'}, J.map(j => el('div', {class:'si'}, el('span', {class:'ic', text:'🏠'}), el('span', {class:'tx'}, el('span', {class:'l', text:j.h}), el('span', {class:'s', text:tradeIn(j.t)})), el('button', {class:'mini', type:'button', text:'+ ' + t('xBtn'), onclick:() => startExtra(j)})))));
+}
+
+/* ---------- a paper from his private link: it is sent the moment it is picked ---------- */
+const wrongPaper = (doc, r) => !!r && r.status === 'ok' && ((doc === 'w9' && r.isW9 === false) || (doc === 'coi' && r.isCoi === false));
+function finGot(d, r){ d.status = 'sent'; Object.assign(S.status || (S.status = {}), {missing:r.missing, has:r.has, coiExp:r.coiExp, w9y:r.w9y}); ls('bpp_status', JSON.stringify(S.status)); idbDel(dkey(S.fdoc)); }
+async function finishNow(doc){                          // the file is up already: it only has to be filed
+  const d = S.fdocs[doc]; if(!d || !d.fileId) return; d.status = 'uploading'; refreshDoc(doc);
+  try{ const r = await api('p_finish', {t:S.token, sid:S.fsid, cid:S.fcid, lang, files:{[doc]:[d.fileId]}}, 120000); if(S.fdocs[doc] === d) finGot(d, r); }
+  catch(e){ if(S.fdocs[doc] !== d) return; if(e.net) d.status = 'wait'; else if(e.code === 'file_missing'){ d.fileId = ''; d.status = 'error'; d.err = t('goneFile'); } else { d.status = 'error'; d.err = errText(e); } }
+  refreshDoc(doc);
+}
+async function finishTax(){
+  const v = S.ftaxClass; if(!v || v === S.ftaxAuto){ showStatus(); return; }
+  if(S.sending) return; S.sending = true; busy(true, t('sending'));
+  try{ await api('p_finish', {t:S.token, sid:rid(), cid:rid(), lang, taxClass:v}, 60000); busy(false); showStatus(); toast('✓ ' + t('dtSaved')); }catch(e){ busy(false); toast(errText(e), 6000); }finally{ S.sending = false; busy(false); }
 }
 
 /* =========================================================
@@ -1422,13 +1729,18 @@ $('btnStart').onclick = () => {
 $('btnStartOver').onclick = () => sheet(t('startOverQ'), '', [{label:t('startOver'), kind:'danger', fn:() => { clearDraft(); showWelcome(); }}]);
 
 (function init(){
-  const m = location.hash.match(/k=([a-f0-9]{32})/);
-  if(m){ if(m[1] !== S.token){ S.status = null; ls('bpp_status', null); } S.token = m[1]; ls('bpp_token', m[1]); history.replaceState(null, '', location.pathname + location.search); }
+  const tok = k => (location.hash.match(new RegExp('[#&]' + k + '=([a-f0-9]{32})')) || [])[1] || '', k = tok('k'), q = tok('q'), a = tok('a');
+  if(k){ if(k !== S.token){ S.status = null; ls('bpp_status', null); } S.token = k; ls('bpp_token', k); S.openDoc = (location.hash.match(/[#&]d=(w9|coi|license)/) || [])[1] || ''; history.replaceState(null, '', location.pathname + location.search); }
+  const old = lj('bpp_draft'); if(old && Date.now() - (old.at || 0) > 7*864e5) clearDraft();                   // what was never sent ends after 7 days, with its papers
+  const oq = lj('bpp_q'); if(oq && Date.now() - (oq.at || 0) > 7*864e5) ls('bpp_q', null);
   applyText();
   loadLists();
-  if(S.token) showStatus();
+  if(q){ S.Q = {t:q}; showAsk(); }
+  else if(a){ S.G = {t:a}; showAgree(); }
+  else if(S.token) showStatus();
   else if(lj('bpp_done') && !lj('bpp_draft')) showDone();
   else showWelcome();
+  window.addEventListener('hashchange', () => { if(/[#&][kqa]=[a-f0-9]{32}/.test(location.hash)) location.reload(); });      // another link opened in the same tab
   if('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 </script>
