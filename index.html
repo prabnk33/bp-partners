@@ -167,7 +167,7 @@ h3.dh{font-size:19px;margin:26px 0 4px;padding-top:18px;border-top:1px solid var
 .thumb .spin{position:absolute}
 .thumb .n{position:absolute;left:8px;top:8px;background:rgba(43,41,41,.78);color:#fff;font-size:14px;font-weight:700;border-radius:8px;padding:2px 8px}
 .ptop h3{flex:1;text-align:center;margin:0;font-size:17px}
-/* page 1.7 */
+/* page 1.8 */
 .ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0 14px}
 .ask .a1{font-size:20px;font-weight:750;line-height:1.25;display:block}
 .ask .a2{font-size:16px;color:var(--muted);display:block;margin-top:2px}
@@ -176,7 +176,11 @@ h3.dh{font-size:19px;margin:26px 0 4px;padding-top:18px;border-top:1px solid var
 ul.cnt{list-style:none;margin:0 0 10px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 ul.cnt li{padding:11px 16px;border-top:1px solid var(--line);font-size:16px;display:flex;gap:12px;justify-content:space-between;align-items:baseline}
 ul.cnt li:first-child{border-top:0}
-ul.cnt li b{flex:none;font-weight:650;font-variant-numeric:tabular-nums}
+ul.cnt li span{min-width:0;overflow-wrap:anywhere}
+ul.cnt li b{flex:0 1 auto;min-width:0;max-width:68%;text-align:right;overflow-wrap:anywhere;font-weight:650;font-variant-numeric:tabular-nums}
+ul.cnt li b.s{flex:none;max-width:none;white-space:nowrap}
+ul.cnt li.w{flex-wrap:wrap}
+ul.cnt li.w small{flex:1 0 100%;margin-top:-6px;color:var(--muted);font-size:15px;line-height:1.45}
 .amt{display:flex;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:0 14px}
 .amt:focus-within{border-color:var(--green)}
 .amt span{font-size:26px;font-weight:700;color:var(--muted)}
@@ -321,7 +325,7 @@ input[type=file]{display:none}
    ========================================================= */
 // Same web app link as the BP Money app (BP Sheet script → Deploy → Manage deployments)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwDtKAcMgS8cnfoxIh0Lg1ernixxZJvID6vpswU-tpVlPIht-3noQYb4qjIwOu0xZrDsA/exec';
-const VERSION = '1.7';
+const VERSION = '1.8';
 const MAX_MB = 10;                 // per document (the script refuses bigger)
 const PHOTO_MAX = 2200;            // longest side of a plain photo page (px), when the scanner can't start
 const LANGS = ['en','es','uk','pl'];
@@ -1610,7 +1614,7 @@ function renderAsk(){
     b.append(el('h1', {class:'hero', text:t('askT')}), usCard(r.house, tradeIn(r.trade), r.closed ? '' : late ? t('askLate') : r.due ? t('askBy', fmtDate(r.due)) : '', late));
     if(r.closed){ b.appendChild(el('div', {class:'note', text:t('askClosed')})); return; }
     if(r.sent) b.appendChild(el('div', {class:'note', text:'✓ ' + t('askSent', fmtDate(r.sent))}));
-    if((r.lines || []).length){ b.append(el('div', {class:'rvh', text:t(r.sup ? 'askListT' : 'askCount')}), el('ul', {class:'cnt'}, r.lines.map(l => { const i = l.lastIndexOf(': '); return el('li', null, el('span', {text:i > 0 ? l.slice(0, i) : l}), i > 0 ? el('b', {text:l.slice(i + 2)}) : null); })), el('p', {class:'sub', text:t(r.sup ? 'askListN' : 'askCountN')})); }
+    if((r.lines || []).length){ b.append(el('div', {class:'rvh', text:t(r.sup ? 'askListT' : 'askCount')}), el('ul', {class:'cnt'}, r.lines.map(cntRow)), el('p', {class:'sub', text:t(r.sup ? 'askListN' : 'askCountN')})); }
     else b.appendChild(el('p', {class:'sub', text:t(r.sup ? 'askListN' : 'askPlansN')}));
     f.append(el('button', {class:'btn primary big', type:'button', text:r.sent ? t('askAgain') : t('askGo'), onclick:() => { S.mode = 'ask'; S.step = 'q1'; renderStep(); }}), el('button', {class:'link', type:'button', text:t('askNoGo'), onclick:askNo}));
   });
@@ -1657,6 +1661,12 @@ async function askSend(){
 }
 
 /* ---------- "I agree": extra work, or an order with a supplier ---------- */
+// One line of the count: "Floor area: 5,186 sq ft (1st floor 1,991, 2nd floor 1,784)". What stands in brackets at the end goes under it, so nothing runs off the screen
+function cntRow(l){
+  const i = l.lastIndexOf(': '); if(i < 1) return el('li', null, el('span', {text:l}));
+  const v = l.slice(i + 2), m = v.match(/^([^()]{1,24}?)\s*\((.+)\)$/), n = m ? m[1] : v, b = el('b', {text:n}); if(n.length <= 14) b.className = 's';
+  return el('li', m ? {class:'w'} : null, el('span', {style:m ? 'flex:1 1 0' : '', text:l.slice(0, i)}), b, m ? el('small', {text:m[2].replace(/, (?=\S*[a-z])/gi, ' · ')}) : null);
+}
 async function showAgree(){ S.mode = 'agree'; linkWait(); try{ S.G.r = await api('p_agree', {t:S.G.t}, 40000); }catch(e){ if(S.mode === 'agree') linkFail(e, showAgree); return; } if(S.mode === 'agree') renderAgree(); }
 function renderAgree(){
   linkPage((b, f) => { const r = S.G.r, ord = r.kind === 'order', kv = (k, v) => v ? el('li', null, el('span', {text:k}), el('b', {style:'text-align:right;flex:0 1 auto', text:v})) : null;
