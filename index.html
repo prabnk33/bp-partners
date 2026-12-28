@@ -325,7 +325,7 @@ input[type=file]{display:none}
    ========================================================= */
 // Same web app link as the BP Money app (BP Sheet script → Deploy → Manage deployments)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwDtKAcMgS8cnfoxIh0Lg1ernixxZJvID6vpswU-tpVlPIht-3noQYb4qjIwOu0xZrDsA/exec';
-const VERSION = '1.8';
+const VERSION = '1.9';
 const MAX_MB = 10;                 // per document (the script refuses bigger)
 const PHOTO_MAX = 2200;            // longest side of a plain photo page (px), when the scanner can't start
 const LANGS = ['en','es','uk','pl'];
@@ -356,7 +356,7 @@ const STR = {
 en:{
   next:'Next', send:'Send', cancel:'Cancel', change:'Change', remove:'Remove', replace:'Replace', retry:'Try again', optional:'optional', langTitle:'Language', loading:'Loading…',
   wTitle:'Join BreezePoint as a trade partner', wText:'Tell us about your company. It takes about 5 minutes on your phone. No account or password needed.',
-  wDocs:'If you can, have your insurance certificate (COI) and W-9 ready. You can also skip them and send them later.',
+  wDocs:'If you can, have your W-9 and the email of your insurance agent ready. You can also skip them and send them later.',
   start:'Start', continueDraft:'Continue where you left off', startOver:'Start over', startOverQ:'Start over? Your answers on this phone will be cleared.',
   qType:'What do you do?', tContractor:'Contractor', tContractorSub:'My crew does the work: build, install, repair', tSupplier:'Material supplier', tSupplierSub:'I sell or deliver materials',
   qTrade:'What are your trades?', subTrade:'Pick up to 3. Start with your main trade.', subSupply:'Pick up to 3.', eMax:'You can pick up to 3.', qSupply:'What do you supply?', search:'Search', other:'Other / not listed', otherTrade:'Your trade', otherSupply:'What kind of materials',
@@ -368,7 +368,7 @@ en:{
   qTaxRes:'Where does your company pay taxes?', resUS:'In the United States', resOut:'Outside the United States',
   qEin:'Your EIN (tax ID)', subEin:'9 digits, like 12-3456789. It is on your W-9. You can leave it blank and send it later.', lEin:'EIN',
   q1099:'Do you need a 1099 form from us at year-end?', yes:'Yes', no:'No', notSure:'Not sure',
-  qCoi:'Insurance certificate (COI)', subCoi:'Your insurance agent can send it. It must list:', coiRoles:'as Additional Insured and Loss Payee.',
+  qAgent:'Who is your insurance agent?', subAgent:'We accept insurance certificates only straight from the insurance agent. Tell us who yours is, and we ask for the certificate. You don’t have to upload anything.', lAgName:'Agent’s name', lAgency:'Agency', lAgMail:'Agent’s email', lAgPhone:'Agent’s phone', agHow:'Want it faster? Send this to your agent yourself. The certificate must list:', rAgent:'Insurance agent', agAsk:'comes from your insurance agent', agHas:n=>'we ask '+n+' for it', agAdd:'Add agent', qCoi:'Insurance certificate (COI)', subCoi:'Your insurance agent can send it. It must list:', coiRoles:'as Additional Insured and Loss Payee.',
   sendAgent:'Send this to my agent', copied:'Copied. Paste it in a message to your agent.',
   qLicense:'Contractor license', subLicense:'Only if your trade needs one, like plumbing or electrical.',
   qW9:'W-9 form', subW9:'The IRS form with your tax ID. We need it to pay you.', getW9:'Get a blank W-9 (irs.gov)',
@@ -409,7 +409,7 @@ en:{
 es:{
   next:'Siguiente', send:'Enviar', cancel:'Cancelar', change:'Cambiar', remove:'Quitar', replace:'Reemplazar', retry:'Reintentar', optional:'opcional', langTitle:'Idioma', loading:'Cargando…',
   wTitle:'Únase a BreezePoint como socio', wText:'Cuéntenos sobre su empresa. Toma unos 5 minutos desde su teléfono. No necesita cuenta ni contraseña.',
-  wDocs:'Si puede, tenga a mano su certificado de seguro (COI) y su W-9. También puede saltarlos y enviarlos después.',
+  wDocs:'Si puede, tenga a mano su W-9 y el correo de su agente de seguros. También puede saltarlos y enviarlos después.',
   start:'Empezar', continueDraft:'Continuar donde lo dejó', startOver:'Empezar de nuevo', startOverQ:'¿Empezar de nuevo? Se borrarán sus respuestas en este teléfono.',
   qType:'¿A qué se dedica?', tContractor:'Contratista', tContractorSub:'Mi equipo hace el trabajo: construir, instalar, reparar', tSupplier:'Proveedor de materiales', tSupplierSub:'Vendo o entrego materiales',
   qTrade:'¿Cuáles son sus oficios?', subTrade:'Elija hasta 3. Empiece por su oficio principal.', subSupply:'Elija hasta 3.', eMax:'Puede elegir hasta 3.', qSupply:'¿Qué suministra?', search:'Buscar', other:'Otro / no está en la lista', otherTrade:'Su oficio', otherSupply:'Qué tipo de materiales',
@@ -421,7 +421,7 @@ es:{
   qTaxRes:'¿Dónde paga impuestos su empresa?', resUS:'En Estados Unidos', resOut:'Fuera de Estados Unidos',
   qEin:'Su EIN (número fiscal)', subEin:'9 dígitos, como 12-3456789. Está en su W-9. Puede dejarlo en blanco y enviarlo después.', lEin:'EIN',
   q1099:'¿Necesita un formulario 1099 de nosotros al final del año?', yes:'Sí', no:'No', notSure:'No estoy seguro',
-  qCoi:'Certificado de seguro (COI)', subCoi:'Su agente de seguros se lo puede enviar. Debe incluir a:', coiRoles:'como Additional Insured (asegurado adicional) y Loss Payee (beneficiario).',
+  qAgent:'¿Quién es su agente de seguros?', subAgent:'Aceptamos certificados de seguro solo directamente del agente de seguros. Díganos quién es el suyo y nosotros le pedimos el certificado. No tiene que subir nada.', lAgName:'Nombre del agente', lAgency:'Agencia', lAgMail:'Correo del agente', lAgPhone:'Teléfono del agente', agHow:'¿Lo quiere más rápido? Envíe esto usted mismo a su agente. El certificado debe incluir a:', rAgent:'Agente de seguros', agAsk:'lo envía su agente de seguros', agHas:n=>'se lo pedimos a '+n, agAdd:'Agregar agente', qCoi:'Certificado de seguro (COI)', subCoi:'Su agente de seguros se lo puede enviar. Debe incluir a:', coiRoles:'como Additional Insured (asegurado adicional) y Loss Payee (beneficiario).',
   sendAgent:'Enviar esto a mi agente', copied:'Copiado. Péguelo en un mensaje a su agente.',
   qLicense:'Licencia de contratista', subLicense:'Solo si su oficio la requiere, como plomería o electricidad.',
   qW9:'Formulario W-9', subW9:'El formulario del IRS con su número fiscal. Lo necesitamos para pagarle.', getW9:'Descargar un W-9 en blanco (irs.gov)',
@@ -462,7 +462,7 @@ es:{
 uk:{
   next:'Далі', send:'Надіслати', cancel:'Скасувати', change:'Змінити', remove:'Прибрати', replace:'Замінити', retry:'Спробувати ще раз', optional:'необов’язково', langTitle:'Мова', loading:'Завантаження…',
   wTitle:'Станьте партнером BreezePoint', wText:'Розкажіть про свою компанію. Це займе близько 5 хвилин з телефона. Обліковий запис чи пароль не потрібні.',
-  wDocs:'Якщо можете, підготуйте сертифікат страхування (COI) і форму W-9. Їх можна пропустити й надіслати пізніше.',
+  wDocs:'Якщо можете, підготуйте форму W-9 та ел. адресу вашого страхового агента. Їх можна пропустити й надіслати пізніше.',
   start:'Почати', continueDraft:'Продовжити з того ж місця', startOver:'Почати спочатку', startOverQ:'Почати спочатку? Ваші відповіді на цьому телефоні буде видалено.',
   qType:'Чим ви займаєтеся?', tContractor:'Підрядник', tContractorSub:'Моя бригада виконує роботи: будівництво, монтаж, ремонт', tSupplier:'Постачальник матеріалів', tSupplierSub:'Я продаю або постачаю матеріали',
   qTrade:'Які ваші спеціальності?', subTrade:'Виберіть до 3. Почніть з основної.', subSupply:'Виберіть до 3.', eMax:'Можна вибрати до 3.', qSupply:'Що ви постачаєте?', search:'Пошук', other:'Інше / немає в списку', otherTrade:'Ваша спеціальність', otherSupply:'Які матеріали',
@@ -474,7 +474,7 @@ uk:{
   qTaxRes:'Де ваша компанія сплачує податки?', resUS:'У США', resOut:'За межами США',
   qEin:'Ваш EIN (податковий номер)', subEin:'9 цифр, наприклад 12-3456789. Він є у формі W-9. Можна залишити порожнім і надіслати пізніше.', lEin:'EIN',
   q1099:'Чи потрібна вам від нас форма 1099 наприкінці року?', yes:'Так', no:'Ні', notSure:'Не знаю',
-  qCoi:'Сертифікат страхування (COI)', subCoi:'Його може надіслати ваш страховий агент. У ньому має бути вказано:', coiRoles:'як Additional Insured (додатково застрахована особа) і Loss Payee (отримувач відшкодування).',
+  qAgent:'Хто ваш страховий агент?', subAgent:'Ми приймаємо сертифікати страхування лише безпосередньо від страхового агента. Напишіть, хто ваш агент, і ми попросимо сертифікат. Вам нічого не потрібно завантажувати.', lAgName:'Ім’я агента', lAgency:'Агенція', lAgMail:'Ел. пошта агента', lAgPhone:'Телефон агента', agHow:'Хочете швидше? Надішліть це своєму агенту самі. У сертифікаті має бути вказано:', rAgent:'Страховий агент', agAsk:'надсилає ваш страховий агент', agHas:n=>'ми попросимо: '+n, agAdd:'Вказати агента', qCoi:'Сертифікат страхування (COI)', subCoi:'Його може надіслати ваш страховий агент. У ньому має бути вказано:', coiRoles:'як Additional Insured (додатково застрахована особа) і Loss Payee (отримувач відшкодування).',
   sendAgent:'Надіслати це моєму агенту', copied:'Скопійовано. Вставте це в повідомлення агенту.',
   qLicense:'Ліцензія підрядника', subLicense:'Лише якщо вона потрібна для вашої спеціальності, наприклад сантехніка чи електрика.',
   qW9:'Форма W-9', subW9:'Форма IRS з вашим податковим номером. Вона потрібна, щоб ми могли вам платити.', getW9:'Завантажити порожню форму W-9 (irs.gov)',
@@ -515,7 +515,7 @@ uk:{
 pl:{
   next:'Dalej', send:'Wyślij', cancel:'Anuluj', change:'Zmień', remove:'Usuń', replace:'Zamień', retry:'Spróbuj ponownie', optional:'opcjonalnie', langTitle:'Język', loading:'Ładowanie…',
   wTitle:'Zostań partnerem BreezePoint', wText:'Opowiedz nam o swojej firmie. Zajmie to około 5 minut na telefonie. Bez zakładania konta i hasła.',
-  wDocs:'Jeśli możesz, przygotuj certyfikat ubezpieczenia (COI) i formularz W-9. Możesz je też pominąć i wysłać później.',
+  wDocs:'Jeśli możesz, przygotuj formularz W-9 i e-mail swojego agenta ubezpieczeniowego. Możesz je też pominąć i wysłać później.',
   start:'Rozpocznij', continueDraft:'Kontynuuj wypełnianie', startOver:'Zacznij od nowa', startOverQ:'Zacząć od nowa? Twoje odpowiedzi na tym telefonie zostaną usunięte.',
   qType:'Czym się zajmujesz?', tContractor:'Wykonawca', tContractorSub:'Moja ekipa wykonuje prace: budowa, montaż, naprawy', tSupplier:'Dostawca materiałów', tSupplierSub:'Sprzedaję lub dostarczam materiały',
   qTrade:'Jakie są Twoje specjalizacje?', subTrade:'Wybierz do 3. Zacznij od głównej.', subSupply:'Wybierz do 3.', eMax:'Możesz wybrać do 3.', qSupply:'Co dostarczasz?', search:'Szukaj', other:'Inne / brak na liście', otherTrade:'Twoja specjalizacja', otherSupply:'Jakie materiały',
@@ -527,7 +527,7 @@ pl:{
   qTaxRes:'Gdzie Twoja firma płaci podatki?', resUS:'W Stanach Zjednoczonych', resOut:'Poza Stanami Zjednoczonymi',
   qEin:'Twój EIN (numer podatkowy)', subEin:'9 cyfr, np. 12-3456789. Znajdziesz go na formularzu W-9. Możesz zostawić puste i wysłać później.', lEin:'EIN',
   q1099:'Czy potrzebujesz od nas formularza 1099 na koniec roku?', yes:'Tak', no:'Nie', notSure:'Nie wiem',
-  qCoi:'Certyfikat ubezpieczenia (COI)', subCoi:'Może go wysłać Twój agent ubezpieczeniowy. Musi zawierać:', coiRoles:'jako Additional Insured (dodatkowy ubezpieczony) i Loss Payee (odbiorca odszkodowania).',
+  qAgent:'Kto jest Twoim agentem ubezpieczeniowym?', subAgent:'Przyjmujemy certyfikaty ubezpieczenia tylko bezpośrednio od agenta ubezpieczeniowego. Napisz, kto nim jest, a my poprosimy o certyfikat. Nic nie musisz przesyłać.', lAgName:'Imię i nazwisko agenta', lAgency:'Agencja', lAgMail:'E-mail agenta', lAgPhone:'Telefon agenta', agHow:'Chcesz szybciej? Możesz wysłać to do swojego agenta. Certyfikat musi zawierać:', rAgent:'Agent ubezpieczeniowy', agAsk:'wysyła Twój agent ubezpieczeniowy', agHas:n=>'poprosimy: '+n, agAdd:'Podaj agenta', qCoi:'Certyfikat ubezpieczenia (COI)', subCoi:'Może go wysłać Twój agent ubezpieczeniowy. Musi zawierać:', coiRoles:'jako Additional Insured (dodatkowy ubezpieczony) i Loss Payee (odbiorca odszkodowania).',
   sendAgent:'Wyślij to mojemu agentowi', copied:'Skopiowano. Wklej to w wiadomości do agenta.',
   qLicense:'Licencja wykonawcy', subLicense:'Tylko jeśli wymaga jej Twoja branża, np. hydraulika lub elektryka.',
   qW9:'Formularz W-9', subW9:'Formularz IRS z Twoim numerem podatkowym. Potrzebujemy go, żeby Ci płacić.', getW9:'Pobierz pusty formularz W-9 (irs.gov)',
@@ -573,7 +573,7 @@ Object.assign(STR.en, {
   notW9:'This doesn’t look like a W-9. Is it the right file?', notCoiQ:'This doesn’t look like an insurance certificate. Is it the right file?', otherFile:'Choose another file', sendAnyway:'Send it anyway', taxMore:'Your W-9 is sent. One more question:', yourPhoto:n=>'Photo '+n, yourPage:n=>'Paper '+n,
   askT:'Price request', askBy:d=>'Please answer by '+d, askCount:'Our own count', askListT:'What we need', askListN:'Please price it line by line, with the same sizes and quality.', supNote:'How many days until delivery, and how long is the price good?', askCountN:'The count is only to help you. Your price covers the whole job on the plans.', askPlansN:'Your price covers the whole job on the plans.',
   askGo:'Send my price', askNoGo:'I can’t do this one', askNoQ:'You can’t do this one?', askNoWhy:'Tell us why, if you like', askNoSend:'Send', askNoDone:'Thank you for telling us.', askSent:d=>'You sent your price on '+d+'. You can send a new one.', askClosed:'This job is taken already. Thank you for your time.', askLate:'The day has passed, but you can still send your price.',
-  q1T:'Your price', lPrice:'Price for the whole job', q1Mat:'Is the material in your price?', matYes:'Yes, material and work', matNo:'No, only the work', addPaper:'Your proposal', addPaperS:'A photo or a PDF. If it is all in your proposal, you can leave the price empty.', addPaper2:'Add another page', ePrice:'Type your price, or add your proposal.', eMat:'Is the material in your price? Pick one.', ePriceBad:'We can’t read this price. Please type only the number.',
+  q1T:'Your price', lPrice:'Price for the whole job', q1Mat:'Is the material in your price?', matYes:'Yes, material and work', matNo:'No, only the work', uT:'What is this price for?', uEach:'Each time you come', uMonth:'One month', uJob:'The whole job', lpEach:'Price each time', lpMonth:'Price for one month', eU:'What is this price for? Pick one.', uStay:'How many days can it stay for this price?', q2SubU:'For example: more days, more weight, tires, a trip for nothing. Leave it empty if nothing costs extra.', askRateN:'Please tell us the price each time or for one month, and what costs extra.', askCallN:'We call you each time we need you, and we pay for each time.', addPaper:'Your proposal', addPaperS:'A photo or a PDF. If it is all in your proposal, you can leave the price empty.', addPaper2:'Add another page', ePrice:'Type your price, or add your proposal.', eMat:'Is the material in your price? Pick one.', ePriceBad:'We can’t read this price. Please type only the number.',
   q2T:'What is not in your price?', q2Sub:'For example: permit, trash, delivery. Leave it empty if everything is in it.', lOut:'Not in my price', q2Miss:'Did we miss something in our count?',
   q3T:'How long does it take?', q3Sub:'Work days for each visit.', visit:n=>'Visit '+n, vN:{rough:'Rough', finish:'Finish', under:'Underground', whole:'The whole job', hang:'Hanging', tape:'Taping and sanding', dig:'Digging', back:'Filling back', pour:'Pouring'}, daysW:'days', addVisit:'Add a visit', q3Call:'How many days ahead should we call you?', q3Note:'Anything else?',
   askDone:'Thank you! We got your price.', askDone2:'We will look at it and call you if something is not clear.', askAgain:'Change my price',
@@ -588,7 +588,7 @@ Object.assign(STR.es, {
   notW9:'No parece un W-9. ¿Es el archivo correcto?', notCoiQ:'No parece un certificado de seguro. ¿Es el archivo correcto?', otherFile:'Elegir otro archivo', sendAnyway:'Enviarlo así', taxMore:'Su W-9 está enviado. Una pregunta más:', yourPhoto:n=>'Foto '+n, yourPage:n=>'Papel '+n,
   askT:'Solicitud de precio', askBy:d=>'Responda antes del '+d, askCount:'Nuestro propio conteo', askListT:'Lo que necesitamos', askListN:'Ponga el precio línea por línea, con las mismas medidas y calidad.', supNote:'¿Cuántos días hasta la entrega y hasta cuándo vale el precio?', askCountN:'El conteo es solo para ayudarle. Su precio cubre todo el trabajo según los planos.', askPlansN:'Su precio cubre todo el trabajo según los planos.',
   askGo:'Enviar mi precio', askNoGo:'No puedo hacer este', askNoQ:'¿No puede hacer este?', askNoWhy:'Díganos por qué, si quiere', askNoSend:'Enviar', askNoDone:'Gracias por avisarnos.', askSent:d=>'Envió su precio el '+d+'. Puede enviar uno nuevo.', askClosed:'Este trabajo ya está dado. Gracias por su tiempo.', askLate:'La fecha ya pasó, pero todavía puede enviar su precio.',
-  q1T:'Su precio', lPrice:'Precio por todo el trabajo', q1Mat:'¿El material está en su precio?', matYes:'Sí, material y trabajo', matNo:'No, solo el trabajo', addPaper:'Su propuesta', addPaperS:'Una foto o un PDF. Si todo está en su propuesta, puede dejar el precio vacío.', addPaper2:'Agregar otra página', ePrice:'Escriba su precio o agregue su propuesta.', eMat:'¿El material está en su precio? Elija una opción.', ePriceBad:'No podemos leer este precio. Escriba solo el número.',
+  q1T:'Su precio', lPrice:'Precio por todo el trabajo', q1Mat:'¿El material está en su precio?', matYes:'Sí, material y trabajo', matNo:'No, solo el trabajo', uT:'¿Para qué es este precio?', uEach:'Una vez', uMonth:'Un mes', uJob:'Todo el trabajo', lpEach:'Precio por cada vez', lpMonth:'Precio por un mes', eU:'¿Para qué es este precio? Elija una opción.', uStay:'¿Cuántos días puede quedarse por este precio?', q2SubU:'Por ejemplo: más días, más peso, llantas, un viaje en vano. Déjelo vacío si nada cuesta extra.', askRateN:'Díganos el precio por cada vez o por mes, y qué cuesta extra.', askCallN:'Le llamamos cada vez que lo necesitamos, y pagamos cada vez.', addPaper:'Su propuesta', addPaperS:'Una foto o un PDF. Si todo está en su propuesta, puede dejar el precio vacío.', addPaper2:'Agregar otra página', ePrice:'Escriba su precio o agregue su propuesta.', eMat:'¿El material está en su precio? Elija una opción.', ePriceBad:'No podemos leer este precio. Escriba solo el número.',
   q2T:'¿Qué no está en su precio?', q2Sub:'Por ejemplo: permiso, basura, entrega. Déjelo vacío si todo está incluido.', lOut:'No está en mi precio', q2Miss:'¿Nos faltó algo en el conteo?',
   q3T:'¿Cuánto tiempo toma?', q3Sub:'Días de trabajo de cada visita.', visit:n=>'Visita '+n, vN:{rough:'Instalación básica (rough)', finish:'Terminación (finish)', under:'Bajo tierra', whole:'Todo el trabajo', hang:'Colgar', tape:'Encintar y lijar', dig:'Excavar', back:'Rellenar', pour:'Vaciar concreto'}, daysW:'días', addVisit:'Agregar una visita', q3Call:'¿Con cuántos días de anticipación le llamamos?', q3Note:'¿Algo más?',
   askDone:'¡Gracias! Recibimos su precio.', askDone2:'Lo revisaremos y le llamaremos si algo no está claro.', askAgain:'Cambiar mi precio',
@@ -603,7 +603,7 @@ Object.assign(STR.uk, {
   notW9:'Це не схоже на W-9. Це правильний файл?', notCoiQ:'Це не схоже на сертифікат страхування. Це правильний файл?', otherFile:'Вибрати інший файл', sendAnyway:'Усе одно надіслати', taxMore:'Вашу W-9 надіслано. Ще одне питання:', yourPhoto:n=>'Фото '+n, yourPage:n=>'Документ '+n,
   askT:'Запит ціни', askBy:d=>'Дайте відповідь до '+d, askCount:'Наш власний підрахунок', askListT:'Що нам потрібно', askListN:'Дайте ціну на кожен рядок, з тими самими розмірами та якістю.', supNote:'За скільки днів доставка і до якого числа діє ціна?', askCountN:'Підрахунок лише для допомоги. Ваша ціна — за всю роботу за кресленнями.', askPlansN:'Ваша ціна — за всю роботу за кресленнями.',
   askGo:'Надіслати мою ціну', askNoGo:'Не можу взятися', askNoQ:'Не можете взятися?', askNoWhy:'Напишіть чому, якщо хочете', askNoSend:'Надіслати', askNoDone:'Дякуємо, що повідомили.', askSent:d=>'Ви надіслали ціну '+d+'. Можна надіслати нову.', askClosed:'Цю роботу вже віддано. Дякуємо за ваш час.', askLate:'Термін минув, але ціну ще можна надіслати.',
-  q1T:'Ваша ціна', lPrice:'Ціна за всю роботу', q1Mat:'Матеріал входить у вашу ціну?', matYes:'Так, матеріал і робота', matNo:'Ні, тільки робота', addPaper:'Ваша пропозиція', addPaperS:'Фото або PDF. Якщо все є в пропозиції, ціну можна не писати.', addPaper2:'Додати ще сторінку', ePrice:'Напишіть ціну або додайте свою пропозицію.', eMat:'Матеріал входить у ціну? Виберіть варіант.', ePriceBad:'Не можемо прочитати цю ціну. Напишіть лише число.',
+  q1T:'Ваша ціна', lPrice:'Ціна за всю роботу', q1Mat:'Матеріал входить у вашу ціну?', matYes:'Так, матеріал і робота', matNo:'Ні, тільки робота', uT:'За що ця ціна?', uEach:'За один раз', uMonth:'За один місяць', uJob:'За всю роботу', lpEach:'Ціна за один раз', lpMonth:'Ціна за один місяць', eU:'За що ця ціна? Виберіть варіант.', uStay:'Скільки днів він може стояти за цю ціну?', q2SubU:'Наприклад: більше днів, більша вага, шини, марний виїзд. Залиште порожнім, якщо доплат немає.', askRateN:'Напишіть ціну за один раз або за місяць і що коштує додатково.', askCallN:'Ми телефонуємо щоразу, коли потрібно, і платимо за кожен раз.', addPaper:'Ваша пропозиція', addPaperS:'Фото або PDF. Якщо все є в пропозиції, ціну можна не писати.', addPaper2:'Додати ще сторінку', ePrice:'Напишіть ціну або додайте свою пропозицію.', eMat:'Матеріал входить у ціну? Виберіть варіант.', ePriceBad:'Не можемо прочитати цю ціну. Напишіть лише число.',
   q2T:'Що не входить у вашу ціну?', q2Sub:'Наприклад: дозвіл, вивіз сміття, доставка. Залиште порожнім, якщо входить усе.', lOut:'Не входить у мою ціну', q2Miss:'Чи ми щось пропустили в підрахунку?',
   q3T:'Скільки часу це займе?', q3Sub:'Робочі дні на кожен приїзд.', visit:n=>'Приїзд '+n, vN:{rough:'Чорнова робота (rough)', finish:'Чистова робота (finish)', under:'Під землею', whole:'Уся робота', hang:'Монтаж листів', tape:'Шпаклювання', dig:'Копання', back:'Засипка', pour:'Заливка'}, daysW:'днів', addVisit:'Додати приїзд', q3Call:'За скільки днів вам подзвонити?', q3Note:'Щось іще?',
   askDone:'Дякуємо! Ми отримали вашу ціну.', askDone2:'Ми її переглянемо й зателефонуємо, якщо щось буде незрозуміло.', askAgain:'Змінити мою ціну',
@@ -618,7 +618,7 @@ Object.assign(STR.pl, {
   notW9:'To nie wygląda na W-9. Czy to właściwy plik?', notCoiQ:'To nie wygląda na certyfikat ubezpieczenia. Czy to właściwy plik?', otherFile:'Wybierz inny plik', sendAnyway:'Wyślij mimo to', taxMore:'Twój W-9 jest wysłany. Jeszcze jedno pytanie:', yourPhoto:n=>'Zdjęcie '+n, yourPage:n=>'Dokument '+n,
   askT:'Prośba o cenę', askBy:d=>'Prosimy o odpowiedź do '+d, askCount:'Nasze własne wyliczenie', askListT:'Czego potrzebujemy', askListN:'Prosimy o cenę dla każdej pozycji, te same wymiary i jakość.', supNote:'Za ile dni dostawa i do kiedy cena jest ważna?', askCountN:'Wyliczenie ma tylko pomóc. Twoja cena obejmuje całą pracę według planów.', askPlansN:'Twoja cena obejmuje całą pracę według planów.',
   askGo:'Wyślij moją cenę', askNoGo:'Nie mogę się tego podjąć', askNoQ:'Nie możesz się tego podjąć?', askNoWhy:'Napisz dlaczego, jeśli chcesz', askNoSend:'Wyślij', askNoDone:'Dziękujemy za informację.', askSent:d=>'Cena wysłana '+d+'. Możesz wysłać nową.', askClosed:'Ta praca jest już zlecona. Dziękujemy za Twój czas.', askLate:'Termin minął, ale nadal możesz wysłać cenę.',
-  q1T:'Twoja cena', lPrice:'Cena za całą pracę', q1Mat:'Czy materiał jest w cenie?', matYes:'Tak, materiał i robocizna', matNo:'Nie, tylko robocizna', addPaper:'Twoja oferta', addPaperS:'Zdjęcie albo PDF. Jeśli wszystko jest w ofercie, możesz zostawić cenę pustą.', addPaper2:'Dodaj kolejną stronę', ePrice:'Wpisz cenę albo dodaj swoją ofertę.', eMat:'Czy materiał jest w cenie? Wybierz jedną odpowiedź.', ePriceBad:'Nie możemy odczytać tej ceny. Wpisz samą liczbę.',
+  q1T:'Twoja cena', lPrice:'Cena za całą pracę', q1Mat:'Czy materiał jest w cenie?', matYes:'Tak, materiał i robocizna', matNo:'Nie, tylko robocizna', uT:'Za co jest ta cena?', uEach:'Za jeden raz', uMonth:'Za jeden miesiąc', uJob:'Za całą pracę', lpEach:'Cena za jeden raz', lpMonth:'Cena za jeden miesiąc', eU:'Za co jest ta cena? Wybierz jedną odpowiedź.', uStay:'Ile dni może stać za tę cenę?', q2SubU:'Na przykład: więcej dni, większa waga, opony, pusty przejazd. Zostaw puste, jeśli nic nie kosztuje dodatkowo.', askRateN:'Prosimy o cenę za jeden raz albo za miesiąc i co kosztuje dodatkowo.', askCallN:'Dzwonimy za każdym razem, gdy potrzebujemy, i płacimy za każdy raz.', addPaper:'Twoja oferta', addPaperS:'Zdjęcie albo PDF. Jeśli wszystko jest w ofercie, możesz zostawić cenę pustą.', addPaper2:'Dodaj kolejną stronę', ePrice:'Wpisz cenę albo dodaj swoją ofertę.', eMat:'Czy materiał jest w cenie? Wybierz jedną odpowiedź.', ePriceBad:'Nie możemy odczytać tej ceny. Wpisz samą liczbę.',
   q2T:'Czego nie ma w Twojej cenie?', q2Sub:'Na przykład: pozwolenie, wywóz śmieci, dostawa. Zostaw puste, jeśli wszystko jest w cenie.', lOut:'Nie ma w mojej cenie', q2Miss:'Czy czegoś brakuje w naszym wyliczeniu?',
   q3T:'Ile to potrwa?', q3Sub:'Dni robocze na każdy przyjazd.', visit:n=>'Przyjazd '+n, vN:{rough:'Stan surowy (rough)', finish:'Wykończenie (finish)', under:'Pod ziemią', whole:'Cała praca', hang:'Montaż płyt', tape:'Szpachlowanie', dig:'Wykop', back:'Zasypka', pour:'Zalewanie'}, daysW:'dni', addVisit:'Dodaj przyjazd', q3Call:'Ile dni wcześniej mamy zadzwonić?', q3Note:'Coś jeszcze?',
   askDone:'Dziękujemy! Mamy Twoją cenę.', askDone2:'Przejrzymy ją i zadzwonimy, jeśli coś będzie niejasne.', askAgain:'Zmień moją cenę',
@@ -792,7 +792,7 @@ function setLang(l){
    QUESTIONS — one per screen
    ========================================================= */
 function stepList(){
-  if(S.mode === 'ask') return S.Q && S.Q.r && S.Q.r.sup ? ['q1','q2'] : ['q1','q2','q3'];
+  if(S.mode === 'ask') return S.Q && S.Q.r && (S.Q.r.sup || byRate()) ? ['q1','q2'] : ['q1','q2','q3'];
   if(S.mode === 'extra') return ['x1'];
   if(S.mode === 'finish') return S.fdoc === 'w9' ? ['w9','taxclass'] : [S.fdoc];
   const a = S.A, s = ['type','trade'];
@@ -946,7 +946,8 @@ const STEPS = {
     choiceList(b, [{v:'Yes', l:t('yes')}, {v:'No', l:t('no')}, {v:'Maybe', l:t('notSure')}], S.A.need1099, v => pickAndGo(() => S.A.need1099 = v));
   }, check:() => S.A.need1099 ? '' : 'eChoice' },
 
-  coi:{ q:'qCoi', doc:'coi', render(b){ docStep(b, 'coi'); }, check:() => '' },
+  // the certificate comes only from his insurance agent: he tells us who that is
+  coi:{ q:'qAgent', sub:'subAgent', render(b){ agentStep(b); }, check(){ const g = agentA(), em = String(g.em || '').trim(); return EMAIL_RE.test(em) || (S.mode !== 'finish' && !em && !g.n && !g.a && !g.ph) ? '' : ['agEm', 'eEmail']; } },
   license:{ q:'qLicense', sub:'subLicense', doc:'license', render(b){ docStep(b, 'license'); }, check:() => '' },
   w9:{ q:'qW9', sub:'subW9', doc:'w9', render(b){ docStep(b, 'w9'); }, check:() => '' },
 
@@ -995,6 +996,7 @@ function renderStep(){
     if(!d){ showNext = false; if(S.mode === 'apply') skip = def.doc === 'license' ? t('skip') : t('skipLater'); }
   }
   if(S.step === 'taxclass' && S.mode === 'finish') showNext = true;
+  if(S.step === 'coi'){ if(S.mode === 'finish') nb.textContent = t('send'); else if(!String(agentA().em || '').trim()) skip = t('skipLater'); }
   nb.classList.toggle('hidden', !showNext);
   sk.classList.toggle('hidden', !skip); sk.textContent = skip;
   show('step'); b.scrollTop = 0;
@@ -1006,7 +1008,7 @@ function go(dir){
   if(dir > 0){
     const def = STEPS[S.step], err = def.check();
     if(err){ if(Array.isArray(err)) fieldErr(err[0], t(err[1])); else toast(t(err)); return; }
-    if(S.mode === 'finish' && i === list.length - 1){ if(S.step === 'taxclass') finishTax(); else showStatus(); return; }
+    if(S.mode === 'finish' && i === list.length - 1){ if(S.step === 'taxclass') finishTax(); else if(S.step === 'coi') finishAgent(); else showStatus(); return; }
     if(S.mode === 'ask' && i === list.length - 1){ askSend(); return; }
     if(S.mode === 'extra'){ extraSend(); return; }
     if(S.step === 'review'){ submit(); return; }
@@ -1022,7 +1024,7 @@ function go(dir){
 }
 $('btnNext').onclick = () => go(1);
 $('btnBack').onclick = () => go(-1);
-$('btnSkip').onclick = () => go(1);
+$('btnSkip').onclick = () => { if(S.step === 'coi') S.A.agent = {}; go(1); };
 
 /* ---------- review ---------- */
 function renderReview(b){
@@ -1046,7 +1048,9 @@ function renderReview(b){
   const later = [];
   if(isC){
     b.appendChild(el('div', {class:'rvh', text:t('rDocs')}));
-    [['coi','qCoi'], ['license','qLicense'], ['w9','qW9']].forEach(([doc, q]) => {
+    const ag = a.agent || {}; if(!ag.em) later.push(t('rAgent'));
+    b.appendChild(row(t('rAgent'), ag.em ? [ag.n || ag.a, ag.em].filter(Boolean).join('\n') : t('later'), 'coi', !ag.em));
+    [['license','qLicense'], ['w9','qW9']].forEach(([doc, q]) => {
       const d = S.docs[doc];
       if(!d && doc !== 'license') later.push(t('docNames')[doc]);
       b.appendChild(row(t(q), d ? '✓ ' + (d.pages ? t('pagesN', d.pages) : d.name) + (d.status === 'wait' ? ' · ' + t('waitSignal') : '') : (doc === 'license' ? t('none') : t('later')), doc === 'w9' && S.mode === 'apply' ? 'ein' : doc, !d && doc !== 'license'));
@@ -1061,13 +1065,21 @@ function renderReview(b){
 /* =========================================================
    DOCUMENTS (COI, license, W-9)
    ========================================================= */
+function agentA(){ if(S.mode === 'finish') return S.fagent || (S.fagent = {}); return S.A.agent || (S.A.agent = {}); }
+function agentStep(b){
+  const g = agentA(), F = (key, k, label, o) => field(b, Object.assign({key, label:t(label), get:() => g[k], set:v => g[k] = v}, o));
+  F('agEm', 'em', 'lAgMail', {type:'email', mode:'email', cap:'off', spell:false, max:120});
+  F('agN', 'n', 'lAgName', {cap:'words', max:80, opt:true}); F('agA', 'a', 'lAgency', {cap:'words', max:100, opt:true}); F('agPh', 'ph', 'lAgPhone', {type:'tel', mode:'tel', cap:'off', max:40, opt:true});
+  if(S.mode === 'finish' && S.status && S.status.mail) b.append(el('p', {class:'sub', style:'margin-top:22px', text:t('agHow')}), el('div', {class:'holder', style:'white-space:pre-line', text:HOLDER}), el('p', {class:'sub', style:'margin-bottom:8px', text:t('coiRoles')}),
+    el('button', {class:'mini', type:'button', style:'margin-bottom:14px', text:'✉️ ' + t('sendAgent'), onclick:sendToAgent}));
+}
+async function finishAgent(){
+  if(S.sending) return; S.sending = true; busy(true, t('sending'));
+  const g = agentA(), agent = {}; ['a','n','em','ph'].forEach(k => { agent[k] = String(g[k] || '').trim(); });
+  try{ const r = await api('p_finish', {t:S.token, sid:S.fsid, cid:S.fcid, lang, agent}, 60000); Object.assign(S.status || (S.status = {}), {missing:r.missing, has:r.has, coiExp:r.coiExp, ag:r.ag || agent.n || agent.a || agent.em}); ls('bpp_status', JSON.stringify(S.status)); S.fagent = {}; busy(false); showStatus(); toast('✓ ' + t('sentOk')); }
+  catch(e){ busy(false); toast(errText(e), 6000); }finally{ S.sending = false; busy(false); }
+}
 function docStep(b, doc){
-  if(doc === 'coi'){
-    b.appendChild(el('p', {class:'sub', text:t('subCoi')}));
-    b.appendChild(el('div', {class:'holder', style:'white-space:pre-line', text:HOLDER}));
-    b.appendChild(el('p', {class:'sub', style:'margin-bottom:8px', text:t('coiRoles')}));
-    b.appendChild(el('button', {class:'mini', type:'button', style:'margin-bottom:14px', text:'✉️ ' + t('sendAgent'), onclick:sendToAgent}));
-  }
   if(doc === 'w9' && S.mode === 'finish' && S.status){ if(S.status.company) b.appendChild(el('p', {class:'sub', style:'margin-top:-6px;font-weight:650;color:var(--ink)', text:S.status.company})); if(S.status.w9y && !(S.fdocs.w9 && S.fdocs.w9.status === 'sent')) b.appendChild(el('div', {class:'note', text:t('w9For', S.status.w9y)})); }
   if(doc === 'w9' && !docs().w9) b.appendChild(el('p', {class:'sub', style:'margin-top:-6px', text:t('w9Tip')}));
   if(doc === 'w9' && !docs().w9) b.appendChild(el('p', {class:'sub', style:'margin-top:-6px'}, el('a', {href:W9_URL, target:'_blank', rel:'noopener', text:t('getW9')})));
@@ -1116,7 +1128,7 @@ function docLines(doc, d){
 }
 async function sendToAgent(){
   const co = S.mode === 'finish' && S.status ? S.status.company : (S.A.company || '').trim();
-  const text = 'Hello,\n\nPlease send me a certificate of liability insurance' + (co ? ' for ' + co : '') + ' with this certificate holder, listed as Additional Insured and Loss Payee:\n\n' + HOLDER + '\n\nThank you.';
+  const text = 'Hello,\n\nPlease send a certificate of liability insurance' + (co ? ' for ' + co : '') + ' straight to BreezePoint LLC, ' + S.status.mail + '. They accept it only from the insurance agent. The certificate holder, listed as Additional Insured and Loss Payee:\n\n' + HOLDER + '\n\nThank you.';
   try{ if(navigator.share){ await navigator.share({title:'Certificate of insurance', text}); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
   try{ await navigator.clipboard.writeText(text); toast(t('copied')); }catch(e){ sheet(t('sendAgent'), text, [], false); }
 }
@@ -1382,15 +1394,15 @@ function payload(){
       type:a.type, trades:(a.trades || []).slice(0, 3), trade:(a.trades || [])[0] || '', tradeOther:a.otherOn ? (a.tradeOther || '') : '',
       materials:a.type === 'supplier' ? (a.materials || '') : '', company:a.company, contact:a.contact, phone:a.phone, email:String(a.email || '').trim(),
       address:a.address, website:a.website || '', years:a.years || '', taxRes:a.taxRes || '', ein:list.includes('ein') ? (a.ein || '') : '',
-      need1099:a.need1099 || '', taxClass:S.docs.w9 ? (a.taxClass || '') : '', refs:a.refsAsk === 'yes' ? a.refs : []
+      need1099:a.need1099 || '', taxClass:S.docs.w9 ? (a.taxClass || '') : '', refs:a.refsAsk === 'yes' ? a.refs : [], agent:a.type !== 'supplier' && a.agent && a.agent.em ? a.agent : null
     },
-    files:Object.fromEntries(['coi','license','w9'].filter(k => S.docs[k] && S.docs[k].fileId && a.type !== 'supplier').map(k => [k, [S.docs[k].fileId]]))
+    files:Object.fromEntries(['license','w9'].filter(k => S.docs[k] && S.docs[k].fileId && a.type !== 'supplier').map(k => [k, [S.docs[k].fileId]]))
   };
 }
 async function submit(){
   if(S.sending) return; S.sending = true; busy(true, t('sending'));
   try{
-    if(S.A.type !== 'supplier') for(const doc of ['coi','license','w9']){
+    if(S.A.type !== 'supplier') for(const doc of ['license','w9']){
       const d = S.docs[doc];
       if(d && d.status !== 'ok'){ await upload(doc); const d2 = S.docs[doc]; if(d2 && d2.status !== 'ok') throw d2.status === 'wait' ? {net:true} : {code:'upload'}; }
     }
@@ -1404,7 +1416,7 @@ async function submit(){
       }
     }
     if(r.token){ S.token = r.token; ls('bpp_token', r.token); }
-    const done = {name:first(S.A.contact), email:String(S.A.email || '').trim(), missing:r.missing || [], type:S.A.type, token:r.token || ''};
+    const done = {name:first(S.A.contact), email:String(S.A.email || '').trim(), missing:(r.missing || []).filter(k => !(/^coi/.test(k) && S.A.agent && S.A.agent.em)), type:S.A.type, token:r.token || ''};
     ls('bpp_done', JSON.stringify(done));
     clearDraft(); applyText();
     busy(false); showDone();
@@ -1469,15 +1481,16 @@ function renderStatus(loading){
   const item = (icon, label, sub, need, btnText, fn) => el('div', {class:'si' + (need ? ' need' : '')}, el('span', {class:'ic', text:icon}),
     el('span', {class:'tx'}, el('span', {class:'l', text:label}), sub ? el('span', {class:'s', text:sub}) : null),
     btnText ? el('button', {class:'mini', type:'button', text:btnText, onclick:fn}) : null);
+  const agSub = () => st.ag ? t('agHas', st.ag) : t('agAsk'), agBtn = () => st.ag ? t('change') : t('agAdd');
   if(isC){
     if(!miss.length) jobsCard(b);
     if(miss.length){
       b.appendChild(el('div', {class:'rvh', text:t('stNeeded')}));
-      b.appendChild(el('div', {class:'sl'}, miss.map(k => item('📄', t('docNames')[k], k === 'coi_expired' && st.coiExp ? t('expiredOn', fmtDate(st.coiExp)) : k === 'w9' && st.w9y ? t('forYear', st.w9y) : '', true, t('stAdd'), () => startFinish(k === 'w9' ? 'w9' : 'coi')))));
+      b.appendChild(el('div', {class:'sl'}, miss.map(k => k === 'w9' ? item('📄', t('docNames')[k], st.w9y ? t('forYear', st.w9y) : '', true, t('stAdd'), () => startFinish('w9')) : item('📄', t('docNames')[k], (k === 'coi_expired' && st.coiExp ? t('expiredOn', fmtDate(st.coiExp)) + ' · ' : '') + agSub(), !st.ag, agBtn(), () => startFinish('coi')))));
     }
     if(miss.length) jobsCard(b);
     const onfile = [], extra = [];
-    if(!miss.some(k => /^coi/.test(k)) && !st.coiNA) onfile.push(item('✅', t('docNames').coi, st.coiExp ? t('stUntil', fmtDate(st.coiExp)) : '', false, t('stNew'), () => startFinish('coi')));
+    if(!miss.some(k => /^coi/.test(k)) && !st.coiNA) onfile.push(item('✅', t('docNames').coi, st.coiExp ? t('stUntil', fmtDate(st.coiExp)) : '', false, agBtn(), () => startFinish('coi')));
     if(!miss.includes('w9')) onfile.push(item('✅', t('docNames').w9, '', false, t('stNew'), () => startFinish('w9')));
     if(has.license) onfile.push(item('✅', t('docNames').license, '', false, t('stNew'), () => startFinish('license')));
     else extra.push(item('➕', t('docNames').license, '', false, t('stAdd'), () => startFinish('license')));
@@ -1522,7 +1535,7 @@ function detailsCard(b){
 }
 function forgetPartner(){ S.token = ''; S.det = null; S.status = null; ls('bpp_token', null); ls('bpp_status', null); ls('bpp_done', null); }
 function startFinish(doc){
-  S.mode = 'finish'; S.fdoc = doc; S.fdocs = {}; S.fsid = rid(); S.fcid = rid(); S.ftaxClass = undefined; S.ftaxAuto = ''; S.step = doc;
+  S.mode = 'finish'; S.fdoc = doc; S.fdocs = {}; S.fsid = rid(); S.fcid = rid(); S.ftaxClass = undefined; S.ftaxAuto = ''; S.fagent = {}; S.step = doc;
   ['coi','license','w9'].forEach(k => { idbDel('fin:' + k); delete mem['fin:' + k]; });
   renderStep();
 }
@@ -1602,10 +1615,13 @@ const todayIso = () => { const d = new Date(); return d.getFullYear() + '-' + St
 /* ---------- a price request ---------- */
 const VISITS = [[/plumb/i, ['under','rough','finish']], [/electric|hvac|heating|low volt|smart home/i, ['rough','finish']], [/drywall/i, ['hang','tape']], [/excavat|grading/i, ['dig','back']]];
 function askDraft(){ const d = {}; for(const k in S.qdocs){ const x = S.qdocs[k]; if(x && x.status === 'ok') d[k] = {name:x.name, size:x.size, pages:x.pages, thumb:x.thumb, fileId:x.fileId, status:'ok'}; } ls('bpp_q', JSON.stringify({t:S.Q.t, f:S.Q.f, sid:S.Q.sid, cid:S.Q.cid, docs:d, at:Date.now()})); }
+// a dumpster each time, a porta-potty every month: then the price is not for the whole job
+const byRate = () => !!(S.Q && S.Q.f && S.Q.r && S.Q.r.u && (S.Q.f.u === 'each' || S.Q.f.u === 'month')), bare = () => /^(dumpster|porta-potty)$/.test((S.Q.r || {}).thing || '');
 async function showAsk(){
   S.mode = 'ask'; linkWait();
   try{ S.Q.r = await api('p_ask', {t:S.Q.t}, 40000); }catch(e){ if(S.mode === 'ask') linkFail(e, showAsk); return; }
   if(!S.Q.f){ const d = lj('bpp_q'), mine = d && d.t === S.Q.t && Date.now() - d.at < 7*864e5; S.Q.f = mine ? d.f : {}; S.qdocs = mine ? d.docs || {} : {}; S.Q.sid = mine ? d.sid : rid(); S.Q.cid = mine ? d.cid : rid(); }
+  if(!S.Q.f.u && /^(each|month)$/.test(S.Q.r.u || '')) S.Q.f.u = S.Q.r.u;
   if(!S.Q.f.v){ const v = VISITS.find(x => x[0].test(S.Q.r.trade)); S.Q.f.v = (v ? v[1] : ['whole']).map(k => ({k, n:'', d:0})); }
   if(S.mode === 'ask' && (cur === 'link' || cur === 'status' || cur === 'welcome')) renderAsk();
 }
@@ -1614,7 +1630,8 @@ function renderAsk(){
     b.append(el('h1', {class:'hero', text:t('askT')}), usCard(r.house, tradeIn(r.trade), r.closed ? '' : late ? t('askLate') : r.due ? t('askBy', fmtDate(r.due)) : '', late));
     if(r.closed){ b.appendChild(el('div', {class:'note', text:t('askClosed')})); return; }
     if(r.sent) b.appendChild(el('div', {class:'note', text:'✓ ' + t('askSent', fmtDate(r.sent))}));
-    if((r.lines || []).length){ b.append(el('div', {class:'rvh', text:t(r.sup ? 'askListT' : 'askCount')}), el('ul', {class:'cnt'}, r.lines.map(cntRow)), el('p', {class:'sub', text:t(r.sup ? 'askListN' : 'askCountN')})); }
+    if(bare()) b.appendChild(el('p', {class:'sub', text:t('askRateN') + (r.u === 'each' ? ' ' + t('askCallN') : '')}));
+    else if((r.lines || []).length){ b.append(el('div', {class:'rvh', text:t(r.sup ? 'askListT' : 'askCount')}), el('ul', {class:'cnt'}, r.lines.map(cntRow)), el('p', {class:'sub', text:t(r.sup ? 'askListN' : 'askCountN')})); }
     else b.appendChild(el('p', {class:'sub', text:t(r.sup ? 'askListN' : 'askPlansN')}));
     f.append(el('button', {class:'btn primary big', type:'button', text:r.sent ? t('askAgain') : t('askGo'), onclick:() => { S.mode = 'ask'; S.step = 'q1'; renderStep(); }}), el('button', {class:'link', type:'button', text:t('askNoGo'), onclick:askNo}));
   });
@@ -1625,23 +1642,27 @@ function askBox(title, ph, btn, send){                   // a small question wit
   $('sheetWrap').classList.add('on');
 }
 function askNo(){ askBox(t('askNoQ'), t('askNoWhy'), t('askNoSend'), async note => { await api('p_price', {t:S.Q.t, sid:rid(), cid:rid(), lang, no:1, note}, 60000); linkSay('👍', () => t('askNoDone')); }); }
+function callChips(b){ const f = S.Q.f; b.appendChild(el('div', {class:'rvh', text:t('q3Call')}));
+  const ch = el('div', {class:'chips'}), days = byRate() ? [2,3,5,7] : [3,7,14,21,30], dr = () => { ch.innerHTML = ''; days.forEach(n => ch.appendChild(el('button', {type:'button', class:f.c === n ? 'on' : '', text:n + ' ' + (lang === 'uk' ? plUk(n, 'день', 'дні', 'днів') : t('daysW')), onclick:() => { f.c = f.c === n ? 0 : n; saveDraft(); dr(); }}))); }; dr(); b.appendChild(ch); }
 STEPS.q1 = { q:'q1T', render(b){
-  const f = S.Q.f; amount(b, {key:'price', label:t('lPrice'), get:() => f.p, set:v => f.p = v});
-  if(!S.Q.r.sup){ b.appendChild(el('div', {class:'rvh', text:t('q1Mat')})); pickOne(b, [{v:1, l:t('matYes'), icon:'📦'}, {v:0, l:t('matNo'), icon:'🔨'}], () => f.m, v => f.m = v); }
+  const f = S.Q.f; if(S.Q.r.u){ b.appendChild(el('div', {class:'rvh', style:'margin-top:0', text:t('uT')})); pickOne(b, (bare() && S.Q.r.u === 'month' ? ['month','each','job'] : ['each','month','job']).map(v => ({v, l:t({each:'uEach', month:'uMonth', job:'uJob'}[v]), icon:{each:'1️⃣', month:'📅', job:'🏠'}[v]})), () => f.u, v => { if(f.u !== v){ f.u = v; renderStep(); } }); }
+  amount(b, {key:'price', label:t(byRate() ? (f.u === 'each' ? 'lpEach' : 'lpMonth') : 'lPrice'), get:() => f.p, set:v => f.p = v});
+  if(f.u === 'each' && byRate() && S.Q.r.thing) b.appendChild(el('div', {class:'vrow'}, el('span', {text:t('uStay')}), stepper(() => f.s, v => f.s = v, 400, t('uStay'))));
+  if(!S.Q.r.sup && !byRate() && !bare()){ b.appendChild(el('div', {class:'rvh', text:t('q1Mat')})); pickOne(b, [{v:1, l:t('matYes'), icon:'📦'}, {v:0, l:t('matNo'), icon:'🔨'}], () => f.m, v => f.m = v); }
   b.append(el('div', {class:'rvh', text:t('addPaper') + ' (' + t('optional') + ')'}), el('p', {class:'sub', style:'margin:0', text:t('addPaperS')})); fileList(b, 'bid', 4);
-}, check(){ const f = S.Q.f, has = Object.keys(S.qdocs).length, n = priceOf(f.p); if((f.p || '').trim() && !(n > 0)) return ['price','ePriceBad']; if(!(n > 0) && !has) return ['price','ePrice']; if(n > 0 && !S.Q.r.sup && f.m !== 0 && f.m !== 1) return 'eMat'; return ''; } };
-STEPS.q2 = { q:'q2T', sub:'q2Sub', render(b){
+}, check(){ const f = S.Q.f, has = Object.keys(S.qdocs).length, n = priceOf(f.p); if(S.Q.r.u && !f.u) return 'eU'; if((f.p || '').trim() && !(n > 0)) return ['price','ePriceBad']; if(!(n > 0) && !has) return ['price','ePrice']; if(n > 0 && !S.Q.r.sup && !byRate() && !bare() && f.m !== 0 && f.m !== 1) return 'eMat'; return ''; } };
+STEPS.q2 = { q:'q2T', sub:() => byRate() ? 'q2SubU' : 'q2Sub', render(b){
   const f = S.Q.f; field(b, {key:'out', label:t('lOut'), area:true, max:1500, opt:true, get:() => f.o, set:v => f.o = v});
   if((S.Q.r.lines || []).length) field(b, {key:'missed', label:t('q2Miss'), area:true, max:1500, opt:true, get:() => f.x, set:v => f.x = v});
-  if(S.Q.r.sup) field(b, {key:'note', label:t('supNote'), area:true, max:1500, opt:true, get:() => f.n, set:v => f.n = v});
+  if(byRate()){ callChips(b); field(b, {key:'note', label:t('q3Note'), area:true, max:1500, opt:true, get:() => f.n, set:v => f.n = v}); }
+  else if(S.Q.r.sup) field(b, {key:'note', label:t('supNote'), area:true, max:1500, opt:true, get:() => f.n, set:v => f.n = v});
 }, check:() => '' };
 STEPS.q3 = { q:'q3T', sub:'q3Sub', render(b){
   const f = S.Q.f, box = el('div'); b.appendChild(box);
   const draw = () => { box.innerHTML = ''; f.v.forEach((v, i) => { const n = el('input', {class:'field', maxlength:'60', 'aria-label':t('visit', i + 1)}); n.value = v.n || (v.k ? t('vN')[v.k] : ''); n.placeholder = t('visit', i + 1); n.addEventListener('input', () => { v.n = n.value; if(!n.value) v.k = ''; saveDraft(); });
       box.appendChild(el('div', {class:'vrow'}, n, stepper(() => v.d, x => v.d = x, 250))); });
     if(f.v.length < 6) box.appendChild(el('button', {class:'link', type:'button', style:'text-align:left;padding-left:2px', text:'+ ' + t('addVisit'), onclick:() => { f.v.push({k:'', n:'', d:0}); saveDraft(); draw(); }})); };
-  draw(); b.appendChild(el('div', {class:'rvh', text:t('q3Call')}));
-  const ch = el('div', {class:'chips'}), dr = () => { ch.innerHTML = ''; [3,7,14,21,30].forEach(n => ch.appendChild(el('button', {type:'button', class:f.c === n ? 'on' : '', text:n + ' ' + t('daysW'), onclick:() => { f.c = f.c === n ? 0 : n; saveDraft(); dr(); }}))); }; dr(); b.appendChild(ch);
+  draw(); callChips(b);
   field(b, {key:'note', label:t('q3Note'), area:true, max:1500, opt:true, get:() => f.n, set:v => f.n = v});
 }, check:() => '' };
 async function sendFiles(){                              // everything that isn't up yet goes up now
@@ -1654,7 +1675,7 @@ async function withFiles(go){                            // a file that is no lo
 async function askSend(){
   if(S.sending) return; S.sending = true; busy(true, t('sending')); const f = S.Q.f, n = priceOf(f.p);
   try{
-    await withFiles(files => api('p_price', {t:S.Q.t, sid:S.Q.sid, cid:S.Q.cid, lang, price:n > 0 ? n : '', mat:f.m, out:f.o || '', missed:f.x || '', call:f.c || 0, note:f.n || '', files, visits:f.v.filter(v => v.d > 0).map((v, i) => ({n:v.n || (v.k ? STR.en.vN[v.k] : 'Visit ' + (i + 1)), d:v.d}))}, 120000));
+    await withFiles(files => api('p_price', {t:S.Q.t, sid:S.Q.sid, cid:S.Q.cid, lang, price:n > 0 ? n : '', ...(S.Q.r.u && f.u ? {u:f.u, inc:f.u === 'each' ? f.s || 0 : 0} : {}), mat:byRate() || bare() ? null : f.m, out:f.o || '', missed:f.x || '', call:f.c || 0, note:f.n || '', files, visits:(byRate() ? [] : f.v).filter(v => v.d > 0).map((v, i) => ({n:v.n || (v.k ? STR.en.vN[v.k] : 'Visit ' + (i + 1)), d:v.d}))}, 120000));
     Object.keys(S.qdocs).forEach(k => { idbDel('q:' + k); delete mem['q:' + k]; }); ls('bpp_q', null); S.qdocs = {}; S.Q.f = null; busy(false);
     linkSay('✅', () => t('askDone'), () => t('askDone2'), () => t('askAgain'), showAsk);
   }catch(e){ busy(false); toast(errText(e), 6000); }finally{ S.sending = false; busy(false); }
