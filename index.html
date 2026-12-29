@@ -28,6 +28,7 @@ a{color:var(--green-dk)}
 .top{display:flex;align-items:center;gap:8px;padding:10px 12px 6px 16px;min-height:58px}
 .brand{flex:1;display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.2px;min-width:0}
 .brand img{height:34px;width:auto}
+a.brand{color:inherit;text-decoration:none;min-height:44px}
 .iconbtn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:26px;flex:none}
 .iconbtn:active{background:var(--line)}
 .langbtn{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px;flex:none}
@@ -225,7 +226,7 @@ input[type=file]{display:none}
 
 <!-- WELCOME -->
 <section id="welcome" class="screen">
-  <div class="top"><div class="brand"><img src="icons/logo.png" alt=""><span>BreezePoint</span></div><button class="langbtn" data-lang></button></div>
+  <div class="top"><a class="brand" href="https://breezepoint.homes/"><img src="icons/logo.png" alt=""><span>BreezePoint</span></a><button class="langbtn" data-lang></button></div>
   <div class="body">
     <h1 class="hero" data-t="wTitle"></h1>
     <p class="lead" data-t="wText"></p>
@@ -295,21 +296,21 @@ input[type=file]{display:none}
 
 <!-- SENT -->
 <section id="done" class="screen">
-  <div class="top"><div class="brand"><img src="icons/logo.png" alt=""><span>BreezePoint</span></div><button class="langbtn" data-lang></button></div>
+  <div class="top"><a class="brand" href="https://breezepoint.homes/"><img src="icons/logo.png" alt=""><span>BreezePoint</span></a><button class="langbtn" data-lang></button></div>
   <div class="body" id="doneBody"></div>
   <div class="bottom" id="doneBottom"></div>
 </section>
 
 <!-- PAGES FROM A LINK: a price request, "I agree", or "sent" -->
 <section id="link" class="screen">
-  <div class="top"><div class="brand"><img src="icons/logo.png" alt=""><span>BreezePoint</span></div><button class="langbtn" data-lang></button></div>
+  <div class="top"><a class="brand" href="https://breezepoint.homes/"><img src="icons/logo.png" alt=""><span>BreezePoint</span></a><button class="langbtn" data-lang></button></div>
   <div class="body" id="linkBody"></div>
   <div class="bottom" id="linkBottom"></div>
 </section>
 
 <!-- PERSONAL PAGE (returning partner) -->
 <section id="status" class="screen">
-  <div class="top"><div class="brand"><img src="icons/logo.png" alt=""><span>BreezePoint</span></div><button class="langbtn" data-lang></button></div>
+  <div class="top"><a class="brand" href="https://breezepoint.homes/"><img src="icons/logo.png" alt=""><span>BreezePoint</span></a><button class="langbtn" data-lang></button></div>
   <div class="body" id="statusBody"></div>
 </section>
 
@@ -325,7 +326,7 @@ input[type=file]{display:none}
    ========================================================= */
 // Same web app link as the BP Money app (BP Sheet script → Deploy → Manage deployments)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwDtKAcMgS8cnfoxIh0Lg1ernixxZJvID6vpswU-tpVlPIht-3noQYb4qjIwOu0xZrDsA/exec';
-const VERSION = '2.0';
+const VERSION = '2.1';
 const MAX_MB = 10;                 // per document (the script refuses bigger)
 const PHOTO_MAX = 2200;            // longest side of a plain photo page (px), when the scanner can't start
 const LANGS = ['en','es','uk','pl'];
@@ -398,6 +399,7 @@ en:{
   scannerSimple:'The scanner could not start, so the photo is used as is.', finding:'Finding the page…', preparing:'Preparing the PDF…', noPhoto:'Couldn’t open that picture. Try again.',
   addPage:'Add page', bw:'Black & white', color:'Color', pageTip:'Tap a page to turn, adjust, retake or delete it.', pageN:n=>'Page '+n,
   rotate:'Turn', adjust:'Adjust corners', retakePage:'Retake photo', deletePage:'Delete page', discardScan:'Delete this scan?', del:'Delete',
+  clBtn:'Close this window', clDone:'All done', clText:'You can close this window now.', clSite:'Go to breezepoint.homes',
   doneTitle:n=>n?'Thank you, '+n+'!':'Thank you!', doneText:e=>'We received your information. A confirmation with your personal link is on its way to '+e+'.',
   doneSupplier:'We received your information. We’ll contact you when a project needs what you supply.', doneNoLink:'We received your information.',
   stillNeeded:'Still needed:', addNow:'Add them now', laterHint:'Or later: open the link in our email anytime, from any phone.',
@@ -451,6 +453,7 @@ es:{
   scannerSimple:'El escáner no pudo iniciar; se usa la foto tal cual.', finding:'Buscando la página…', preparing:'Preparando el PDF…', noPhoto:'No se pudo abrir la foto. Inténtelo de nuevo.',
   addPage:'Agregar página', bw:'Blanco y negro', color:'Color', pageTip:'Toque una página para girarla, ajustarla, repetirla o borrarla.', pageN:n=>'Página '+n,
   rotate:'Girar', adjust:'Ajustar esquinas', retakePage:'Repetir foto', deletePage:'Borrar página', discardScan:'¿Borrar este escaneo?', del:'Borrar',
+  clBtn:'Cerrar esta ventana', clDone:'Todo listo', clText:'Ya puede cerrar esta ventana.', clSite:'Ir a breezepoint.homes',
   doneTitle:n=>n?'¡Gracias, '+n+'!':'¡Gracias!', doneText:e=>'Recibimos su información. Le enviamos una confirmación con su enlace personal a '+e+'.',
   doneSupplier:'Recibimos su información. Le contactaremos cuando un proyecto necesite lo que usted suministra.', doneNoLink:'Recibimos su información.',
   stillNeeded:'Todavía falta:', addNow:'Agregarlos ahora', laterHint:'O después: abra el enlace de nuestro correo cuando quiera, desde cualquier teléfono.',
@@ -504,6 +507,7 @@ uk:{
   scannerSimple:'Сканер не запустився, тож фото використано як є.', finding:'Шукаємо сторінку…', preparing:'Готуємо PDF…', noPhoto:'Не вдалося відкрити фото. Спробуйте ще раз.',
   addPage:'Додати сторінку', bw:'Чорно-біле', color:'Кольорове', pageTip:'Торкніться сторінки, щоб повернути, підрівняти, перезняти чи видалити її.', pageN:n=>'Сторінка '+n,
   rotate:'Повернути', adjust:'Підрівняти кути', retakePage:'Перезняти фото', deletePage:'Видалити сторінку', discardScan:'Видалити цей скан?', del:'Видалити',
+  clBtn:'Закрити це вікно', clDone:'Готово', clText:'Тепер ви можете закрити це вікно.', clSite:'Перейти на breezepoint.homes',
   doneTitle:n=>n?'Дякуємо, '+n+'!':'Дякуємо!', doneText:e=>'Ми отримали ваші дані. Підтвердження з особистим посиланням надіслано на '+e+'.',
   doneSupplier:'Ми отримали ваші дані. Зв’яжемося з вами, коли для проєкту знадобиться те, що ви постачаєте.', doneNoLink:'Ми отримали ваші дані.',
   stillNeeded:'Ще потрібно:', addNow:'Додати зараз', laterHint:'Або пізніше: відкрийте посилання з нашого листа будь-коли, з будь-якого телефона.',
@@ -557,6 +561,7 @@ pl:{
   scannerSimple:'Skaner się nie uruchomił, więc zdjęcie zostanie użyte bez zmian.', finding:'Szukam strony…', preparing:'Przygotowuję PDF…', noPhoto:'Nie udało się otworzyć zdjęcia. Spróbuj ponownie.',
   addPage:'Dodaj stronę', bw:'Czarno-białe', color:'Kolorowe', pageTip:'Dotknij strony, aby ją obrócić, poprawić, powtórzyć lub usunąć.', pageN:n=>'Strona '+n,
   rotate:'Obróć', adjust:'Popraw rogi', retakePage:'Zrób zdjęcie ponownie', deletePage:'Usuń stronę', discardScan:'Usunąć ten skan?', del:'Usuń',
+  clBtn:'Zamknij to okno', clDone:'Gotowe', clText:'Możesz teraz zamknąć to okno.', clSite:'Przejdź do breezepoint.homes',
   doneTitle:n=>n?'Dziękujemy, '+n+'!':'Dziękujemy!', doneText:e=>'Otrzymaliśmy Twoje informacje. Potwierdzenie z osobistym linkiem wysłaliśmy na '+e+'.',
   doneSupplier:'Otrzymaliśmy Twoje informacje. Skontaktujemy się, gdy projekt będzie potrzebował tego, co dostarczasz.', doneNoLink:'Otrzymaliśmy Twoje informacje.',
   stillNeeded:'Jeszcze potrzebne:', addNow:'Dodaj teraz', laterHint:'Albo później: otwórz link z naszego e-maila w dowolnej chwili, na dowolnym telefonie.',
@@ -702,6 +707,7 @@ async function api(action, payload, timeout){
   finally{ clearTimeout(tm); }
   if(!j) throw {code:'server'};
   if(j.error) throw {code:j.error, doc:j.doc};
+  if(action === 'p_finish' || action === 'p_details') S.did = 1;      // something of his came in: his page offers to close
   return j;
 }
 function errText(e){
@@ -1429,6 +1435,11 @@ async function submit(){
   finally{ S.sending = false; busy(false); }
 }
 
+/* ---------- finished: he can close the window ---------- */
+// A browser lets a page close itself only when a link opened it in its own window. Where it says no, he reads that he is done
+function closeBtn(kind){ return el('button', {class:'btn ' + (kind || 'primary'), type:'button', 'data-close':1, text:t('clBtn'), onclick:closeWin}); }
+function closeWin(){ try{ window.close(); }catch(e){} setTimeout(() => { if(!window.closed) linkPage((b, f) => { b.append(el('div', {class:'big-ok', text:'✅'}), el('h1', {class:'hero ctr', text:t('clDone')}), el('p', {class:'lead ctr', text:t('clText')})); f.appendChild(el('a', {class:'btn secondary', href:'https://breezepoint.homes/', style:'text-decoration:none;color:inherit'}, t('clSite'))); }); }, 400); }
+
 /* ---------- after sending ---------- */
 function showDone(){ renderDone(); show('done'); }
 function renderDone(){
@@ -1446,6 +1457,7 @@ function renderDone(){
       bt.appendChild(el('p', {class:'small muted', style:'text-align:center;margin:4px 0 0', text:t('laterHint')}));
     }
   }
+  bt.appendChild(closeBtn(miss.length && d.type !== 'supplier' && d.token ? 'secondary' : ''));
 }
 
 /* =========================================================
@@ -1503,6 +1515,7 @@ function renderStatus(loading){
     if(onfile.length){ b.appendChild(el('div', {class:'rvh', text:t('stOnFile')})); b.appendChild(el('div', {class:'sl'}, onfile)); }
     if(extra.length){ b.appendChild(el('div', {class:'rvh', text:t('stOptional')})); b.appendChild(el('div', {class:'sl'}, extra)); }
   }
+  if(!S.statusOffline && !S.det && (S.did || !miss.length)) b.appendChild(el('div', {style:'margin-top:26px'}, closeBtn()));
   b.appendChild(el('button', {class:'link', style:'margin-top:26px', text:t('stNotYou', st.company), onclick:() => sheet(t('notYouQ'), '', [{label:t('start'), kind:'primary', fn:() => { forgetPartner(); showWelcome(); }}])}));
 }
 // Taken from his proposal: he fixes it and confirms once, then the page never shows it again
@@ -1613,7 +1626,7 @@ async function smallPhoto(file){
 function linkPage(draw){ const b = $('linkBody'), f = $('linkBottom'); b.innerHTML = ''; f.innerHTML = ''; S.redraw = () => linkPage(draw); draw(b, f); show('link'); b.scrollTop = 0; }
 function linkWait(){ linkPage(b => b.appendChild(el('div', {style:'display:flex;justify-content:center;margin-top:60px'}, el('span', {class:'spin lg'})))); }
 function linkFail(e, again){ linkPage((b, f) => { const bad = e && e.code === 'bad_link'; b.appendChild(el('p', {class:'lead', style:'margin-top:30px', text:bad ? t('badLink') : e && e.net ? t('netPage') : errText(e)})); if(!bad) f.appendChild(el('button', {class:'btn primary', type:'button', text:t('retry'), onclick:again})); }); }
-function linkSay(icon, title, text, btn, fn){ linkPage((b, f) => { b.append(el('div', {class:'big-ok', text:icon}), el('h1', {class:'hero ctr', text:title()})); if(text) b.appendChild(el('p', {class:'lead ctr', text:text()})); if(btn) f.appendChild(el('button', {class:'btn secondary', type:'button', text:btn(), onclick:fn})); }); }
+function linkSay(icon, title, text, btn, fn){ linkPage((b, f) => { b.append(el('div', {class:'big-ok', text:icon}), el('h1', {class:'hero ctr', text:title()})); if(text) b.appendChild(el('p', {class:'lead ctr', text:text()})); f.appendChild(closeBtn()); if(btn) f.appendChild(el('button', {class:'btn secondary', type:'button', text:btn(), onclick:fn})); }); }
 const usCard = (a1, a2, a3, late) => el('div', {class:'ask'}, el('span', {class:'a1', text:a1}), a2 ? el('span', {class:'a2', text:a2}) : null, a3 ? el('span', {class:'a3' + (late ? ' late' : ''), text:a3}) : null);
 const todayIso = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 
@@ -1700,8 +1713,8 @@ function renderAgree(){
     if(!ord) b.append(el('div', {class:'card', style:'white-space:pre-line;font-size:18px', text:r.what}), el('div', {class:'pbig', text:usd(r.price, 1)}), r.days ? el('p', {class:'sub', style:'font-size:18px', text:'+ ' + t('agDays', r.days)}) : '');
     else { b.appendChild(el('ul', {class:'cnt'}, (r.lines || []).map(l => kv([l.q, l.t].filter(Boolean).join(' × '), l.p ? usd(l.p, 1) : '') || el('li', null, el('span', {text:[l.q, l.t].filter(Boolean).join(' × ')}))), kv(t('oShip'), r.ship ? usd(r.ship, 1) : ''), kv(t('oTax'), r.tax ? usd(r.tax, 1) : ''), kv(t('oTotal'), usd(r.price, 1))));
       const more = [kv(t('oDay'), r.day ? fmtDate(r.day) : ''), kv(t('oPay'), r.pay ? fmtDate(r.pay) : ''), kv(t('oLate'), r.late), kv(t('oRet'), r.ret), kv(t('oWar'), r.war), kv(t('oNote'), r.note)].filter(Boolean); if(more.length) b.appendChild(el('ul', {class:'cnt'}, more)); }
-    if(r.st === 'agreed'){ b.append(el('div', {class:'note', style:'font-size:17px;font-weight:650', text:'✓ ' + t('agDone', fmtDate(r.at)) + ' ' + t('agCopy')})); return; }
-    if(r.st === 'no'){ b.appendChild(el('div', {class:'note', text:t('agNoDone')})); return; }
+    if(r.st === 'agreed'){ b.append(el('div', {class:'note', style:'font-size:17px;font-weight:650', text:'✓ ' + t('agDone', fmtDate(r.at)) + ' ' + t('agCopy')})); f.appendChild(closeBtn()); return; }
+    if(r.st === 'no'){ b.appendChild(el('div', {class:'note', text:t('agNoDone')})); f.appendChild(closeBtn()); return; }
     if(r.st !== 'open'){ b.appendChild(el('div', {class:'note y', text:t('agClosed')})); return; }
     b.appendChild(el('p', {class:'sub', style:'margin-top:14px', text:t(ord ? 'agTextO' : 'agText')}));
     const inp = field(b, {key:'agname', label:t('agName'), ac:'name', cap:'words', max:80, get:() => S.G.name, set:v => S.G.name = v});
