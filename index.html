@@ -325,7 +325,7 @@ input[type=file]{display:none}
    ========================================================= */
 // Same web app link as the BP Money app (BP Sheet script → Deploy → Manage deployments)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwDtKAcMgS8cnfoxIh0Lg1ernixxZJvID6vpswU-tpVlPIht-3noQYb4qjIwOu0xZrDsA/exec';
-const VERSION = '1.9';
+const VERSION = '2.0';
 const MAX_MB = 10;                 // per document (the script refuses bigger)
 const PHOTO_MAX = 2200;            // longest side of a plain photo page (px), when the scanner can't start
 const LANGS = ['en','es','uk','pl'];
@@ -359,7 +359,7 @@ en:{
   wDocs:'If you can, have your W-9 and the email of your insurance agent ready. You can also skip them and send them later.',
   start:'Start', continueDraft:'Continue where you left off', startOver:'Start over', startOverQ:'Start over? Your answers on this phone will be cleared.',
   qType:'What do you do?', tContractor:'Contractor', tContractorSub:'My crew does the work: build, install, repair', tSupplier:'Material supplier', tSupplierSub:'I sell or deliver materials',
-  qTrade:'What are your trades?', subTrade:'Pick up to 3. Start with your main trade.', subSupply:'Pick up to 3.', eMax:'You can pick up to 3.', qSupply:'What do you supply?', search:'Search', other:'Other / not listed', otherTrade:'Your trade', otherSupply:'What kind of materials',
+  qTrade:'What are your trades?', subTrade:'Pick up to 5. Start with your main trade.', subSupply:'Pick up to 5.', eMax:'You can pick up to 5.', qSupply:'What do you supply?', search:'Search', other:'Other / not listed', otherTrade:'Your trade', otherSupply:'What kind of materials',
   qMaterials:'Tell us more about what you supply', subMaterials:'Products, brands, anything that helps. Optional.', phMaterials:'For example: LED fixtures, recessed lights',
   qWho:'Your company', lCompany:'Company name', hCompany:'If you work for yourself, type your own name.', lContact:'Your name',
   qReach:'How can we reach you?', lPhone:'Phone', lEmail:'Email', hEmail:'We send a confirmation and your personal link here.',
@@ -368,7 +368,7 @@ en:{
   qTaxRes:'Where does your company pay taxes?', resUS:'In the United States', resOut:'Outside the United States',
   qEin:'Your EIN (tax ID)', subEin:'9 digits, like 12-3456789. It is on your W-9. You can leave it blank and send it later.', lEin:'EIN',
   q1099:'Do you need a 1099 form from us at year-end?', yes:'Yes', no:'No', notSure:'Not sure',
-  qAgent:'Who is your insurance agent?', subAgent:'We accept insurance certificates only straight from the insurance agent. Tell us who yours is, and we ask for the certificate. You don’t have to upload anything.', lAgName:'Agent’s name', lAgency:'Agency', lAgMail:'Agent’s email', lAgPhone:'Agent’s phone', agHow:'Want it faster? Send this to your agent yourself. The certificate must list:', rAgent:'Insurance agent', agAsk:'comes from your insurance agent', agHas:n=>'we ask '+n+' for it', agAdd:'Add agent', qCoi:'Insurance certificate (COI)', subCoi:'Your insurance agent can send it. It must list:', coiRoles:'as Additional Insured and Loss Payee.',
+  qAgent:'Who is your insurance agent?', subAgent:'We accept insurance certificates only straight from the insurance agent. Tell us who yours is, and we ask for the certificate. You don’t have to upload anything.', lAgName:'Agent’s name', lAgency:'Agency', lAgMail:'Agent’s email', lAgPhone:'Agent’s phone', agHow:'Want it faster? Send this to your agent yourself. The certificate must list:', rAgent:'Insurance agent', agAsk:'comes from your insurance agent', agHas:n=>'we ask '+n+' for it', agAdd:'Add agent', agTwo:'+ I have a second insurance agent', agTwoH:'Second insurance agent', qCoi:'Insurance certificate (COI)', subCoi:'Your insurance agent can send it. It must list:', coiRoles:'as Additional Insured and Loss Payee.',
   sendAgent:'Send this to my agent', copied:'Copied. Paste it in a message to your agent.',
   qLicense:'Contractor license', subLicense:'Only if your trade needs one, like plumbing or electrical.',
   qW9:'W-9 form', subW9:'The IRS form with your tax ID. We need it to pay you.', getW9:'Get a blank W-9 (irs.gov)',
@@ -412,7 +412,7 @@ es:{
   wDocs:'Si puede, tenga a mano su W-9 y el correo de su agente de seguros. También puede saltarlos y enviarlos después.',
   start:'Empezar', continueDraft:'Continuar donde lo dejó', startOver:'Empezar de nuevo', startOverQ:'¿Empezar de nuevo? Se borrarán sus respuestas en este teléfono.',
   qType:'¿A qué se dedica?', tContractor:'Contratista', tContractorSub:'Mi equipo hace el trabajo: construir, instalar, reparar', tSupplier:'Proveedor de materiales', tSupplierSub:'Vendo o entrego materiales',
-  qTrade:'¿Cuáles son sus oficios?', subTrade:'Elija hasta 3. Empiece por su oficio principal.', subSupply:'Elija hasta 3.', eMax:'Puede elegir hasta 3.', qSupply:'¿Qué suministra?', search:'Buscar', other:'Otro / no está en la lista', otherTrade:'Su oficio', otherSupply:'Qué tipo de materiales',
+  qTrade:'¿Cuáles son sus oficios?', subTrade:'Elija hasta 5. Empiece por su oficio principal.', subSupply:'Elija hasta 5.', eMax:'Puede elegir hasta 5.', qSupply:'¿Qué suministra?', search:'Buscar', other:'Otro / no está en la lista', otherTrade:'Su oficio', otherSupply:'Qué tipo de materiales',
   qMaterials:'Cuéntenos más sobre lo que suministra', subMaterials:'Productos, marcas, lo que ayude. Opcional.', phMaterials:'Por ejemplo: lámparas LED, luces empotradas',
   qWho:'Su empresa', lCompany:'Nombre de la empresa', hCompany:'Si trabaja por su cuenta, escriba su nombre.', lContact:'Su nombre',
   qReach:'¿Cómo le contactamos?', lPhone:'Teléfono', lEmail:'Correo electrónico', hEmail:'Aquí le enviamos la confirmación y su enlace personal.',
@@ -421,7 +421,7 @@ es:{
   qTaxRes:'¿Dónde paga impuestos su empresa?', resUS:'En Estados Unidos', resOut:'Fuera de Estados Unidos',
   qEin:'Su EIN (número fiscal)', subEin:'9 dígitos, como 12-3456789. Está en su W-9. Puede dejarlo en blanco y enviarlo después.', lEin:'EIN',
   q1099:'¿Necesita un formulario 1099 de nosotros al final del año?', yes:'Sí', no:'No', notSure:'No estoy seguro',
-  qAgent:'¿Quién es su agente de seguros?', subAgent:'Aceptamos certificados de seguro solo directamente del agente de seguros. Díganos quién es el suyo y nosotros le pedimos el certificado. No tiene que subir nada.', lAgName:'Nombre del agente', lAgency:'Agencia', lAgMail:'Correo del agente', lAgPhone:'Teléfono del agente', agHow:'¿Lo quiere más rápido? Envíe esto usted mismo a su agente. El certificado debe incluir a:', rAgent:'Agente de seguros', agAsk:'lo envía su agente de seguros', agHas:n=>'se lo pedimos a '+n, agAdd:'Agregar agente', qCoi:'Certificado de seguro (COI)', subCoi:'Su agente de seguros se lo puede enviar. Debe incluir a:', coiRoles:'como Additional Insured (asegurado adicional) y Loss Payee (beneficiario).',
+  qAgent:'¿Quién es su agente de seguros?', subAgent:'Aceptamos certificados de seguro solo directamente del agente de seguros. Díganos quién es el suyo y nosotros le pedimos el certificado. No tiene que subir nada.', lAgName:'Nombre del agente', lAgency:'Agencia', lAgMail:'Correo del agente', lAgPhone:'Teléfono del agente', agHow:'¿Lo quiere más rápido? Envíe esto usted mismo a su agente. El certificado debe incluir a:', rAgent:'Agente de seguros', agAsk:'lo envía su agente de seguros', agHas:n=>'se lo pedimos a '+n, agAdd:'Agregar agente', agTwo:'+ Tengo un segundo agente de seguros', agTwoH:'Segundo agente de seguros', qCoi:'Certificado de seguro (COI)', subCoi:'Su agente de seguros se lo puede enviar. Debe incluir a:', coiRoles:'como Additional Insured (asegurado adicional) y Loss Payee (beneficiario).',
   sendAgent:'Enviar esto a mi agente', copied:'Copiado. Péguelo en un mensaje a su agente.',
   qLicense:'Licencia de contratista', subLicense:'Solo si su oficio la requiere, como plomería o electricidad.',
   qW9:'Formulario W-9', subW9:'El formulario del IRS con su número fiscal. Lo necesitamos para pagarle.', getW9:'Descargar un W-9 en blanco (irs.gov)',
@@ -465,7 +465,7 @@ uk:{
   wDocs:'Якщо можете, підготуйте форму W-9 та ел. адресу вашого страхового агента. Їх можна пропустити й надіслати пізніше.',
   start:'Почати', continueDraft:'Продовжити з того ж місця', startOver:'Почати спочатку', startOverQ:'Почати спочатку? Ваші відповіді на цьому телефоні буде видалено.',
   qType:'Чим ви займаєтеся?', tContractor:'Підрядник', tContractorSub:'Моя бригада виконує роботи: будівництво, монтаж, ремонт', tSupplier:'Постачальник матеріалів', tSupplierSub:'Я продаю або постачаю матеріали',
-  qTrade:'Які ваші спеціальності?', subTrade:'Виберіть до 3. Почніть з основної.', subSupply:'Виберіть до 3.', eMax:'Можна вибрати до 3.', qSupply:'Що ви постачаєте?', search:'Пошук', other:'Інше / немає в списку', otherTrade:'Ваша спеціальність', otherSupply:'Які матеріали',
+  qTrade:'Які ваші спеціальності?', subTrade:'Виберіть до 5. Почніть з основної.', subSupply:'Виберіть до 5.', eMax:'Можна вибрати до 5.', qSupply:'Що ви постачаєте?', search:'Пошук', other:'Інше / немає в списку', otherTrade:'Ваша спеціальність', otherSupply:'Які матеріали',
   qMaterials:'Розкажіть більше про те, що ви постачаєте', subMaterials:'Товари, бренди — усе, що допоможе. Необов’язково.', phMaterials:'Наприклад: LED-світильники, вбудовані світильники',
   qWho:'Ваша компанія', lCompany:'Назва компанії', hCompany:'Якщо працюєте самі на себе, напишіть своє ім’я.', lContact:'Ваше ім’я',
   qReach:'Як з вами зв’язатися?', lPhone:'Телефон', lEmail:'Ел. пошта', hEmail:'Сюди ми надішлемо підтвердження та ваше особисте посилання.',
@@ -474,7 +474,7 @@ uk:{
   qTaxRes:'Де ваша компанія сплачує податки?', resUS:'У США', resOut:'За межами США',
   qEin:'Ваш EIN (податковий номер)', subEin:'9 цифр, наприклад 12-3456789. Він є у формі W-9. Можна залишити порожнім і надіслати пізніше.', lEin:'EIN',
   q1099:'Чи потрібна вам від нас форма 1099 наприкінці року?', yes:'Так', no:'Ні', notSure:'Не знаю',
-  qAgent:'Хто ваш страховий агент?', subAgent:'Ми приймаємо сертифікати страхування лише безпосередньо від страхового агента. Напишіть, хто ваш агент, і ми попросимо сертифікат. Вам нічого не потрібно завантажувати.', lAgName:'Ім’я агента', lAgency:'Агенція', lAgMail:'Ел. пошта агента', lAgPhone:'Телефон агента', agHow:'Хочете швидше? Надішліть це своєму агенту самі. У сертифікаті має бути вказано:', rAgent:'Страховий агент', agAsk:'надсилає ваш страховий агент', agHas:n=>'ми попросимо: '+n, agAdd:'Вказати агента', qCoi:'Сертифікат страхування (COI)', subCoi:'Його може надіслати ваш страховий агент. У ньому має бути вказано:', coiRoles:'як Additional Insured (додатково застрахована особа) і Loss Payee (отримувач відшкодування).',
+  qAgent:'Хто ваш страховий агент?', subAgent:'Ми приймаємо сертифікати страхування лише безпосередньо від страхового агента. Напишіть, хто ваш агент, і ми попросимо сертифікат. Вам нічого не потрібно завантажувати.', lAgName:'Ім’я агента', lAgency:'Агенція', lAgMail:'Ел. пошта агента', lAgPhone:'Телефон агента', agHow:'Хочете швидше? Надішліть це своєму агенту самі. У сертифікаті має бути вказано:', rAgent:'Страховий агент', agAsk:'надсилає ваш страховий агент', agHas:n=>'ми попросимо: '+n, agAdd:'Вказати агента', agTwo:'+ У мене є другий страховий агент', agTwoH:'Другий страховий агент', qCoi:'Сертифікат страхування (COI)', subCoi:'Його може надіслати ваш страховий агент. У ньому має бути вказано:', coiRoles:'як Additional Insured (додатково застрахована особа) і Loss Payee (отримувач відшкодування).',
   sendAgent:'Надіслати це моєму агенту', copied:'Скопійовано. Вставте це в повідомлення агенту.',
   qLicense:'Ліцензія підрядника', subLicense:'Лише якщо вона потрібна для вашої спеціальності, наприклад сантехніка чи електрика.',
   qW9:'Форма W-9', subW9:'Форма IRS з вашим податковим номером. Вона потрібна, щоб ми могли вам платити.', getW9:'Завантажити порожню форму W-9 (irs.gov)',
@@ -518,7 +518,7 @@ pl:{
   wDocs:'Jeśli możesz, przygotuj formularz W-9 i e-mail swojego agenta ubezpieczeniowego. Możesz je też pominąć i wysłać później.',
   start:'Rozpocznij', continueDraft:'Kontynuuj wypełnianie', startOver:'Zacznij od nowa', startOverQ:'Zacząć od nowa? Twoje odpowiedzi na tym telefonie zostaną usunięte.',
   qType:'Czym się zajmujesz?', tContractor:'Wykonawca', tContractorSub:'Moja ekipa wykonuje prace: budowa, montaż, naprawy', tSupplier:'Dostawca materiałów', tSupplierSub:'Sprzedaję lub dostarczam materiały',
-  qTrade:'Jakie są Twoje specjalizacje?', subTrade:'Wybierz do 3. Zacznij od głównej.', subSupply:'Wybierz do 3.', eMax:'Możesz wybrać do 3.', qSupply:'Co dostarczasz?', search:'Szukaj', other:'Inne / brak na liście', otherTrade:'Twoja specjalizacja', otherSupply:'Jakie materiały',
+  qTrade:'Jakie są Twoje specjalizacje?', subTrade:'Wybierz do 5. Zacznij od głównej.', subSupply:'Wybierz do 5.', eMax:'Możesz wybrać do 5.', qSupply:'Co dostarczasz?', search:'Szukaj', other:'Inne / brak na liście', otherTrade:'Twoja specjalizacja', otherSupply:'Jakie materiały',
   qMaterials:'Napisz więcej o tym, co dostarczasz', subMaterials:'Produkty, marki – wszystko, co pomoże. Opcjonalnie.', phMaterials:'Na przykład: oprawy LED, oświetlenie wpuszczane',
   qWho:'Twoja firma', lCompany:'Nazwa firmy', hCompany:'Jeśli pracujesz na własny rachunek, wpisz swoje imię i nazwisko.', lContact:'Imię i nazwisko',
   qReach:'Jak możemy się z Tobą skontaktować?', lPhone:'Telefon', lEmail:'E-mail', hEmail:'Na ten adres wyślemy potwierdzenie i Twój osobisty link.',
@@ -527,7 +527,7 @@ pl:{
   qTaxRes:'Gdzie Twoja firma płaci podatki?', resUS:'W Stanach Zjednoczonych', resOut:'Poza Stanami Zjednoczonymi',
   qEin:'Twój EIN (numer podatkowy)', subEin:'9 cyfr, np. 12-3456789. Znajdziesz go na formularzu W-9. Możesz zostawić puste i wysłać później.', lEin:'EIN',
   q1099:'Czy potrzebujesz od nas formularza 1099 na koniec roku?', yes:'Tak', no:'Nie', notSure:'Nie wiem',
-  qAgent:'Kto jest Twoim agentem ubezpieczeniowym?', subAgent:'Przyjmujemy certyfikaty ubezpieczenia tylko bezpośrednio od agenta ubezpieczeniowego. Napisz, kto nim jest, a my poprosimy o certyfikat. Nic nie musisz przesyłać.', lAgName:'Imię i nazwisko agenta', lAgency:'Agencja', lAgMail:'E-mail agenta', lAgPhone:'Telefon agenta', agHow:'Chcesz szybciej? Możesz wysłać to do swojego agenta. Certyfikat musi zawierać:', rAgent:'Agent ubezpieczeniowy', agAsk:'wysyła Twój agent ubezpieczeniowy', agHas:n=>'poprosimy: '+n, agAdd:'Podaj agenta', qCoi:'Certyfikat ubezpieczenia (COI)', subCoi:'Może go wysłać Twój agent ubezpieczeniowy. Musi zawierać:', coiRoles:'jako Additional Insured (dodatkowy ubezpieczony) i Loss Payee (odbiorca odszkodowania).',
+  qAgent:'Kto jest Twoim agentem ubezpieczeniowym?', subAgent:'Przyjmujemy certyfikaty ubezpieczenia tylko bezpośrednio od agenta ubezpieczeniowego. Napisz, kto nim jest, a my poprosimy o certyfikat. Nic nie musisz przesyłać.', lAgName:'Imię i nazwisko agenta', lAgency:'Agencja', lAgMail:'E-mail agenta', lAgPhone:'Telefon agenta', agHow:'Chcesz szybciej? Możesz wysłać to do swojego agenta. Certyfikat musi zawierać:', rAgent:'Agent ubezpieczeniowy', agAsk:'wysyła Twój agent ubezpieczeniowy', agHas:n=>'poprosimy: '+n, agAdd:'Podaj agenta', agTwo:'+ Mam drugiego agenta ubezpieczeniowego', agTwoH:'Drugi agent ubezpieczeniowy', qCoi:'Certyfikat ubezpieczenia (COI)', subCoi:'Może go wysłać Twój agent ubezpieczeniowy. Musi zawierać:', coiRoles:'jako Additional Insured (dodatkowy ubezpieczony) i Loss Payee (odbiorca odszkodowania).',
   sendAgent:'Wyślij to mojemu agentowi', copied:'Skopiowano. Wklej to w wiadomości do agenta.',
   qLicense:'Licencja wykonawcy', subLicense:'Tylko jeśli wymaga jej Twoja branża, np. hydraulika lub elektryka.',
   qW9:'Formularz W-9', subW9:'Formularz IRS z Twoim numerem podatkowym. Potrzebujemy go, żeby Ci płacić.', getW9:'Pobierz pusty formularz W-9 (irs.gov)',
@@ -869,7 +869,7 @@ const STEPS = {
     const toggle = v => {
       const tr = S.A.trades, i = tr.indexOf(v);
       if(i >= 0) tr.splice(i, 1);
-      else if(tradesN() >= 3){ toast(t('eMax')); return; }
+      else if(tradesN() >= 5){ toast(t('eMax')); return; }
       else tr.push(v);
       saveDraft(); draw(); syncNext();
     };
@@ -881,14 +881,14 @@ const STEPS = {
       const names = tradeNames();
       picked.textContent = names.length ? '✓ ' + names.join(' · ') : '';
       const q = search ? fold(search.value.trim()) : '';
-      const full = tradesN() >= 3;
+      const full = tradesN() >= 5;
       const wrap = el('div', {class:'opts'});
       list.filter(x => !q || fold(x.l).includes(q) || fold(x.v).includes(q)).forEach(x => {
         const i = S.A.trades.indexOf(x.v);
         wrap.appendChild(opt(x.l, lang !== 'en' && x.l !== x.v ? x.v : '', i >= 0, i + 1, full, () => toggle(x.v)));
       });
       wrap.appendChild(opt(t('other'), '', !!S.A.otherOn, S.A.trades.length + 1, full, () => {
-        if(!S.A.otherOn && tradesN() >= 3){ toast(t('eMax')); return; }
+        if(!S.A.otherOn && tradesN() >= 5){ toast(t('eMax')); return; }
         S.A.otherOn = !S.A.otherOn; saveDraft(); draw(); syncNext();
         const f = $('f_tradeOther'); if(f){ f.focus(); f.scrollIntoView({block:'center'}); }
       }));
@@ -947,7 +947,7 @@ const STEPS = {
   }, check:() => S.A.need1099 ? '' : 'eChoice' },
 
   // the certificate comes only from his insurance agent: he tells us who that is
-  coi:{ q:'qAgent', sub:'subAgent', render(b){ agentStep(b); }, check(){ const g = agentA(), em = String(g.em || '').trim(); return EMAIL_RE.test(em) || (S.mode !== 'finish' && !em && !g.n && !g.a && !g.ph) ? '' : ['agEm', 'eEmail']; } },
+  coi:{ q:'qAgent', sub:'subAgent', render(b){ agentStep(b); }, check(){ const g = agentA(), em = String(g.em || '').trim(); const e2 = String((g.two || {}).em || '').trim(); if((e2 || (g.two && (g.two.n || g.two.a))) && !EMAIL_RE.test(e2)) return ['ag2Em', 'eEmail']; return EMAIL_RE.test(em) || (S.mode !== 'finish' && !em && !g.n && !g.a && !g.ph) ? '' : ['agEm', 'eEmail']; } },
   license:{ q:'qLicense', sub:'subLicense', doc:'license', render(b){ docStep(b, 'license'); }, check:() => '' },
   w9:{ q:'qW9', sub:'subW9', doc:'w9', render(b){ docStep(b, 'w9'); }, check:() => '' },
 
@@ -1049,7 +1049,7 @@ function renderReview(b){
   if(isC){
     b.appendChild(el('div', {class:'rvh', text:t('rDocs')}));
     const ag = a.agent || {}; if(!ag.em) later.push(t('rAgent'));
-    b.appendChild(row(t('rAgent'), ag.em ? [ag.n || ag.a, ag.em].filter(Boolean).join('\n') : t('later'), 'coi', !ag.em));
+    b.appendChild(row(t('rAgent'), ag.em ? [ag.n || ag.a, ag.em, ag.two && ag.two.em].filter(Boolean).join('\n') : t('later'), 'coi', !ag.em));
     [['license','qLicense'], ['w9','qW9']].forEach(([doc, q]) => {
       const d = S.docs[doc];
       if(!d && doc !== 'license') later.push(t('docNames')[doc]);
@@ -1070,13 +1070,18 @@ function agentStep(b){
   const g = agentA(), F = (key, k, label, o) => field(b, Object.assign({key, label:t(label), get:() => g[k], set:v => g[k] = v}, o));
   F('agEm', 'em', 'lAgMail', {type:'email', mode:'email', cap:'off', spell:false, max:120});
   F('agN', 'n', 'lAgName', {cap:'words', max:80, opt:true}); F('agA', 'a', 'lAgency', {cap:'words', max:100, opt:true}); F('agPh', 'ph', 'lAgPhone', {type:'tel', mode:'tel', cap:'off', max:40, opt:true});
+  // two policies from two agents: the second one stays folded until he needs it
+  const box = el('div'), second = () => { box.innerHTML = ''; if(!g.two){ box.append(el('button', {class:'mini', type:'button', style:'margin-bottom:14px', text:t('agTwo'), onclick:() => { g.two = {}; saveDraft(); second(); const f = $('f_ag2Em'); if(f) f.focus(); }})); return; }
+    const G = (key, k, label, o) => field(box, Object.assign({key, label:t(label), get:() => g.two[k], set:v => g.two[k] = v}, o)); box.append(el('div', {class:'rvh', text:t('agTwoH')}));
+    G('ag2Em', 'em', 'lAgMail', {type:'email', mode:'email', cap:'off', spell:false, max:120, opt:true}); G('ag2N', 'n', 'lAgName', {cap:'words', max:80, opt:true}); G('ag2A', 'a', 'lAgency', {cap:'words', max:100, opt:true}); };
+  b.append(box); second();
   if(S.mode === 'finish' && S.status && S.status.mail) b.append(el('p', {class:'sub', style:'margin-top:22px', text:t('agHow')}), el('div', {class:'holder', style:'white-space:pre-line', text:HOLDER}), el('p', {class:'sub', style:'margin-bottom:8px', text:t('coiRoles')}),
     el('button', {class:'mini', type:'button', style:'margin-bottom:14px', text:'✉️ ' + t('sendAgent'), onclick:sendToAgent}));
 }
 async function finishAgent(){
   if(S.sending) return; S.sending = true; busy(true, t('sending'));
-  const g = agentA(), agent = {}; ['a','n','em','ph'].forEach(k => { agent[k] = String(g[k] || '').trim(); });
-  try{ const r = await api('p_finish', {t:S.token, sid:S.fsid, cid:S.fcid, lang, agent}, 60000); Object.assign(S.status || (S.status = {}), {missing:r.missing, has:r.has, coiExp:r.coiExp, ag:r.ag || agent.n || agent.a || agent.em}); ls('bpp_status', JSON.stringify(S.status)); S.fagent = {}; busy(false); showStatus(); toast('✓ ' + t('sentOk')); }
+  const g = agentA(), agent = {}; ['a','n','em','ph'].forEach(k => { agent[k] = String(g[k] || '').trim(); }); const agent2 = g.two && g.two.em ? {a:String(g.two.a || '').trim(), n:String(g.two.n || '').trim(), em:g.two.em.trim(), ph:''} : undefined;
+  try{ const r = await api('p_finish', {t:S.token, sid:S.fsid, cid:S.fcid, lang, agent, agent2}, 60000); Object.assign(S.status || (S.status = {}), {missing:r.missing, has:r.has, coiExp:r.coiExp, ag:r.ag || agent.n || agent.a || agent.em}); ls('bpp_status', JSON.stringify(S.status)); S.fagent = {}; busy(false); showStatus(); toast('✓ ' + t('sentOk')); }
   catch(e){ busy(false); toast(errText(e), 6000); }finally{ S.sending = false; busy(false); }
 }
 function docStep(b, doc){
@@ -1391,10 +1396,10 @@ function payload(){
   return {
     sid:S.sid, cid:S.cid, lang, hp:S.hp || '',
     answers:{
-      type:a.type, trades:(a.trades || []).slice(0, 3), trade:(a.trades || [])[0] || '', tradeOther:a.otherOn ? (a.tradeOther || '') : '',
+      type:a.type, trades:(a.trades || []).slice(0, 5), trade:(a.trades || [])[0] || '', tradeOther:a.otherOn ? (a.tradeOther || '') : '',
       materials:a.type === 'supplier' ? (a.materials || '') : '', company:a.company, contact:a.contact, phone:a.phone, email:String(a.email || '').trim(),
       address:a.address, website:a.website || '', years:a.years || '', taxRes:a.taxRes || '', ein:list.includes('ein') ? (a.ein || '') : '',
-      need1099:a.need1099 || '', taxClass:S.docs.w9 ? (a.taxClass || '') : '', refs:a.refsAsk === 'yes' ? a.refs : [], agent:a.type !== 'supplier' && a.agent && a.agent.em ? a.agent : null
+      need1099:a.need1099 || '', taxClass:S.docs.w9 ? (a.taxClass || '') : '', refs:a.refsAsk === 'yes' ? a.refs : [], agent:a.type !== 'supplier' && a.agent && a.agent.em ? a.agent : null, agent2:a.type !== 'supplier' && a.agent && a.agent.em && a.agent.two && a.agent.two.em ? a.agent.two : null
     },
     files:Object.fromEntries(['license','w9'].filter(k => S.docs[k] && S.docs[k].fileId && a.type !== 'supplier').map(k => [k, [S.docs[k].fileId]]))
   };
